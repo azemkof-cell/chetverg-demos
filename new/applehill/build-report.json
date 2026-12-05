@@ -1,0 +1,25 @@
+{
+  "slug": "applehill",
+  "builtAt": "2026-12-04T19:09:45.305Z",
+  "palette": "sand",
+  "hero": "mosaic",
+  "sections": [
+    "facts:row",
+    "why:cards",
+    "programs:cards",
+    "gallery:mosaic",
+    "pricing:cards",
+    "reviews:list",
+    "faq:details",
+    "booking:left"
+  ],
+  "photosUsed": [
+    "work-6.jpg",
+    "work-1.jpg",
+    "work-2.jpg",
+    "work-7.jpg",
+    "work-3.jpg",
+    "work-4.jpg"
+  ],
+  "bytes": 23983
+}

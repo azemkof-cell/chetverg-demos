@@ -1,0 +1,26 @@
+{
+  "slug": "alarm",
+  "builtAt": "2026-12-04T19:09:45.051Z",
+  "palette": "graphite",
+  "hero": "full",
+  "sections": [
+    "ticker:default",
+    "facts:cards",
+    "programs:cards",
+    "why:cols",
+    "steps:row",
+    "gallery:strip",
+    "pricing:cards",
+    "reviews:cards",
+    "faq:details",
+    "booking:right"
+  ],
+  "photosUsed": [
+    "work-6.jpg",
+    "work-1.jpg",
+    "work-7.jpg",
+    "work-8.jpg",
+    "work-2.jpg"
+  ],
+  "bytes": 28230
+}

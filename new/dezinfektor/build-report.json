@@ -1,0 +1,25 @@
+{
+  "slug": "dezinfektor",
+  "builtAt": "2026-12-04T19:09:45.548Z",
+  "palette": "paper",
+  "hero": "frame",
+  "sections": [
+    "ticker:default",
+    "programs:cards",
+    "steps:vertical",
+    "why:timeline",
+    "gallery:mosaic",
+    "pricing:list",
+    "reviews:cards",
+    "faq:details",
+    "booking:wide"
+  ],
+  "photosUsed": [
+    "work-4.jpg",
+    "work-1.jpg",
+    "work-2.jpg",
+    "work-3.jpg",
+    "work-5.jpg"
+  ],
+  "bytes": 26458
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "crownthaispa",
+  "builtAt": "2026-12-04T19:09:45.792Z",
+  "palette": "terracotta",
+  "hero": "frame",
+  "sections": [
+    "ticker:default",
+    "facts:row",
+    "programs:accordion",
+    "why:cols",
+    "gallery:mosaic",
+    "steps:row",
+    "reviews:cards",
+    "faq:details",
+    "booking:right"
+  ],
+  "photosUsed": [
+    "work-5.jpg",
+    "work-6.jpg",
+    "work-4.jpg",
+    "work-8.jpg"
+  ],
+  "bytes": 29392
+}
