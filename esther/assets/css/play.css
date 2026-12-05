@@ -1,0 +1,458 @@
+/* ============================================================================
+   ИНТЕРАКТИВНЫЙ БЛОК «ПОПРОБУЙТЕ ПРЯМО СЕЙЧАС»
+   Шесть виджетов: калькулятор, опрос, чек-лист, подбор по симптомам,
+   предпросмотр и мини-игра. Логика — assets/js/play.js, данные — play в data.js.
+   ========================================================================== */
+
+#play[hidden] { display: none; }
+
+.playbox {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hi);
+  padding: clamp(20px, 3vw, 34px);
+  overflow: hidden;
+}
+.playbox::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hi), transparent);
+}
+
+/* ---------------------------- КАЛЬКУЛЯТОР --------------------------------- */
+.calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.calc__fields { display: grid; gap: 20px; }
+.calc__field { display: block; }
+.calc__field > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.calc__field > span b { color: var(--ink); font-size: 15px; }
+.calc__field input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+.calc__field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease);
+}
+.calc__field input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+.calc__field input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  cursor: pointer;
+}
+.calc__field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.calc__range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.calc__range i { font-style: normal; }
+.calc__result {
+  position: sticky;
+  top: 100px;
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.calc__result-label {
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.calc__result-value {
+  font-family: var(--f-display);
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.1;
+  margin: 8px 0 6px;
+  color: var(--accent-ink);
+}
+.calc__result-note { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; min-height: 1.2em; }
+
+/* -------------------------------- ОПРОС ----------------------------------- */
+.quiz__progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.quiz__progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.35s var(--ease);
+}
+.quiz__num {
+  display: inline-block;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.quiz__opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.quiz__opt {
+  text-align: left;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), transform 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.quiz__opt:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  background: var(--accent-soft);
+}
+.quiz__opt b { display: block; font-size: 15px; margin-bottom: 3px; }
+.quiz__opt span { font-size: 13px; color: var(--muted); }
+.quiz__score {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.quiz__score b {
+  font-family: var(--f-display);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.quiz__score span {
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.quiz__answer { font-size: 15.5px; margin-bottom: 18px; max-width: 62ch; }
+
+/* ------------------------------ ЧЕК-ЛИСТ ---------------------------------- */
+.check {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.check__items { display: grid; gap: 10px; }
+.check__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.check__item:hover { border-color: var(--accent); }
+.check__item input { position: absolute; opacity: 0; width: 0; height: 0; }
+.check__box {
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  margin-top: 2px;
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease);
+  position: relative;
+}
+.check__item input:checked ~ .check__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check__item input:checked ~ .check__box::after {
+  content: '';
+  position: absolute;
+  left: 6px; top: 1px;
+  width: 5px; height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+.check__item input:focus-visible ~ .check__box { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.check__text b { display: block; font-size: 15px; font-weight: 600; }
+.check__text i { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.check__side {
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.check__ring {
+  --p: 0%;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background:
+    conic-gradient(var(--accent) var(--p), var(--line) 0);
+  position: relative;
+}
+.check__ring::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.check__ring b {
+  position: relative;
+  font-family: var(--f-display);
+  font-size: 34px;
+  line-height: 1;
+}
+.check__ring span {
+  position: relative;
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.check__note { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; min-height: 2.6em; }
+
+/* ------------------------- ПОДБОР ПО СИМПТОМАМ ---------------------------- */
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.match__title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.match__items { display: grid; gap: 8px; }
+.match__item {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14.5px;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.match__item:hover { border-color: var(--accent); }
+.match__item input { position: absolute; opacity: 0; width: 0; height: 0; }
+.match__right {
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.match__list { display: grid; gap: 10px; margin: 14px 0 16px; }
+.match__list li {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+}
+.match__list b { display: block; font-size: 15px; }
+.match__list span { font-size: 13px; color: var(--muted); }
+.match__price { font-size: 15px; margin-bottom: 16px; }
+.match__price b { color: var(--accent-ink); font-size: 18px; }
+
+/* ----------------------------- ПРЕДПРОСМОТР ------------------------------- */
+.prev {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.prev__stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  min-height: 320px;
+}
+.prev__frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-hi);
+  transition: filter 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.prev__frame img { width: 100%; max-width: 420px; }
+.prev__badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.prev__title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.prev__opts { display: grid; gap: 8px; }
+.prev__opt {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.prev__opt:hover { border-color: var(--accent); }
+.prev__opt.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.prev__opt i {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.prev__opt b { font-size: 14.5px; }
+.prev__opt span { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.prev__note { font-size: 13.5px; color: var(--muted); margin: 14px 0; min-height: 2.4em; }
+
+/* ------------------------------ МИНИ-ИГРА -------------------------------- */
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.game__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.game__bar b { color: var(--ink); font-size: 16px; }
+.game__board {
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.game__q { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.game__expr {
+  font-family: var(--f-display);
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.15;
+  margin: 10px 0 20px;
+}
+.game__expr em { font-style: normal; color: var(--accent-ink); }
+.game__slot { color: var(--accent-ink); }
+.game__answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 10px;
+}
+.game__ans {
+  padding: 14px 10px;
+  font-family: var(--f-display);
+  font-size: 21px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), transform 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.game__ans:hover { border-color: var(--accent); transform: translateY(-2px); }
+.game__ans.is-wrong { border-color: var(--accent); background: var(--accent-soft); animation: shake 0.32s var(--ease); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.game__hint { font-size: 13.5px; color: var(--muted); margin: 14px 0; min-height: 1.3em; }
+.game__ctrl { display: flex; gap: 10px; flex-wrap: wrap; }
+.game__side {
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.game__rules { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
+.game__rules ul { display: grid; gap: 7px; margin: 10px 0 0; }
+.game__rules li { padding-left: 16px; position: relative; }
+.game__rules li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.55em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ------------------------------ АДАПТИВ ----------------------------------- */
+@media (max-width: 1000px) {
+  .calc, .check, .match, .prev, .game { grid-template-columns: 1fr; }
+  .calc__result { position: static; }
+  .prev__stage { min-height: 240px; }
+}
+@media (max-width: 560px) {
+  .playbox { padding: 16px; }
+  .quiz__opts { grid-template-columns: 1fr; }
+  .check__ring { width: 108px; height: 108px; }
+}
