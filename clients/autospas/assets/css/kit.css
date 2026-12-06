@@ -1229,3 +1229,35 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 .hero__corner b{display:block;font-family:var(--f-display);font-weight:800;font-size:23px;line-height:1;letter-spacing:-.03em}
 .hero__corner span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.78;line-height:1.2}
 @media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:82px;height:82px}.hero__corner b{font-size:18px}.hero__corner span{font-size:8.5px}}
+/* ==== 55. КРУГ v17: ПОЛЕВАЯ ПОДПИСЬ И ПЕРЕНОСЫ ==== */
+
+/* 55.1. ПОЛЕВАЯ ПОДПИСЬ: короткая строка идёт вниз по правому полю страницы.
+   Источники: MUUUUU.ORG «Vertical Typography» (169 сайтов с вертикальной
+   типографикой) и обзор Awwwards-2026 (hireadrian): «a small lowercase label
+   repeats down the page like a running header». Чистый CSS: writing-mode,
+   ни строки JS, ни одной внешней картинки. Слева — хребет с номерами блоков,
+   справа — слова: два поля страницы, как у чертежного листа.
+   Подпись берётся из брифа (scripts\set-section-labels.js). */
+.sec__rh{display:none}
+@media (min-width:1340px){
+  .sec__rh{
+    display:block;position:absolute;
+    right:calc(50% - var(--maxw)/2 - 34px);
+    top:clamp(26px,3.8vw,56px);bottom:clamp(26px,3.8vw,56px);
+    writing-mode:vertical-rl;text-orientation:mixed;
+    font-family:var(--f-display);font-size:10px;font-weight:500;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:currentColor;opacity:.34;overflow:hidden;
+    z-index:2;pointer-events:none;
+  }
+}
+
+/* 55.2. ПЕРЕНОСЫ: balance — коротким заголовкам, pretty — абзацам.
+   Источник: richdynamix (16.11.2026): balance выравнивает длины строк, при
+   этом браузер ограничивает балансировку примерно шестью строками и молча
+   откатывается; pretty не меняет перенос, а убирает «висячее» слово в конце
+   абзаца. Оба свойства деградируют до обычного переноса там, где не
+   поддержаны, — на них нельзя опираться в вёрстке. */
+h2,h3,.type__t,.amen__t,.price__card h4,.pull__text{text-wrap:balance}
+p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text-wrap:pretty}
+
