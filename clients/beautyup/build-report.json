@@ -1,18 +1,22 @@
 {
   "slug": "beautyup",
-  "builtAt": "2026-12-06T13:09:25.832Z",
-  "palette": "terracotta",
-  "hero": "frame",
+  "builtAt": "2026-12-06T14:14:38.342Z",
+  "palette": "rose",
+  "type": "serif",
+  "texture": "silk",
+  "hero": "split",
   "sections": [
     "ticker:default",
     "facts:cards",
+    "masters:default",
+    "journey:default",
+    "trust:default",
     "programs:accordion",
-    "why:cols",
     "pricing:cards",
     "gallery:mosaic",
     "reviews:cards",
     "faq:details",
-    "steps:row",
+    "findus:default",
     "booking:right",
     "studio:default"
   ],
@@ -27,5 +31,5 @@
     "work-10.jpg",
     "work-6.jpg"
   ],
-  "bytes": 38419
+  "bytes": 42765
 }

@@ -367,6 +367,198 @@
     update();
   }
 
+  /* ---- 10. кино-галерея (data-film) ----
+     Разметка: <section data-film="gallery">
+       <div class="film__stage">
+         <img class="film__img" src="…" alt="…">
+         <div class="film__cap"><span class="film__n">01</span><p class="film__t">…</p></div>
+       </div>
+       <div class="film__bar">
+         <button class="film__btn" data-film-prev>←</button>
+         <div class="film__dots"></div>
+         <button class="film__btn" data-film-next>→</button>
+         <span class="film__count">1 / 4</span>
+       </div>
+       <script type="application/json" data-film-data>{"photos":[{"src":"…","caption":"…","alt":"…"}]}</script>
+     </section>
+     Кадры приходят из JSON-скрипта внутри секции. Листание: кнопки,
+     точки, клавиши ←/→, свайп на телефоне. Автосмены нет. */
+
+  function initFilm() {
+    qsa('[data-film]').forEach(function (root) {
+      var dataEl = qs('[data-film-data]', root);
+      var photos = [];
+      if (dataEl) {
+        try {
+          var raw = JSON.parse(dataEl.textContent || '{}');
+          if (raw && raw.photos && raw.photos.length) photos = raw.photos;
+        } catch (err) { photos = []; }
+      }
+      if (!photos.length) return;
+
+      var img = qs('.film__img', root);
+      var capN = qs('.film__n', root);
+      var capT = qs('.film__t', root);
+      var dotsBox = qs('.film__dots', root);
+      var count = qs('.film__count', root);
+      var prev = qs('[data-film-prev]', root);
+      var next = qs('[data-film-next]', root);
+      var stage = qs('.film__stage', root) || root;
+      var idx = 0;
+      var anim = !reduceMotion();
+      var timer = null;
+
+      /* точка на каждый кадр */
+      if (dotsBox) {
+        var frag = doc.createDocumentFragment();
+        photos.forEach(function (p, i) {
+          var dot = doc.createElement('button');
+          dot.type = 'button';
+          dot.className = 'film__dot';
+          dot.setAttribute('data-film-dot', String(i));
+          dot.setAttribute('aria-label', 'Кадр ' + (i + 1));
+          frag.appendChild(dot);
+        });
+        dotsBox.appendChild(frag);
+      }
+
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+      function apply() {
+        var p = photos[idx] || {};
+        if (img) {
+          if (p.src) img.setAttribute('src', p.src);
+          img.setAttribute('alt', p.alt || p.caption || '');
+          img.style.opacity = '1';
+        }
+        if (capN) capN.textContent = pad2(idx + 1);
+        if (capT) capT.textContent = p.caption || '';
+        if (count) count.textContent = (idx + 1) + ' / ' + photos.length;
+        qsa('[data-film-dot]', root).forEach(function (dot, i) {
+          if (i === idx) dot.classList.add('is-on');
+          else dot.classList.remove('is-on');
+        });
+      }
+
+      function show(n) {
+        idx = (n + photos.length) % photos.length;
+        if (anim && img) {
+          img.style.opacity = '0';
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(apply, 180);
+        } else {
+          apply();
+        }
+      }
+
+      on(prev, 'click', function () { show(idx - 1); });
+      on(next, 'click', function () { show(idx + 1); });
+      qsa('[data-film-dot]', root).forEach(function (dot, i) {
+        on(dot, 'click', function () { show(i); });
+      });
+
+      /* клавиши ←/→ — только когда секция на экране */
+      on(doc, 'keydown', function (e) {
+        var left = e.key === 'ArrowLeft' || e.keyCode === 37;
+        var right = e.key === 'ArrowRight' || e.keyCode === 39;
+        if (!left && !right) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        var r = root.getBoundingClientRect();
+        if (!(r.bottom > 0 && r.top < (win.innerHeight || 0))) return;
+        show(left ? idx - 1 : idx + 1);
+      });
+
+      /* свайп на телефоне */
+      var sx = 0, sy = 0, tracking = false;
+      on(stage, 'touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        tracking = true;
+      }, PASSIVE);
+      on(stage, 'touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        var dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+        show(dx < 0 ? idx + 1 : idx - 1);
+      }, PASSIVE);
+
+      apply();
+    });
+  }
+
+  /* ---- 12. подгонка заголовков: ни одно слово не рвётся пополам ----
+     Проверяем фактическую разбивку строк (Range по каждому слову): если слово
+     разорвано или шире колонки — уменьшаем кегль и меряем заново.
+     Ширина колонки и раскладка пересчитываются на каждом шаге. */
+  function fitHeadings() {
+    var titles = qsa('.hero__title, h2');
+    if (!titles.length) return;
+
+    /* все слова заголовка: узел текста, позиция в нём, текст */
+    function wordsOf(el) {
+      var out = [];
+      var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var text = node.nodeValue || '';
+        var re = /\S+/g;
+        var m;
+        while ((m = re.exec(text))) {
+          out.push({ node: node, start: m.index, end: m.index + m[0].length, text: m[0] });
+        }
+      }
+      return out;
+    }
+
+    function measure(el) {
+      var range = doc.createRange();
+      var words = wordsOf(el);
+      var longest = 0;
+      var split = false;
+      words.forEach(function (w) {
+        range.setStart(w.node, w.start);
+        range.setEnd(w.node, w.end);
+        var rects = range.getClientRects();
+        if (rects.length > 1) split = true;
+        var wpx = 0;
+        for (var i = 0; i < rects.length; i++) wpx = Math.max(wpx, rects[i].width);
+        if (rects.length === 1 && wpx > longest) longest = wpx;
+      });
+      return { longest: longest, split: split };
+    }
+
+    titles.forEach(function (el) {
+      if (!el.parentNode) return;
+      el.style.fontSize = '';
+      var base = parseFloat(win.getComputedStyle(el).fontSize);
+      if (!base) return;
+      var min = base * 0.66;
+      var size = base;
+      var guard = 0;
+
+      while (guard < 10) {
+        guard++;
+        el.style.fontSize = size + 'px';
+        var cs = win.getComputedStyle(el);
+        var avail = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+        if (!(avail > 40)) return;
+        var m = measure(el);
+        if (!m.split && m.longest <= avail + 0.5) break;
+        if (m.longest > avail) {
+          size = Math.floor(size * (avail / m.longest) * 0.99);
+        } else {
+          size = Math.floor(size * 0.96);
+        }
+        if (size < min) { size = min; el.style.fontSize = size + 'px'; break; }
+      }
+      el.style.fontSize = size + 'px';
+    });
+  }
+
   /* ------------------------------ старт ------------------------------- */
 
   function initAll() {
@@ -380,6 +572,17 @@
     initLeadForm();
     initMenu();
     initHeader();
+    initFilm();
+    fitHeadings();
+    /* после загрузки шрифтов кегль может измениться — пересчитываем */
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
+      doc.fonts.ready.then(function () { fitHeadings(); });
+    }
+    var resizeTimer = null;
+    on(win, 'resize', function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { fitHeadings(); }, 160);
+    });
   }
 
   if (doc.readyState === 'loading') {

@@ -17,6 +17,22 @@
 @font-face{font-family:'Unbounded';src:url('../fonts/unbounded-cyrillic.woff2') format('woff2');
   font-weight:400 800;font-display:swap;
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* ==== 1a. ШРИФТЫ ДОПОЛНИТЕЛЬНЫЕ: Cormorant Garamond и Oswald (типографика data-type).
+   Файлы кладёт сборщик: assets/fonts/cormorant-garamond-{latin,cyrillic}.woff2,
+   assets/fonts/oswald-{latin,cyrillic}.woff2. Если файла нет — работает
+   fallback-строка в font-family, страница не ломается. ==== */
+@font-face{font-family:'Cormorant Garamond';src:url('../fonts/cormorant-garamond-latin.woff2') format('woff2');
+  font-weight:300 700;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';src:url('../fonts/cormorant-garamond-cyrillic.woff2') format('woff2');
+  font-weight:300 700;font-display:swap;
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Oswald';src:url('../fonts/oswald-latin.woff2') format('woff2');
+  font-weight:200 700;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Oswald';src:url('../fonts/oswald-cyrillic.woff2') format('woff2');
+  font-weight:200 700;font-display:swap;
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
 /* ==== 2. ТОКЕНЫ: по умолчанию палитра terracotta ====
    Палитра ниже переопределяет весь набор целиком. */
@@ -98,7 +114,7 @@ figure{margin:0}
 .section--booking{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
 .head{max-width:760px;margin-bottom:clamp(30px,4vw,60px)}
 .kicker{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(27px,3.4vw,46px);line-height:1.08;letter-spacing:-.035em}
+h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(27px,3.4vw,46px);line-height:var(--lh-display,1.08);letter-spacing:var(--ls-display,-.035em)}
 .lead{margin:0;font-size:clamp(15.5px,1.4vw,17.5px);line-height:1.66;color:var(--muted)}
 
 /* ==== 5. ДЕМО-ПОЛОСА И ШАПКА ==== */
@@ -106,6 +122,10 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
 .demo-bar b{color:var(--gold-2);margin-right:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .top{position:fixed;inset:36px 0 auto;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
 .top.is-stuck{background:var(--dark-glass);backdrop-filter:blur(14px);box-shadow:0 18px 40px -32px rgba(0,0,0,.9)}
+/* Плакатный первый экран бывает светлым (палитры olive, walnut, sky, rose).
+   Шапка с светлым текстом поверх него не читается — даём ей постоянное
+   тёмное стекло. Тёмные палитры (midnight) выглядят как обычно. */
+body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(14px)}
 .top__in{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:78px}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--on-dark)}
 .brand__mark{display:block;width:34px;height:34px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--dark-2)}
@@ -152,7 +172,7 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
 .hero__copy{position:relative;max-width:640px}
 .badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 26px;font-size:13px;letter-spacing:.04em;color:var(--on-dark-2);border:1px solid var(--gold-soft);border-radius:999px;padding:7px 15px;background:rgba(255,255,255,.05);backdrop-filter:blur(8px)}
 .badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
-.hero__title{margin:0 0 28px;font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.6vw,60px);line-height:1.02;letter-spacing:-.045em}
+.hero__title{margin:0 0 28px;font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.6vw,60px);line-height:var(--lh-hero,1.02);letter-spacing:var(--ls-hero,-.045em)}
 .hero__title span{display:block}
 .hero__accent{background:linear-gradient(100deg,var(--gold-2) 0%,var(--gold) 42%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero__lead{margin:0 0 34px;max-width:54ch;font-size:clamp(16px,1.45vw,18.5px);line-height:1.68;color:var(--on-dark-2)}
@@ -529,4 +549,240 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
   /* наклон и параллакс не смещают блок — иначе страница «прыгает» */
   [data-tilt],[data-parallax],[data-tilt] *,[data-parallax] *{transform:none !important;translate:none !important}
   .hero__frame,.hero__frame:hover{transform:none !important}
+}
+
+/* ==== 29. ПАЛИТРЫ: НОВЫЕ (всего 9 — 4 старых + 5 новых) ====
+   Тёмная палитра midnight: --ink и --muted светлые, линии светлые. */
+
+[data-palette="midnight"]{
+  --bg:#0e1116; --bg-2:#151a21; --ink:#eef2f6; --muted:#9aa6b4;
+  --accent:#4cc2e0; --accent-2:#8fd8ee;
+  --accent-soft:rgba(76,194,224,.12); --accent-line:rgba(76,194,224,.34);
+  --gold:#c3a878; --gold-2:#e2cfa8; --gold-soft:rgba(195,168,120,.16);
+  --dark:#090b0f; --dark-2:#11151b; --on-dark:#eef2f6;
+  --on-dark-2:rgba(238,242,246,.72);
+  --line:rgba(238,242,246,.14); --line-dark:rgba(255,255,255,.16);
+  --glow-a:rgba(76,194,224,.30); --glow-b:rgba(195,168,120,.12);
+  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+}
+[data-palette="walnut"]{
+  --bg:#f4ece1; --bg-2:#fbf6ee; --ink:#241a12; --muted:#75604e;
+  --accent:#b0562f; --accent-2:#cf7a4a;
+  --accent-soft:rgba(176,86,47,.08); --accent-line:rgba(176,86,47,.30);
+  --gold:#b08b4a; --gold-2:#dcbe7e; --gold-soft:rgba(176,139,74,.18);
+  --dark:#241811; --dark-2:#31231a; --on-dark:#f6eee2;
+  --on-dark-2:rgba(246,238,226,.70);
+  --line:rgba(36,26,18,.13); --line-dark:rgba(255,255,255,.14);
+  --glow-a:rgba(176,86,47,.30); --glow-b:rgba(176,139,74,.14);
+  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+}
+[data-palette="olive"]{
+  --bg:#eef0ea; --bg-2:#f8faf5; --ink:#1d221b; --muted:#616a58;
+  --accent:#8fae17; --accent-2:#a9c63a;
+  --accent-soft:rgba(143,174,23,.10); --accent-line:rgba(143,174,23,.34);
+  --gold:#9a8340; --gold-2:#c3ac6b; --gold-soft:rgba(154,131,64,.16);
+  --dark:#12160f; --dark-2:#1c2118; --on-dark:#eef1e8;
+  --on-dark-2:rgba(238,241,232,.70);
+  --line:rgba(29,34,27,.13); --line-dark:rgba(255,255,255,.14);
+  --glow-a:rgba(143,174,23,.28); --glow-b:rgba(154,131,64,.12);
+  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+}
+[data-palette="sky"]{
+  --bg:#f2f7fc; --bg-2:#ffffff; --ink:#12212f; --muted:#5a6b7a;
+  --accent:#2f7fd0; --accent-2:#63a6e6;
+  --accent-soft:rgba(47,127,208,.07); --accent-line:rgba(47,127,208,.28);
+  --gold:#b9944f; --gold-2:#d9bc83; --gold-soft:rgba(185,148,79,.15);
+  --dark:#0f1b26; --dark-2:#16283a; --on-dark:#eef5fb;
+  --on-dark-2:rgba(238,245,251,.72);
+  --line:rgba(18,33,47,.11); --line-dark:rgba(255,255,255,.15);
+  --glow-a:rgba(47,127,208,.26); --glow-b:rgba(185,148,79,.12);
+  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+}
+[data-palette="rose"]{
+  --bg:#fbf1ef; --bg-2:#fff9f7; --ink:#2c1d21; --muted:#7a6167;
+  --accent:#b96a7c; --accent-2:#d38f9d;
+  --accent-soft:rgba(185,106,124,.08); --accent-line:rgba(185,106,124,.30);
+  --gold:#a2764f; --gold-2:#cfa47a; --gold-soft:rgba(162,118,79,.16);
+  --dark:#241419; --dark-2:#322028; --on-dark:#f8efee;
+  --on-dark-2:rgba(248,239,238,.72);
+  --line:rgba(44,29,33,.12); --line-dark:rgba(255,255,255,.14);
+  --glow-a:rgba(185,106,124,.28); --glow-b:rgba(162,118,79,.14);
+  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+}
+
+/* ==== 30. ТИПОГРАФИКА: ПЕРЕКЛЮЧАЕМАЯ (data-type на <html>) ====
+   Переключение голоса — одной сменой --f-display. Правила стоят ПОСЛЕ палитр,
+   поэтому data-type перекрывает --f-display, заданный палитрой. */
+:root{
+  --f-serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --f-cond:'Oswald','Roboto Condensed',system-ui,sans-serif;
+  --f-human:'Manrope',system-ui,sans-serif;
+  /* плотность и трекинг дисплейного шрифта */
+  --lh-display:1.08; --lh-hero:1.02;
+  --ls-display:-.035em; --ls-hero:-.045em;
+}
+[data-type="display"]{--f-display:'Unbounded',system-ui,sans-serif;--lh-display:1.06;--lh-hero:1.02;--ls-display:-.035em;--ls-hero:-.045em}
+[data-type="serif"]{--f-display:'Cormorant Garamond','Playfair Display',Georgia,serif;--lh-display:1.05;--lh-hero:1.05;--ls-display:-.01em;--ls-hero:-.015em}
+[data-type="cond"]{--f-display:'Oswald','Roboto Condensed',system-ui,sans-serif;--lh-display:1.02;--lh-hero:1.00;--ls-display:-.01em;--ls-hero:-.01em}
+[data-type="human"]{--f-display:'Manrope',system-ui,sans-serif;--lh-display:1.12;--lh-hero:1.10;--ls-display:-.03em;--ls-hero:-.035em}
+
+/* ==== 31. ТЕКСТУРЫ ФОНА (data-texture на <html>) ====
+   Только CSS: градиенты, без картинок. Слабость — в альфе токенов,
+   текст поверх остаётся читаемым. */
+:root{--tex:none;--tex-size:auto}
+[data-texture="plain"]{--tex:none;--tex-size:auto}
+[data-texture="grain"]{--tex:repeating-radial-gradient(circle at 0 0,var(--line) 0 1px,transparent 1px 3px);--tex-size:3px 3px}
+[data-texture="grid"]{--tex:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);--tex-size:46px 46px}
+[data-texture="light"]{--tex:radial-gradient(58% 46% at 18% 2%,var(--accent-soft),transparent 62%),radial-gradient(44% 36% at 88% 16%,var(--gold-soft),transparent 64%);--tex-size:auto}
+[data-texture="silk"]{--tex:repeating-linear-gradient(115deg,var(--accent-soft) 0 3px,transparent 3px 16px);--tex-size:auto}
+body,.section{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
+/* тёмные секции: своя сетка и своё зерно, иначе линии не читаются */
+[data-texture="grain"] .section--dark{background-image:repeating-radial-gradient(circle at 0 0,var(--line-dark) 0 1px,transparent 1px 3px)}
+[data-texture="grid"] .section--dark{background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px)}
+/* градиент секции записи не трогаем — текстура идёт по остальным секциям */
+.section--booking{background-image:linear-gradient(180deg,var(--bg),var(--bg-2))}
+
+/* ==== 32. НОВАЯ СЕКЦИЯ: TRUST — почему можно доверять ==== */
+.trust__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.8vw,22px)}
+.trust__card{margin:0;padding:clamp(20px,2.2vw,28px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.trust__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+.trust__ico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.trust__ico svg{width:22px;height:22px;display:block}
+.trust__ico span{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1}
+.trust__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.5vw,19px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.24)}
+.trust__x{margin:0;font-size:14.5px;line-height:1.64;color:var(--muted)}
+
+/* ==== 33. НОВАЯ СЕКЦИЯ: JOURNEY — путь клиента таймлайном ==== */
+.journey__list{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:clamp(24px,3vw,38px);counter-reset:jstep}
+.journey__list::before{content:'';position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.journey__item{position:relative;counter-increment:jstep;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.journey__item::before{content:'';position:absolute;left:-25px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.journey__mark{justify-self:start;display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 16px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-family:var(--f-display);font-weight:700;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.01em;line-height:1.1}
+.journey__mark::before{content:'шаг ' counter(jstep);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.journey__body{min-width:0}
+.journey__t{margin:0 0 8px;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.7vw,21px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.24)}
+.journey__x{margin:0;font-size:15px;line-height:1.66;color:var(--muted)}
+
+/* ==== 34. НОВАЯ СЕКЦИЯ: FILM — кино-галерея (полная ширина) ==== */
+.section--film{position:relative;padding:0;background:var(--dark);color:var(--on-dark)}
+.film__stage{position:relative;height:78vh;min-height:360px;overflow:hidden;background:var(--dark-2)}
+.film__img{width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease)}
+.film__cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px;padding:clamp(24px,5vw,60px) clamp(18px,4vw,48px);background:linear-gradient(to top,rgba(8,6,5,.90),rgba(8,6,5,.55) 45%,rgba(8,6,5,0))}
+.film__n{flex:0 0 auto;padding:6px 12px;border:1px solid var(--gold-soft);border-radius:999px;font-family:var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.12em;color:var(--gold-2)}
+.film__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,2.1vw,27px);line-height:var(--lh-display,1.2);letter-spacing:var(--ls-display,-.02em);color:var(--on-dark)}
+.film__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,20px);padding:16px clamp(18px,4vw,40px);background:var(--dark-2);border-top:1px solid var(--line-dark)}
+.film__btn{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line-dark);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:17px;line-height:1;cursor:pointer;transition:transform .35s var(--ease),background .35s var(--ease)}
+.film__btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.film__dots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;min-width:0}
+.film__dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--line-dark);background:transparent;cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
+.film__dots button.is-on{background:var(--gold);border-color:var(--gold);transform:scale(1.3)}
+.film__count{font-size:13px;letter-spacing:.06em;color:var(--on-dark-2);font-variant-numeric:tabular-nums}
+
+/* ==== 35. НОВАЯ СЕКЦИЯ: FINDUS — как нас найти (карта только на CSS) ==== */
+.findus__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.findus__list{list-style:none;margin:0;padding:0;display:grid}
+.findus__row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.findus__row:first-child{border-top:1px solid var(--line)}
+.findus__k{min-width:120px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.findus__v{font-size:15.5px;color:var(--ink)}
+.findus__map{position:relative;isolation:isolate;min-height:300px;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+/* стилизованная карта: слои, линии, заливка — без iframe и внешних сервисов */
+.findus__map::before{content:'';position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,transparent 0 26%,var(--line) 26% calc(26% + 2px),transparent calc(26% + 2px)),
+  linear-gradient(0deg,transparent 0 66%,var(--line) 66% calc(66% + 2px),transparent calc(66% + 2px)),
+  linear-gradient(115deg,transparent 0 54%,var(--line) 54% calc(54% + 1px),transparent calc(54% + 1px)),
+  radial-gradient(46% 42% at 68% 24%,var(--accent-soft),transparent 72%),
+  var(--bg-2)}
+.findus__pin{position:absolute;left:52%;top:32%;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft),0 12px 24px -14px rgba(0,0,0,.6);z-index:1}
+.findus__pin::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:28px;transform:translateX(-50%);background:var(--accent-line)}
+.findus__addr{position:relative;margin:0;font-size:15px;color:var(--ink)}
+.findus__map .btn{align-self:flex-start}
+
+/* ==== 36. НОВАЯ СЕКЦИЯ: MASTERS — мастера и направления ==== */
+.masters__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
+.master{margin:0;padding:clamp(20px,2.2vw,28px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);display:flex;flex-direction:column;gap:9px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.master:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+.master__ava{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.master__name{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.7vw,20px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.2)}
+.master__role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.master__x{margin:0;font-size:14.5px;line-height:1.64;color:var(--muted)}
+
+/* ==== 37. НОВАЯ СЕКЦИЯ: MATERIALS — материалы и образцы ==== */
+.materials__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
+.mat{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.mat:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
+.mat__img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.mat__name{margin:0;padding:clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px) 0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.6vw,19px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.2)}
+.mat__x{margin:0;padding:8px clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px);font-size:14.5px;line-height:1.64;color:var(--muted)}
+/* карточка без фото — типографическая, на цветной подложке */
+.mat--type,.mat:not(:has(.mat__img)){background:linear-gradient(150deg,var(--accent-soft),var(--gold-soft));border-color:var(--accent-line);min-height:190px;justify-content:center;text-align:center}
+.mat--type .mat__name,.mat:not(:has(.mat__img)) .mat__name{padding:0 18px;font-size:clamp(20px,2.4vw,30px)}
+.mat--type .mat__x,.mat:not(:has(.mat__img)) .mat__x{padding:8px 18px 18px}
+
+/* ==== 38. МЕХАНИКА 5: ПЛАКАТ (hero--poster) — чистый постер ==== */
+.hero--poster{min-height:min(92vh,840px);color:var(--ink);background:linear-gradient(165deg,var(--bg-2) 0%,var(--bg) 58%,var(--bg-2) 100%)}
+.hero--poster .hero__copy{max-width:min(660px,100%)}
+.hero--poster .hero__title{font-size:clamp(34px,6.2vw,92px);line-height:var(--lh-hero,1.02);letter-spacing:var(--ls-hero,-.045em);max-width:min(100%,620px)}
+/* заголовки не рвутся посреди слова: слоговые переносы запрещены,
+   кегль подбирает kit.js под самое длинное слово */
+.hero__title,h2{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+.hero--poster .hero__accent{background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero--poster .hero__lead{color:var(--muted);max-width:46ch}
+.hero--poster .hero__note{color:var(--muted)}
+.hero--poster .badge{background:var(--bg-2);border-color:var(--accent-line);color:var(--muted)}
+.hero--poster .btn--ghost{background:rgba(0,0,0,.05);border-color:var(--line);color:var(--ink)}
+.hero--poster .btn--ghost:hover{background:rgba(0,0,0,.10);border-color:var(--accent-line)}
+.hero--poster .hero__scroll{border-color:var(--line)}
+.hero--poster .hero__scroll span{background:var(--accent)}
+.hero__poster{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);overflow:hidden;box-shadow:var(--shadow-1)}
+.hero__poster img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hero__frameNote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:14px 18px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* ==== 39. МЕХАНИКА 6: РАЗВОРОТ (hero--split) — 55/45 + карточка владельца ==== */
+.hero--split{min-height:min(92vh,860px)}
+.hero__split{display:grid;gap:clamp(16px,2vw,26px);min-width:0}
+.hero--split .hero__photo{border-color:var(--line-dark)}
+.hero--split .hero__photo img{aspect-ratio:4/3}
+.hero__quote{margin:0;padding:clamp(18px,2vw,26px);border:1px solid var(--line-dark);border-radius:var(--r-md);background:var(--dark-glass);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:12px}
+.hero__quoteText{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(16px,1.7vw,22px);line-height:1.38;letter-spacing:var(--ls-display,-.02em);color:var(--on-dark)}
+.hero__quoteBy{margin:0;font-size:13px;letter-spacing:.06em;color:var(--on-dark-2)}
+.hero__nums{display:flex;flex-wrap:wrap;gap:clamp(16px,2vw,30px);padding:clamp(16px,2vw,22px);border:1px solid var(--line-dark);border-radius:var(--r-md);background:var(--dark-glass);backdrop-filter:blur(10px)}
+.hero__num{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hero__numB{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em;color:var(--gold-2)}
+.hero__num span{font-size:12.5px;letter-spacing:.06em;color:var(--on-dark-2)}
+
+/* ==== 40. АДАПТИВ НОВЫХ БЛОКОВ ====
+   Колонки — только в медиазапросах; на телефоне одна колонка. */
+@media (min-width:600px) and (max-width:899px){
+  .trust__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .masters__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .materials__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .trust__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .masters__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .materials__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .findus__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .journey__item{grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:clamp(26px,3.4vw,52px);align-items:start;padding-left:34px}
+  .journey__list{padding-left:0}
+  .journey__list::before{left:7px;top:12px;bottom:12px}
+  .journey__item::before{left:2px;top:16px}
+  .hero--poster .hero__in{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(32px,5vw,80px)}
+  .hero--split .hero__in{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px)}
+}
+@media (max-width:899px){
+  /* телефон: плакат и разворот — одна колонка, без переполнений */
+  .hero--poster .hero__title{max-width:100%}
+  .hero--poster .hero__poster{width:100%}
+}
+@media (max-width:720px){
+  .film__stage{height:62vh;min-height:280px}
+  .film__cap{padding:24px 18px}
+  .film__count{width:100%;text-align:center}
+}
+
+/* ==== 41. УМЕНЬШЕНИЕ ДВИЖЕНИЯ: НОВЫЕ БЛОКИ ==== */
+@media (prefers-reduced-motion:reduce){
+  .film__img{transition:none !important}
+  .film__btn:hover,.trust__card:hover,.master:hover,.mat:hover{transform:none !important}
 }
