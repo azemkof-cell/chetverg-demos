@@ -1133,6 +1133,9 @@ h2{font-size:clamp(30px,4.4vw,62px)}
 /* illustrated: плоские заливки вместо рамок. */
 [data-direction="illustrated"] .amen{background:var(--accent-soft);border-color:transparent}
 [data-direction="illustrated"] .type{background:var(--accent-soft);border-color:transparent}
+/* редакционная колонка: заливка здесь превращается в тяжёлые плиты */
+[data-direction="illustrated"] .types__grid--rows .type{background:transparent;border-top:1px solid var(--line)}
+[data-direction="illustrated"] .types__grid--rows .type:first-child{border-top:0}
 [data-direction="illustrated"] .hero__photo img{filter:saturate(1.06) brightness(1.02)}
 
 /* Угловые метки на кадрах первого экрана (split, frame). */
@@ -1220,3 +1223,9 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 
 /* 53.3. Числа в колонках — табличные, иначе колонка прыгает при счётчиках. */
 .fact b,.calc__v,.revStats__num,.hero__numB,.book__list b,.types__glabel{font-variant-numeric:tabular-nums}
+
+/* ==== 54. ПЛАШКА РЕЙТИНГА НА УГЛУ КАДРА (механика frame) ==== */
+.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;place-content:center;gap:2px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:#2a1c0c;text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
+.hero__corner b{display:block;font-family:var(--f-display);font-weight:800;font-size:23px;line-height:1;letter-spacing:-.03em}
+.hero__corner span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.78;line-height:1.2}
+@media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:82px;height:82px}.hero__corner b{font-size:18px}.hero__corner span{font-size:8.5px}}
