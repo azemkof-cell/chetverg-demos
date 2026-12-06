@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="deep-violet" data-demo="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prof-Repair — ремонт телефонов, ноутбуков и техники в Москве</title>
+<meta name="description" content="Prof-Repair на улице Академика Арцимовича: ремонт смартфонов, ноутбуков, бытовой техники и роботов-пылесосов.">
+<meta name="keywords" content="шаблон сайта, услуги в Москве, форма заявки">
+<meta name="theme-color" content="#f7f6f4">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Prof-Repair — ремонт телефонов, ноутбуков и техники в Москве">
+<meta property="og:description" content="Prof-Repair на улице Академика Арцимовича: ремонт смартфонов, ноутбуков, бытовой техники и роботов-пылесосов.">
+<meta property="og:image" content="https://caa0zhl3j7rlq.space.mcode.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/play.css">
+
+<script src="assets/js/data.js"></script>
+<script>
+  /* Тема применяется до первой отрисовки — без «мигания» темы. */
+  document.documentElement.setAttribute(
+    'data-theme',
+    (window.SITE_DATA && window.SITE_DATA.theme) || 'graphite-red'
+  );
+</script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://caa0zhl3j7rlq.space.mcode.io">
+<meta name="twitter:title" content="Prof-Repair — ремонт телефонов, ноутбуков и техники в Москве">
+<meta name="twitter:description" content="Prof-Repair на улице Академика Арцимовича: ремонт смартфонов, ноутбуков, бытовой техники и роботов-пылесосов.">
+<meta name="twitter:image" content="https://caa0zhl3j7rlq.space.mcode.io/assets/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ElectronicsStore","name":"Prof-Repair","url":"https://caa0zhl3j7rlq.space.mcode.io","image":"https://caa0zhl3j7rlq.space.mcode.io/assets/img/og.jpg","telephone":"+7 (495) 128-74-04","description":"Prof-Repair на улице Академика Арцимовича: ремонт смартфонов, ноутбуков, бытовой техники и роботов-пылесосов. Бесплатная диагностика, замена экранов и разъёмов, честная стоимость до ремонта. Ежедневно с 10:00 до 21:00.","address":{"@type":"PostalAddress","streetAddress":"ул. Академика Арцимовича, 13","addressLocality":"Москва","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":55.63954,"longitude":37.513388},"email":"chetverg-web.ru@mail.ru","logo":"https://caa0zhl3j7rlq.space.mcode.io/assets/img/logo.jpg","openingHours":["Mo-Su 10:00-21:00"],"sameAs":["https://t.me/prof_repair","https://wa.me/79672701205","https://vk.ru/prof_repair_msk","https://vk.ru/prof_repair_msk"],"aggregateRating":{"@type":"AggregateRating","ratingValue":5,"reviewCount":177}}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
+
+<!-- ============================== 1. ШАПКА ============================== -->
+<header class="header" id="header">
+  <!-- Юридическая маркировка демо-версии: ст. 18.1 38-ФЗ (сведения о рекламодателе), 152-ФЗ (уведомление субъекта ПД).
+       Показывается только на демо (SITE_DATA.demo), на финальном сайте клиента скрыта. -->
+  <div class="demo-bar" id="demo-bar" role="note" hidden>
+    <div class="wrap demo-bar__in">
+      <b>Демо-версия</b>
+      <span id="demo-bar-text">Подготовлена студией «Четверг»</span>
+    </div>
+  </div>
+  <div class="wrap header__inner">
+    <a href="#hero" class="logo" aria-label="На главную">
+      <svg class="logo__mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="var(--accent)"></rect>
+        <path d="M10 9.5h12v3.2h-4.3V23h-3.4V12.7H10z" fill="#fff"></path>
+      </svg>
+      <span class="logo__text" id="logo-text"></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основное меню"></nav>
+
+    <div class="header__side">
+      <div class="header__phone">
+        <b><a href="tel:" data-phone></a></b>
+        <span data-worktime></span>
+      </div>
+      <a href="#form-request" class="btn btn--sm" data-cta-request>Оставить заявку</a>
+    </div>
+
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav id="mobile-nav" aria-label="Мобильное меню"></nav>
+  <div class="mobile-menu__actions">
+    <a href="#form-request" class="btn btn--block" data-cta-request>Оставить заявку</a>
+    <a href="tel:" class="btn btn--ghost btn--block" data-phone></a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================== 2. HERO ============================== -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <div class="hero__meta">
+            <span class="badge" id="hero-badge" hidden></span>
+          </div>
+          <h1 class="h-xl hero__title"><span id="hero-title"></span> <em id="hero-accent"></em></h1>
+          <p class="lead hero__sub" id="hero-lead"></p>
+          <div class="hero__actions">
+            <a href="#form-request" class="btn" id="hero-primary"></a>
+            <a href="#" class="btn btn--ghost" id="hero-secondary"></a>
+          </div>
+        </div>
+        <figure class="hero__visual">
+          <img id="hero-img" src="assets/img/work-5.webp" alt="Два мастера в голубых халатах ремонтируют технику за столами" width="1200" height="960" fetchpriority="high">
+          <figcaption class="hero__note" id="hero-note"></figcaption>
+        </figure>
+      </div>
+      <div class="hero__stats" id="hero-stats"></div>
+    </div>
+  </section>
+
+  <!-- ========================== 3. ПРЕИМУЩЕСТВА ========================== -->
+  <section class="section section--glow" id="advantages">
+    <div class="wrap">
+      <div class="section__head" id="sec-advantages">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="adv-grid" id="advantages-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================= 4. УСЛУГИ ============================ -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section__head" id="sec-services">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="services-list" id="services-list"></div>
+    </div>
+  </section>
+
+  <!-- ============================= 5. ТАРИФЫ ============================ -->
+  <section class="section section--soft" id="pricing">
+    <div class="wrap">
+      <div class="section__head" id="sec-pricing">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="price-grid" id="pricing-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================== 6. КАК МЫ РАБОТАЕМ ======================= -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section__head" id="sec-steps">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="steps-list" id="steps-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. ИНТЕРАКТИВ «ПОПРОБУЙТЕ САМИ» ======================
+       Блок появляется, если в данных сайта есть поле play (см. assets/js/play.js).
+       Это то, чем сайт отличается от «ещё одного сайта услуг»: клиент может
+       посчитать цену, подобрать вариант, пройти опрос или сыграть с компьютером. -->
+  <section class="section section--glow" id="play" hidden>
+    <div class="wrap">
+      <div class="section__head" id="sec-play">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="playbox" id="playbox"></div>
+    </div>
+  </section>
+
+  <!-- ============================= 7. ГАЛЕРЕЯ =========================== -->
+  <section class="section section--soft" id="gallery">
+    <div class="wrap">
+      <div class="section__head" id="sec-gallery">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================= 8. ОТЗЫВЫ ============================ -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="section__head" id="sec-reviews">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="reviews-grid" id="reviews-grid"></div>
+      <div class="reviews__aside">
+        <div class="rating-block">
+          <span class="rating-block__score" id="reviews-avg">—</span>
+          <span class="rating-block__label">средняя оценка по <span id="reviews-count">0</span> отзывам</span>
+        </div>
+        <div class="messengers" id="reviews-messengers"></div>      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 9. FAQ ============================== -->
+  <section class="section section--soft" id="faq">
+    <div class="wrap">
+      <div class="section__head" id="sec-faq">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- ========================== 10. ФОРМА ЗАЯВКИ ======================== -->
+  <section class="cta-section" id="form-request">
+    <div class="wrap cta-grid">
+      <div class="cta-aside">
+        <p class="eyebrow" id="cta-eyebrow"></p>
+        <h2 class="h-lg" id="cta-title"></h2>
+        <p class="lead" id="cta-text"></p>
+        <div class="cta-aside__list">
+          <div class="cta-aside__item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2.1"/></svg>
+            <span id="cta-time"></span>
+          </div>
+          <div class="cta-aside__item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.8h3l1.6 4-2 1.4a12.6 12.6 0 0 0 6 6l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A17.4 17.4 0 0 1 4.2 6a2 2 0 0 1 2-2.2Z"/></svg>
+            <span id="cta-phone"></span>
+          </div>
+          <div class="cta-aside__item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span id="cta-address"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-body">
+          <h3 class="h-md" id="form-title"></h3>
+          <p class="form-card__note" id="form-note"></p>
+
+          <div class="form-success" data-success role="status" aria-live="polite"></div>
+
+          <form id="request-form" novalidate>
+            <div class="field">
+              <label for="f-name">Ваше имя</label>
+              <input type="text" id="f-name" name="name" placeholder="Как к вам обращаться" required autocomplete="name">
+              <span class="field__error">Укажите имя (минимум 2 символа)</span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон</label>
+              <input type="tel" id="f-phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" inputmode="tel">
+              <span class="field__error">Введите полный номер телефона</span>
+            </div>
+            <div class="field">
+              <label for="f-comment">Комментарий</label>
+              <textarea id="f-comment" name="comment" placeholder="Что вас интересует" rows="3"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Не заполняйте это поле</label>
+              <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="check" for="f-consent">
+              <input type="checkbox" id="f-consent" name="consent" required>
+              <span id="consent-text"></span>
+            </label>
+            <button type="submit" class="btn btn--block">Отправить заявку</button>
+            <p class="form-note" id="form-footnote"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 11. КОНТАКТЫ ========================== -->
+  <section class="section" id="contacts">
+    <div class="wrap">
+      <div class="section__head" id="sec-contacts">
+        <div>
+          <p class="eyebrow" data-eyebrow></p>
+          <h2 class="h-lg" data-title></h2>
+        </div>
+        <div class="section__head__lead">
+          <p class="lead" data-lead></p>
+        </div>
+      </div>
+      <div class="contacts-grid">
+        <div>
+          <div class="contact-list" id="contact-list"></div>
+          <div class="messengers" id="messengers"></div>
+        </div>
+        <div class="map">
+          <iframe id="map" title="Карта на вкладке Яндекс.Карты" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== 12. ПОДВАЛ ============================== -->
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <img class="footer__logo" src="assets/img/logo.jpg" alt="Prof-Repair" width="150" height="34">
+        <p class="footer__tagline" id="footer-tagline"></p>
+      </div>
+      <div class="footer__col">
+        <b>Разделы</b>
+        <nav id="footer-nav" aria-label="Разделы сайта"></nav>
+      </div>
+      <div class="footer__col">
+        <b>Контакты</b>
+        <a href="tel:" data-phone></a>
+        <a id="footer-email" href="mailto:"></a>
+        <span id="footer-address" class="footer__tagline"></span>
+        <div class="messengers" id="socials"></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> <span id="footer-company"></span></span>
+      <span id="legal-line"></span>
+      <a href="privacy.html" id="offer-link">Политика конфиденциальности</a>
+    </div>
+    <div class="footer__legal" id="footer-legal" hidden>
+      <p class="footer__legal-title"><span id="ad-mark">Реклама</span>. Рекламодатель: <span id="ad-entity"></span></p>
+      <p class="footer__legal-note" id="ad-note"></p>
+      <p class="footer__legal-note" id="ad-erid"></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== ЛАЙТБОКС ============================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Закрыть">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Предыдущее фото">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Следующее фото">›</button>
+  <figure class="lightbox__figure">
+    <img id="lb-img" src="assets/img/hero.svg" alt="">
+    <figcaption class="lightbox__cap">
+      <b id="lb-cap"></b>
+      <span id="lb-count"></span>
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ================================ ТОСТ ================================ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/play.js"></script>
+</body>
+</html>

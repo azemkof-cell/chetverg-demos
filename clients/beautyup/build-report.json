@@ -1,0 +1,31 @@
+{
+  "slug": "beautyup",
+  "builtAt": "2026-12-06T13:09:25.832Z",
+  "palette": "terracotta",
+  "hero": "frame",
+  "sections": [
+    "ticker:default",
+    "facts:cards",
+    "programs:accordion",
+    "why:cols",
+    "pricing:cards",
+    "gallery:mosaic",
+    "reviews:cards",
+    "faq:details",
+    "steps:row",
+    "booking:right",
+    "studio:default"
+  ],
+  "photosUsed": [
+    "work-8.jpg",
+    "work-2.jpg",
+    "work-1.jpg",
+    "work-5.jpg",
+    "work-4.jpg",
+    "work-7.jpg",
+    "work-3.jpg",
+    "work-10.jpg",
+    "work-6.jpg"
+  ],
+  "bytes": 38419
+}

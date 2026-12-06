@@ -1,0 +1,31 @@
+{
+  "slug": "fotostudiya19",
+  "builtAt": "2026-12-06T13:09:25.511Z",
+  "palette": "graphite",
+  "hero": "mosaic",
+  "sections": [
+    "ticker:default",
+    "facts:cards",
+    "programs:accordion",
+    "why:cols",
+    "steps:row",
+    "gallery:mosaic",
+    "pricing:cards",
+    "reviews:cards",
+    "faq:details",
+    "booking:right",
+    "studio:default"
+  ],
+  "photosUsed": [
+    "work-1.jpg",
+    "work-4.jpg",
+    "work-6.jpg",
+    "work-3.jpg",
+    "work-8.jpg",
+    "work-9.jpg",
+    "work-2.jpg",
+    "work-7.jpg",
+    "work-5.jpg"
+  ],
+  "bytes": 36441
+}
