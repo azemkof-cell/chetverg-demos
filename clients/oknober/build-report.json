@@ -1,6 +1,6 @@
 {
   "slug": "oknober",
-  "builtAt": "2026-12-06T17:07:02.032Z",
+  "builtAt": "2026-12-06T17:22:58.993Z",
   "palette": "sky",
   "type": "human",
   "texture": "light",
@@ -40,5 +40,5 @@
     "work-10.jpg",
     "work-8.jpg"
   ],
-  "bytes": 64124
+  "bytes": 63913
 }

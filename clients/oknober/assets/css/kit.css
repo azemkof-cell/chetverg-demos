@@ -1137,3 +1137,34 @@ h2{font-size:clamp(30px,4.4vw,62px)}
 
 /* Угловые метки на кадрах первого экрана (split, frame). */
 .hero__photo .hero__ticks,.hero--frame .hero__ticks{color:var(--gold-2);opacity:.9}
+
+/* ==== 52. КРАФТ: кинетика, подсветка под курсором, числа как линия ====
+   Рецепты — references/craft.md (скил premium-site-design).
+
+/* 52.1. Заголовок первого экрана поднимается из маски. 0 КБ JS,
+        без JS текст виден как есть. */
+html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
+@keyframes k-title{
+  from{clip-path:inset(0 0 100% 0);transform:translateY(.14em)}
+  to{clip-path:inset(0 0 0 0);transform:none}
+}
+@media (prefers-reduced-motion:reduce){html.js .hero__title{animation:none}}
+
+/* 52.2. Подсветка кадра под курсором: мягкое пятно следует за мышью. */
+.hero__spot{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.22),transparent 70%);mix-blend-mode:soft-light}
+.hero__photo:hover .hero__spot,.hero__tile:hover .hero__spot{opacity:1}
+.hero__photo img,.hero__tile img{transition:transform 1.3s var(--ease)}
+.hero__photo:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.hero__spot{display:none}}
+
+/* 52.3. Цифры — линия, а не ряд плиток (как в плакате). */
+.hero--split .hero__nums,.hero--frame .hero__nums{gap:0;padding:0;border-radius:0}
+.hero--split .hero__num,.hero--frame .hero__num{padding:16px clamp(14px,1.8vw,24px);border-left:1px solid var(--line-dark)}
+.hero--split .hero__num:first-child,.hero--frame .hero__num:first-child{border-left:0}
+@media (max-width:899px){
+  .hero--split .hero__nums,.hero--frame .hero__nums{gap:clamp(16px,2vw,30px);padding:clamp(16px,2vw,22px)}
+  .hero--split .hero__num,.hero--frame .hero__num{padding:0;border-left:0}
+}
+
+/* 52.4. Фокус с клавиатуры — с округлением, иначе рамка режет углы. */
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{border-radius:4px}
