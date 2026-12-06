@@ -156,7 +156,11 @@
       items.forEach(function (el) {
         if (el.classList.contains('is-in')) return;
         var r = el.getBoundingClientRect();
-        if (r.top < h * 1.2 && r.bottom > -h * 0.2) el.classList.add('is-in');
+        /* Всё, что выше экрана, посетитель уже «прошёл» — показываем.
+           Иначе при резком переходе (якорь, End, перетаскивание полосы)
+           блоки, которые пролистали, остаются невидимыми: это ровно тот
+           «спрятанный контент», который запрещён нашим правилом. */
+        if (r.bottom <= 0 || (r.top < h * 1.2 && r.bottom > -h * 0.2)) el.classList.add('is-in');
       });
     }
     var ticking = false;
@@ -683,6 +687,63 @@
     });
   }
 
+  /* --- ПРОЯВЛЕНИЕ ПО СКРОЛЛУ: страховка для нижнего края страницы. ---
+     Анимация привязана к прокрутке: элемент «доезжает» до конца диапазона
+     entry, только если страницу есть куда докрутить. У самого низа до
+     конца не дойти — и фото осталось бы обрезанным навсегда. Такие
+     элементы отключаем: они и так в кадре. */
+  function initScrollReveal() {
+    if (reduceMotion()) return;
+    var els = qsa('.gal__cell img,.galW__cell img,.mat__img,.film__img');
+    if (!els.length) return;
+    function check() {
+      var docH = doc.documentElement.scrollHeight;
+      var vh = win.innerHeight || 800;
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!r.height) return;
+        var absBottom = r.bottom + pageY();
+        if (docH - absBottom < vh * 2) el.style.animation = 'none';
+      });
+    }
+    check();
+    var t = null;
+    on(win, 'load', check);
+    on(win, 'resize', function () {
+      if (t) clearTimeout(t);
+      t = setTimeout(check, 200);
+    });
+  }
+
+  /* --- МАГНИТНАЯ КНОПКА: тянем только надпись, рамка и хит-зона на месте. ---
+     Правило методики: hover не двигает сам блок; движется внутренний слой,
+     и смещение не больше 7 px, иначе промах по кнопке. */
+  function initMagnetic() {
+    if (reduceMotion()) return;
+    if (!win.matchMedia || !win.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    qsa('.hero__cta .btn, .studio__cta .btn').forEach(function (btn) {
+      var label = qs('.btn__label', btn);
+      if (!label) {
+        label = doc.createElement('span');
+        label.className = 'btn__label';
+        while (btn.firstChild) label.appendChild(btn.firstChild);
+        btn.appendChild(label);
+      }
+      var R = 0.22, MAX = 7;
+      on(btn, 'pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        setVar(label, '--mx', Math.max(-MAX, Math.min(MAX, dx * R)).toFixed(1) + 'px');
+        setVar(label, '--my', Math.max(-MAX, Math.min(MAX, dy * R)).toFixed(1) + 'px');
+      });
+      on(btn, 'pointerleave', function () {
+        setVar(label, '--mx', '0px');
+        setVar(label, '--my', '0px');
+      });
+    });
+  }
+
   function initAll() {
     initTilt();
     initParallax();
@@ -699,6 +760,8 @@
     initProgress();
     initLongReviews();
     initSignature();
+    initMagnetic();
+    initScrollReveal();
     fitHeadings();
     /* после загрузки шрифтов кегль может измениться — пересчитываем */
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {

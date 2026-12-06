@@ -1138,6 +1138,39 @@ h2{font-size:clamp(30px,4.4vw,62px)}
 /* Угловые метки на кадрах первого экрана (split, frame). */
 .hero__photo .hero__ticks,.hero--frame .hero__ticks{color:var(--gold-2);opacity:.9}
 
+/* ==== 52. КРУГ v13: ПРОЯВЛЕНИЕ ПО СКРОЛЛУ И ДОВЕРИЕ У КНОПКИ ====
+   Два приёма, взятых из свежих источников (см. references\learning-log.md).
+   Оба статичные: ни строчки JS на анимацию, ни одного внешнего запроса. */
+
+/* 52.1. ПРОЯВЛЕНИЕ ПО СКРОЛЛУ — ноль строк JS.
+        Источники: purecss.com/scroll-reveal (16.08.2026) — «clip-path на
+        animation-timeline: view(block)»; MDN «CSS scroll-driven animations»
+        (05.10.2026) — синтаксис и поддержка (Chromium 115+).
+        Фото въезжает слева, когда доходит до экрана.
+        Маскируется ТОЛЬКО картинка: весь текст остаётся в DOM и читается
+        без JS — правило «контент не прячется» не нарушено.
+        Горизонтальная лента (.galS) исключена: у неё свой скроллер, view()
+        по нему не срабатывает — фото осталось бы обрезанным навсегда. */
+@keyframes k-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .gal__cell img,.galW__cell img,.mat__img,.film__img{
+      animation:k-wipe linear both;
+      animation-timeline:view(block);
+      animation-range:entry 10% entry 90%;
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .gal__cell img,.galW__cell img,.mat__img,.film__img{animation:none!important;clip-path:none!important}
+}
+
+/* 52.2. ДОВЕРИЕ У ТОЧКИ РЕШЕНИЯ.
+        Источник: siteglowup.ai (09.11.2026), п. 5 — «reviews near the CTA,
+        not buried in a footer». Рейтинг и отзывы стоят под кнопкой заявки. */
+.book__trust{margin:18px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px}
+.book__trust-i b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
 /* ==== 52. КРАФТ: кинетика, подсветка под курсором, числа как линия ====
    Рецепты — references/craft.md (скил premium-site-design).
 
@@ -1168,3 +1201,22 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 
 /* 52.4. Фокус с клавиатуры — с округлением, иначе рамка режет углы. */
 :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{border-radius:4px}
+
+/* ==== 53. КРАФТ: магнитная кнопка, прогресс-капля, числа как разряды ====
+
+/* 53.1. Магнит: двигается надпись, не кнопка. Только мышь, не тач. */
+.btn{position:relative}
+.btn__label{display:inline-block;will-change:transform;transition:transform .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover .btn__label{transform:translate3d(var(--mx,0px),var(--my,0px),0)}
+}
+@media (prefers-reduced-motion:reduce){.btn__label{transform:none!important;transition:none!important}}
+/* hover не поднимает саму кнопку — только тень и надпись */
+.btn--gold:hover{transform:none}
+
+/* 53.2. Прогресс страницы — элемент композиции: полоса и капля на её конце. */
+.progress{height:3px}
+.progress::after{content:'';position:absolute;top:1px;left:100%;width:7px;height:7px;border-radius:50%;background:var(--gold-2);transform:translateX(-50%);box-shadow:0 0 0 4px var(--gold-soft)}
+
+/* 53.3. Числа в колонках — табличные, иначе колонка прыгает при счётчиках. */
+.fact b,.calc__v,.revStats__num,.hero__numB,.book__list b,.types__glabel{font-variant-numeric:tabular-nums}
