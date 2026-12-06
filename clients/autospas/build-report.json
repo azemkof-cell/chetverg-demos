@@ -1,20 +1,21 @@
 {
   "slug": "autospas",
-  "builtAt": "2026-12-06T14:14:38.010Z",
-  "palette": "olive",
-  "type": "cond",
+  "builtAt": "2026-12-06T15:58:42.288Z",
+  "palette": "graphite",
+  "type": "display",
   "texture": "grid",
-  "hero": "poster",
+  "hero": "stack",
   "sections": [
     "ticker:default",
     "facts:cards",
-    "trust:default",
-    "journey:default",
-    "materials:default",
-    "programs:accordion",
+    "types:chips",
+    "calc:panel",
+    "pay:chips",
+    "amenities:grid",
     "gallery:mosaic",
-    "pricing:cards",
-    "reviews:cards",
+    "journey:default",
+    "why:timeline",
+    "reviews:list",
     "faq:details",
     "findus:default",
     "booking:right",
@@ -22,14 +23,17 @@
   ],
   "photosUsed": [
     "work-6.jpg",
+    "rev-2.jpg",
     "work-9.jpg",
     "work-4.jpg",
-    "work-1.jpg",
-    "work-7.jpg",
     "work-2.jpg",
     "work-10.jpg",
     "work-8.jpg",
-    "work-5.jpg"
+    "work-5.jpg",
+    "work-1.jpg",
+    "work-7.jpg",
+    "rev-1.jpg",
+    "rev-3.jpg"
   ],
-  "bytes": 42207
+  "bytes": 52894
 }

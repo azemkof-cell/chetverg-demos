@@ -1,19 +1,18 @@
 {
   "slug": "beautyup",
-  "builtAt": "2026-12-06T14:14:38.342Z",
+  "builtAt": "2026-12-06T15:58:42.493Z",
   "palette": "rose",
   "type": "serif",
   "texture": "silk",
-  "hero": "split",
+  "hero": "poster",
   "sections": [
     "ticker:default",
-    "facts:cards",
     "masters:default",
-    "journey:default",
-    "trust:default",
-    "programs:accordion",
-    "pricing:cards",
+    "types:chips",
+    "amenities:grid",
+    "calc:panel",
     "gallery:mosaic",
+    "pay:chips",
     "reviews:cards",
     "faq:details",
     "findus:default",
@@ -22,14 +21,17 @@
   ],
   "photosUsed": [
     "work-8.jpg",
+    "rev-1.jpg",
+    "rev-3.jpg",
+    "rev-5.jpg",
+    "rev-7.jpg",
+    "rev-9.jpg",
+    "rev-11.jpg",
     "work-2.jpg",
     "work-1.jpg",
     "work-5.jpg",
     "work-4.jpg",
-    "work-7.jpg",
-    "work-3.jpg",
-    "work-10.jpg",
-    "work-6.jpg"
+    "work-7.jpg"
   ],
-  "bytes": 42765
+  "bytes": 54534
 }

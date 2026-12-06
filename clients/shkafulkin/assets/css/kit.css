@@ -750,6 +750,9 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .hero__num{display:flex;flex-direction:column;gap:4px;min-width:0}
 .hero__numB{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em;color:var(--gold-2)}
 .hero__num span{font-size:12.5px;letter-spacing:.06em;color:var(--on-dark-2)}
+.hero__stackFact--long b{font-size:clamp(17px,1.75vw,25px);letter-spacing:-.02em}
+.hero__numB--long{font-size:clamp(17px,1.75vw,25px)}
+
 
 /* ==== 40. АДАПТИВ НОВЫХ БЛОКОВ ====
    Колонки — только в медиазапросах; на телефоне одна колонка. */
@@ -786,3 +789,102 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
   .film__img{transition:none !important}
   .film__btn:hover,.trust__card:hover,.master:hover,.mat:hover{transform:none !important}
 }
+
+/* ==== 42. НОВЫЕ БЛОКИ v4: TYPES, AMENITIES, CALC, PAY, PROMOS, ОТЗЫВЫ ==== */
+
+.nw{white-space:nowrap}
+
+/* --- TYPES: стена направлений, марок и видов работ --- */
+.types{display:grid;gap:clamp(26px,3vw,46px)}
+.types__group{display:grid;gap:clamp(14px,1.6vw,20px)}
+.types__glabel{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(11.5px,1vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.types__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,16px)}
+.types__grid--chips{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.type{margin:0;padding:14px 17px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);display:flex;flex-direction:column;gap:5px;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.type:hover{transform:translateY(-3px);border-color:var(--accent-line);box-shadow:var(--shadow-1)}
+.type__t{font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.type__x{font-size:13px;line-height:1.55;color:var(--muted)}
+/* чипы — компактная строка без рамки */
+.types__grid--chips .type{padding:11px 15px;border-radius:999px;border-color:var(--accent-line);background:var(--accent-soft)}
+.types__grid--chips .type__t{font-size:14px}
+.types__grid--chips .type:hover{transform:none;background:var(--accent-soft);box-shadow:none;border-color:var(--accent)}
+
+/* --- AMENITIES: условия и удобства --- */
+.amen__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.6vw,20px)}
+.amen{margin:0;padding:clamp(18px,2vw,24px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);display:flex;flex-direction:column;gap:9px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.amen:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+.amen__ico{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--bg-2);border:1px solid var(--accent-line);color:var(--accent)}
+.amen__ico svg{width:23px;height:23px;display:block}
+.amen__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.28;letter-spacing:var(--ls-display,-.02em)}
+.amen__x{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+
+/* --- CALC: прозрачный расчёт стоимости --- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}
+.calc__price{display:grid;gap:8px;padding:clamp(22px,2.6vw,34px);border:1px solid var(--gold-soft);border-radius:var(--r-lg);background:var(--dark-glass)}
+.calc__num{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.04;letter-spacing:-.045em;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.calc__unit{font-size:14px;letter-spacing:.06em;color:var(--on-dark-2)}
+.calc__rows{list-style:none;margin:0;padding:0;display:grid}
+.calc__row{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:baseline;padding:15px 0;border-top:1px solid var(--line-dark)}
+.calc__row:last-child{border-bottom:1px solid var(--line-dark)}
+.calc__k{font-size:15px;color:var(--on-dark)}
+.calc__v{font-size:14px;color:var(--on-dark-2);text-align:right;max-width:52ch}
+.calc__note{margin:0;font-size:13.5px;line-height:1.6;color:var(--on-dark-2)}
+
+/* --- PAY: способы оплаты --- */
+.pay__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.4vw,16px)}
+.pay{margin:0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);display:flex;flex-wrap:wrap;align-items:center;gap:10px 13px;transition:transform .35s var(--ease),border-color .35s var(--ease)}
+.pay:hover{transform:translateY(-3px);border-color:var(--accent-line)}
+.pay__ico{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
+.pay__ico svg{width:20px;height:20px;display:block}
+.pay__t{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.015em}
+.pay__x{font-size:13px;color:var(--muted);flex:1 1 100%}
+
+/* --- PROMOS: акции и бонусы --- */
+.promo__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.6vw,20px)}
+.promo{margin:0;padding:clamp(20px,2.2vw,28px);border:1px solid var(--accent-line);border-radius:var(--r-md);background:linear-gradient(150deg,var(--accent-soft),var(--gold-soft));display:flex;flex-direction:column;gap:8px}
+.promo__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.7vw,21px);letter-spacing:var(--ls-display,-.02em);color:var(--ink)}
+.promo__x{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+
+/* --- ОТЗЫВЫ: шапка со статистикой, ответы владельца, избранный --- */
+.revStats{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,54px);align-items:center;margin-bottom:clamp(26px,3.4vw,44px);padding:clamp(20px,2.4vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2)}
+.revStats__left{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.revStats__num{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,5vw,66px);line-height:1;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
+.revStats__stars{color:var(--gold);font-size:17px;letter-spacing:.14em}
+.revStats__count{font-size:13.5px;color:var(--muted)}
+.revStats__bars{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1 1 240px;min-width:0}
+.revStats__bar{display:grid;grid-template-columns:16px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.revStats__track{display:block;height:7px;border-radius:999px;background:var(--line);overflow:hidden}
+.revStats__track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--accent))}
+.revStats__n{text-align:right;font-variant-numeric:tabular-nums}
+.review__text{margin:0;font-size:15px;line-height:1.72;color:var(--ink)}
+.review__by{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.review__by b{color:var(--ink);font-weight:700}
+.review__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
+.review__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.reviewL__stars{color:var(--gold);letter-spacing:.1em}
+.reviewL__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
+.reviewL__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+/* избранный отзыв — крупно, остальные сеткой */
+.reviews--featured{grid-template-columns:minmax(0,1fr)}
+.review--lead{grid-column:1/-1;padding:clamp(26px,3vw,40px)}
+.review--lead .review__text{font-family:var(--f-display);font-weight:400;font-size:clamp(19px,2.1vw,27px);line-height:1.4;letter-spacing:-.02em}
+
+/* ==== 43. АДАПТИВ НОВЫХ БЛОКОВ v4 ====
+   Колонки — только в медиазапросах; на телефоне одна колонка. */
+@media (min-width:600px) and (max-width:899px){
+  .amen__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pay__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promo__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .amen__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pay__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .promo__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calc{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .reviews--featured{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .review--lead{grid-column:span 3}
+}
+@media (prefers-reduced-motion:reduce){
+  .type:hover,.amen:hover,.pay:hover{transform:none !important}
+}
+

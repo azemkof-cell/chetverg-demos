@@ -1,20 +1,20 @@
 {
   "slug": "fotostudiya19",
-  "builtAt": "2026-12-06T14:14:37.646Z",
+  "builtAt": "2026-12-06T15:58:41.965Z",
   "palette": "midnight",
   "type": "display",
   "texture": "grain",
-  "hero": "poster",
+  "hero": "split",
   "sections": [
-    "ticker:default",
-    "facts:cards",
-    "trust:default",
-    "journey:default",
     "film:default",
-    "programs:accordion",
+    "ticker:default",
+    "types:chips",
     "materials:default",
-    "pricing:cards",
-    "reviews:cards",
+    "calc:panel",
+    "amenities:grid",
+    "pay:chips",
+    "reviews:featured",
+    "trust:default",
     "faq:details",
     "findus:default",
     "booking:right",
@@ -22,12 +22,16 @@
   ],
   "photosUsed": [
     "work-1.jpg",
+    "rev-1.jpg",
     "work-6.jpg",
+    "rev-2.jpg",
     "work-4.jpg",
-    "work-9.jpg",
+    "rev-3.jpg",
     "work-8.jpg",
+    "rev-4.jpg",
     "work-7.jpg",
-    "work-5.jpg"
+    "work-5.jpg",
+    "work-9.jpg"
   ],
-  "bytes": 40487
+  "bytes": 45393
 }
