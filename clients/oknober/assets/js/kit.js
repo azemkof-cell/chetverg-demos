@@ -146,8 +146,28 @@
         entry.target.classList.add('is-in');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
+
+    /* СТРАХОВКА: элемент выше экрана не набирает порог и остаётся невидимым.
+       Показываем всё, что рядом с экраном. Контент не должен ждать. */
+    function sweep() {
+      var h = win.innerHeight || 800;
+      items.forEach(function (el) {
+        if (el.classList.contains('is-in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < h * 1.2 && r.bottom > -h * 0.2) el.classList.add('is-in');
+      });
+    }
+    var ticking = false;
+    on(win, 'scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      (win.requestAnimationFrame || function (fn) { win.setTimeout(fn, 16); })(function () {
+        ticking = false; sweep();
+      });
+    }, PASSIVE);
+    win.setTimeout(sweep, 1200);
   }
 
   /* ---- 5. каскад внутри группы ---- */
@@ -616,6 +636,53 @@
 
   /* ------------------------------ старт ------------------------------- */
 
+  /* --- ДЛИННЫЕ ОТЗЫВЫ: первые строки, остальное — по кнопке. ---
+     Текст клиента не сокращаем: он целиком в DOM, кнопка лишь раскрывает. */
+  function initLongReviews() {
+    var LIMIT = 420;
+    qsa('.review__text, .reviewL blockquote').forEach(function (el) {
+      var text = trim(el.textContent);
+      if (text.length <= LIMIT) return;
+      var card = closest(el, '.review') || closest(el, '.reviewL');
+      if (!card) return;
+      el.classList.add('is-long');
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'review__more';
+      btn.textContent = 'Читать полностью';
+      el.setAttribute('aria-expanded', 'false');
+      on(btn, 'click', function () {
+        var open = card.classList.toggle('is-open');
+        btn.textContent = open ? 'Свернуть' : 'Читать полностью';
+        el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      if (el.parentNode) el.parentNode.insertBefore(btn, el.nextSibling);
+    });
+  }
+
+  /* --- ПОДПИСЬ: перекрестие следует за курсором по чертежу клиента. ---
+     Слушаем хост (герой), а не сам .sig: он pointer-events:none. */
+  function initSignature() {
+    var els = qsa('[data-sig]');
+    if (!els.length) return;
+    if (win.matchMedia && !win.matchMedia('(pointer:fine)').matches) return;
+    els.forEach(function (el) {
+      var host = closest(el, '.hero') || el.parentNode || doc;
+      function move(ev) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        el.style.setProperty('--px', (ev.clientX - r.left) + 'px');
+        el.style.setProperty('--py', (ev.clientY - r.top) + 'px');
+      }
+      function reset() {
+        el.style.setProperty('--px', '50%');
+        el.style.setProperty('--py', '50%');
+      }
+      on(host, 'pointermove', move);
+      on(host, 'pointerleave', reset);
+    });
+  }
+
   function initAll() {
     initTilt();
     initParallax();
@@ -630,6 +697,8 @@
     initFilm();
     initCounters();
     initProgress();
+    initLongReviews();
+    initSignature();
     fitHeadings();
     /* после загрузки шрифтов кегль может измениться — пересчитываем */
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {

@@ -114,7 +114,7 @@ figure{margin:0}
 .section--booking{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
 .head{max-width:760px;margin-bottom:clamp(30px,4vw,60px)}
 .kicker{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(27px,3.4vw,46px);line-height:var(--lh-display,1.08);letter-spacing:var(--ls-display,-.035em)}
+h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(30px,3.9vw,54px);line-height:var(--lh-display,1.06);letter-spacing:var(--ls-display,-.035em)}
 .lead{margin:0;font-size:clamp(15.5px,1.4vw,17.5px);line-height:1.66;color:var(--muted)}
 
 /* ==== 5. ДЕМО-ПОЛОСА И ШАПКА ==== */
@@ -912,6 +912,22 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .scheme__cap{margin:26px 0 0;text-align:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2)}
 @keyframes march{to{stroke-dashoffset:-160}}
 
+/* ==== 47. ВЫНОСНАЯ ЦИТАТА: один отзыв во всю ширину ==== */
+.section--pull{padding-top:0;padding-bottom:0}
+.pull{position:relative;margin:0;padding:clamp(38px,5.4vw,78px) 0 clamp(38px,5.4vw,78px) clamp(0px,7vw,120px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:none}
+.pull__text{position:relative;margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(22px,3.1vw,46px);line-height:1.22;letter-spacing:-.028em;color:var(--ink);max-width:min(26ch,100%)}
+.pull__mark{position:absolute;left:0;top:.02em;font-family:var(--f-display);font-weight:700;font-size:clamp(64px,9vw,132px);line-height:.8;color:var(--accent);opacity:.28}
+.pull__by{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:26px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pull__by b{color:var(--ink);font-weight:700}
+.pull__by span{opacity:.72}
+.pull__reply{margin:24px 0 0;padding:13px 18px;border-left:2px solid var(--accent);background:var(--bg-2);font-size:14px;line-height:1.55;color:var(--muted);max-width:min(48ch,100%)}
+.pull__reply b{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink)}
+@media (max-width:899px){
+  .pull{padding-left:0}
+  .pull__mark{font-size:58px;top:-.1em}
+  .pull__text{max-width:100%}
+}
+
 /* ==== 46. АВТОРСКИЙ ПЛАКАТ: водяной знак схемы, угловые метки, живое фото ==== */
 .hero--poster{overflow:hidden}
 .hero__watermark{position:absolute;left:-4%;top:48%;transform:translateY(-50%);width:min(780px,66%);pointer-events:none;opacity:.15;z-index:0;color:var(--accent);--sch-accent:var(--accent)}
@@ -964,3 +980,126 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
   .progress{transition:none}
 }
 
+/* ==== 48. ДИЗАЙН-ПРОХОД v10: тише фон, редакционные блоки, ритм ====
+   Задача: страница выглядит «собранной», а не как набор одинаковых карточек.
+
+   48.1. Текстура рисовалась ДВАЖДЫ (body + каждая секция) — отсюда «обои»
+        и муар. Рисуем один раз, линии слабее, шаг крупнее. */
+body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
+.section{background-image:none}
+.section--booking{background-image:linear-gradient(180deg,var(--bg),var(--bg-2))}
+[data-texture="grain"]{--tex:repeating-radial-gradient(circle at 0 0,color-mix(in srgb,var(--ink) 7%,transparent) 0 1px,transparent 1px 3px);--tex-size:3px 3px}
+[data-texture="grid"]{--tex:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);--tex-size:72px 72px}
+[data-texture="silk"]{--tex:repeating-linear-gradient(115deg,color-mix(in srgb,var(--accent) 5%,transparent) 0 2px,transparent 2px 30px);--tex-size:auto}
+[data-texture="light"]{--tex:radial-gradient(58% 46% at 18% 2%,var(--accent-soft),transparent 62%),radial-gradient(44% 36% at 88% 16%,var(--gold-soft),transparent 64%);--tex-size:auto}
+[data-texture="grain"] .section--dark{background-image:repeating-radial-gradient(circle at 0 0,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+[data-texture="grid"] .section--dark{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px}
+[data-texture="silk"] .section--dark{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 30px)}
+.scheme::before{opacity:.2;background-size:64px 64px}
+
+/* 48.2. Шапка секции — редакционная сетка: заголовок слева, лид справа. */
+@media (min-width:1100px){
+  .head{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);column-gap:clamp(36px,4.4vw,84px);align-items:end;max-width:none}
+  .head .kicker{grid-column:1/-1}
+  .head h2{grid-column:1;grid-row:2;margin-bottom:0}
+  .head .lead{grid-column:2;grid-row:2;padding-bottom:10px}
+  .head::after{grid-column:1;grid-row:3;margin-top:26px}
+  .head:not(:has(.lead)) h2{grid-column:1/-1}
+}
+
+/* 48.3. Отзывы — редакционные: без белых коробок, тонкая линия сверху. */
+.reviews{gap:clamp(18px,2.2vw,30px) clamp(24px,3vw,52px)}
+.review{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:clamp(20px,2.4vw,30px) 0;gap:13px}
+.review:hover{transform:none;box-shadow:none;border-top-color:var(--accent-line)}
+.review--lead{padding:clamp(22px,2.8vw,36px) 0}
+.reviews--featured{gap:clamp(18px,2.2vw,28px) clamp(24px,3vw,52px)}
+.reviewL{padding:clamp(18px,2.2vw,28px) 0}
+.reviewL blockquote{font-size:clamp(16px,1.7vw,21px);line-height:1.5;max-width:64ch}
+.revStats{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:clamp(16px,2vw,26px) 0;justify-content:space-between;gap:clamp(18px,2.6vw,44px)}
+.revStats__num{font-size:clamp(34px,4.2vw,56px)}
+.review.is-long .review__text,.reviewL.is-long blockquote{max-height:8.6em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 56%,transparent 100%)}
+.review.is-long.is-open .review__text,.reviewL.is-long.is-open blockquote{max-height:none;-webkit-mask-image:none;mask-image:none}
+.review__more{margin-top:4px;align-self:flex-start;border:0;background:none;padding:0 0 2px;cursor:pointer;font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent-line);transition:color .3s,border-color .3s}
+.review__more:hover{color:var(--accent-2);border-color:var(--accent-2)}
+
+/* 48.4. Карточки: без белой заливки и скругления «приложения». */
+.type,.amen,.pay{background:transparent;border-color:var(--line);border-radius:12px}
+.types__grid--chips .type{background:var(--accent-soft);border-color:var(--accent-line)}
+.promo{border-radius:12px}
+.progs__card,.whyCard,.price__card,.stepsV__item,.gal__cell,.galW__cell,.galS__cell{border-radius:12px}
+.progs__card,.whyCard,.price__card{background:transparent}
+
+/* 48.5. Ритм: плотные секции — ближе, тёмные — воздушнее. */
+.section{padding:clamp(56px,7vw,112px) 0}
+.section--dark{padding:clamp(64px,8.6vw,140px) 0}
+#types,#amenities,#pay,#promos{padding-top:clamp(42px,5.4vw,86px);padding-bottom:clamp(42px,5.4vw,86px)}
+
+/* 48.6. Геометрический дисплейный шрифт в заголовках — светлее. */
+[data-type="display"] h2{font-weight:600}
+[data-type="display"] .hero__title{font-weight:700}
+
+
+/* ==== 49. АРТ-ДИРЕКШЕН: подпись-чертёж и анти-слаповые законы ====
+
+/* 49.1. ПОДПИСЬ: своя графика клиента, которую играет посетитель.
+        Перекрестие идёт за курсором — как карандаш по чертежу.
+        Повтор: первый экран, полоса-чертёж, подвал. */
+.sig{position:absolute;z-index:0;pointer-events:none;color:var(--accent);--sch-accent:var(--accent)}
+.sig__art{position:absolute;inset:0}
+.sig__art .scheme__svg{width:100%;height:100%}
+.sig__cross{position:absolute;left:var(--px,50%);top:var(--py,50%);background:currentColor;opacity:.4;transition:left .18s linear,top .18s linear}
+.sig__cross--h{width:min(34vw,520px);height:1px;transform:translate(-50%,-50%)}
+.sig__cross--v{width:1px;height:min(24vw,340px);transform:translate(-50%,-50%)}
+.sig__dot{position:absolute;left:var(--px,50%);top:var(--py,50%);width:10px;height:10px;border:1px solid currentColor;border-radius:50%;transform:translate(-50%,-50%);transition:left .18s linear,top .18s linear}
+.sig__dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:currentColor;opacity:.6}
+.hero .sig{opacity:.34}
+.hero--poster .sig{opacity:.2}
+.hero--stack .sig{opacity:.2}
+.sig__cross,.sig__dot{transition-property:left,top;transition-duration:.18s;transition-timing-function:linear}
+@media (prefers-reduced-motion:reduce){.sig__cross,.sig__dot{transition:none}}
+@media (max-width:899px){.sig{opacity:.16!important}.sig__cross,.sig__dot{display:none}}
+
+/* 49.2. КОНТЕНТ НЕ ПРЯЧЕТСЯ: без JS страница обязана быть читаемой.
+        Скрытое до появления — анти-паттерн award-дизайна. */
+.reveal{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .reveal.is-in{opacity:1;transform:none}
+
+/* 49.3. БЕЗ HOVER-ПОДЪЁМОВ: карточка реагирует цветом и линией, а не прыжком. */
+.type:hover,.amen:hover,.pay:hover,.progs__card:hover,.whyCard:hover,.price__card:hover{transform:none;box-shadow:none}
+.type:hover{border-color:var(--accent-line)}
+.amen:hover{border-color:var(--accent-line)}
+.pay:hover{border-color:var(--accent-line)}
+.progs__card:hover,.whyCard:hover,.price__card:hover{border-color:var(--accent-line)}
+.type:hover .type__t,.amen:hover .amen__t{color:var(--accent)}
+
+/* 49.4. ССЫЛКА: подчёркивание проявляется, а не заливается слева. */
+.nav a::after{right:0;opacity:0;transition:opacity .35s var(--ease)}
+.nav a:hover::after{opacity:1}
+
+/* 49.5. Акцентная линия под заголовком дорисовывается при появлении. */
+.head::after{transform:scaleX(0);transform-origin:left center;transition:transform 1s var(--ease)}
+.head.is-in::after{transform:scaleX(1)}
+
+/* 49.6. ДИСПЛЕЙ: размер задаёт направление, а не привычка. */
+.hero__title{font-size:clamp(30px,5.2vw,78px)}
+h2{font-size:clamp(30px,4.4vw,62px)}
+
+/* ==== 50. ПОДПИСЬ: где стоит чертёж клиента в каждой механике ====
+   Подпись — это схема из digital-art.js: своя графика, выведенная из
+   предмета клиента. Она повторяется в трёх точках (первый экран, полоса-
+   чертёж, подвал), и её играет посетитель: перекрестие идёт за курсором. */
+.hero__in{position:relative;z-index:1}
+.sig__art{position:relative}
+.sig__art .scheme__svg{width:100%;height:auto;display:block}
+.foot{position:relative;overflow:hidden}
+.hero .sig--full{left:0;right:0;bottom:-8%;width:100%;opacity:.14}
+.hero .sig--stack{left:50%;top:54%;transform:translate(-50%,-50%);width:min(1100px,92%);opacity:.16}
+.hero .sig--mosaic{right:-6%;bottom:-10%;width:min(900px,62%);opacity:.2}
+.hero .sig--poster{left:-4%;top:48%;transform:translateY(-50%);width:min(780px,66%);opacity:.17}
+.hero .sig--split{right:-5%;top:50%;transform:translateY(-50%);width:min(860px,64%);opacity:.2}
+.hero .sig--frame{right:-4%;top:50%;transform:translateY(-50%);width:min(820px,62%);opacity:.2}
+.sig--foot{right:-4%;bottom:-10%;width:min(720px,52%);opacity:.13}
+.scheme__art .sig__cross{background:var(--gold-2);opacity:.55}
+.scheme__art .sig__dot{border-color:var(--gold-2)}
+.scheme__art .sig__dot::after{background:var(--gold-2)}

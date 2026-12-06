@@ -1,6 +1,6 @@
 {
   "slug": "autospas",
-  "builtAt": "2026-12-06T16:38:56.573Z",
+  "builtAt": "2026-12-06T16:59:25.872Z",
   "palette": "graphite",
   "type": "display",
   "texture": "grid",
@@ -16,6 +16,7 @@
     "gallery:mosaic",
     "journey:default",
     "why:timeline",
+    "pull:default",
     "reviews:list",
     "faq:details",
     "findus:default",
@@ -36,5 +37,5 @@
     "rev-1.jpg",
     "rev-3.jpg"
   ],
-  "bytes": 55463
+  "bytes": 57991
 }

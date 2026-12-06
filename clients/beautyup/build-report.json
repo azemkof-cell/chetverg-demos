@@ -1,6 +1,6 @@
 {
   "slug": "beautyup",
-  "builtAt": "2026-12-06T16:38:56.779Z",
+  "builtAt": "2026-12-06T16:59:26.197Z",
   "palette": "rose",
   "type": "serif",
   "texture": "silk",
@@ -14,6 +14,7 @@
     "scheme:default",
     "gallery:mosaic",
     "pay:chips",
+    "pull:default",
     "reviews:cards",
     "faq:details",
     "findus:default",
@@ -34,5 +35,5 @@
     "work-4.jpg",
     "work-7.jpg"
   ],
-  "bytes": 57401
+  "bytes": 58426
 }

@@ -1,6 +1,6 @@
 {
   "slug": "shkafulkin",
-  "builtAt": "2026-12-06T16:38:56.465Z",
+  "builtAt": "2026-12-06T16:59:25.755Z",
   "palette": "walnut",
   "type": "cond",
   "texture": "silk",
@@ -16,6 +16,7 @@
     "journey:default",
     "amenities:grid",
     "pay:chips",
+    "pull:default",
     "reviews:cards",
     "faq:details",
     "findus:default",
@@ -38,5 +39,5 @@
     "rev-47.jpg",
     "work-6.jpg"
   ],
-  "bytes": 89915
+  "bytes": 88429
 }

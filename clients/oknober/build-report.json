@@ -1,6 +1,6 @@
 {
   "slug": "oknober",
-  "builtAt": "2026-12-06T16:38:56.682Z",
+  "builtAt": "2026-12-06T16:59:25.985Z",
   "palette": "sky",
   "type": "human",
   "texture": "light",
@@ -15,6 +15,7 @@
     "promos:cards",
     "journey:default",
     "gallery:strip",
+    "pull:default",
     "reviews:featured",
     "faq:details",
     "findus:default",
@@ -39,5 +40,5 @@
     "work-10.jpg",
     "work-8.jpg"
   ],
-  "bytes": 63020
+  "bytes": 63946
 }

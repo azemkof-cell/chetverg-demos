@@ -1,6 +1,6 @@
 {
   "slug": "fotostudiya19",
-  "builtAt": "2026-12-06T16:38:56.351Z",
+  "builtAt": "2026-12-06T16:59:25.640Z",
   "palette": "midnight",
   "type": "display",
   "texture": "grain",
@@ -14,6 +14,7 @@
     "calc:panel",
     "amenities:grid",
     "pay:chips",
+    "pull:default",
     "reviews:featured",
     "trust:default",
     "faq:details",
@@ -34,5 +35,5 @@
     "work-5.jpg",
     "work-9.jpg"
   ],
-  "bytes": 47482
+  "bytes": 49171
 }
