@@ -1,6 +1,6 @@
 {
   "slug": "shkafulkin",
-  "builtAt": "2026-12-06T16:34:59.821Z",
+  "builtAt": "2026-12-06T16:38:56.465Z",
   "palette": "walnut",
   "type": "cond",
   "texture": "silk",
@@ -38,5 +38,5 @@
     "rev-47.jpg",
     "work-6.jpg"
   ],
-  "bytes": 89893
+  "bytes": 89915
 }
