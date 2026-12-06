@@ -912,6 +912,33 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .scheme__cap{margin:26px 0 0;text-align:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2)}
 @keyframes march{to{stroke-dashoffset:-160}}
 
+/* ==== 45. ЕДИНЫЙ ЯЗЫК СТРАНИЦЫ: хребет, нумерация, ритм ====
+   Блоки нумеруются и связаны одной вертикальной линией — страница читается
+   как один документ (чертёжный лист), а не как набор одинаковых секций. */
+.sec__n{display:none}
+@media (min-width:1340px){
+  .section::before{content:'';position:absolute;top:0;bottom:0;left:calc(50% - var(--maxw)/2 - 34px);width:1px;background:currentColor;opacity:.10}
+  .sec__n{position:absolute;left:calc(50% - var(--maxw)/2 - 34px);top:clamp(26px,3.8vw,56px);transform:translateX(-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;opacity:.42;font-family:var(--f-display);font-size:10px;letter-spacing:.02em;z-index:2}
+}
+.head::after{content:'';display:block;width:54px;height:2px;margin-top:20px;background:var(--accent);opacity:.9}
+
+/* список направлений — редакционная колонка с номерами */
+.types__grid--rows{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:typ}
+.types__grid--rows .type{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:baseline;padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;counter-increment:typ;transition:none}
+.types__grid--rows .type::before{content:counter(typ,decimal-leading-zero);font-family:var(--f-display);font-size:11.5px;letter-spacing:.16em;color:var(--accent);opacity:.85}
+.types__grid--rows .type__t{font-size:clamp(15.5px,1.4vw,18px)}
+.types__grid--rows .type__x{text-align:right}
+.types__grid--rows .type:hover{transform:none;background:none;box-shadow:none;border-color:var(--line)}
+@media (min-width:900px){
+  .types__grid--rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(30px,4.4vw,64px)}
+}
+
+/* цифры рельсом: крупно, разделители вертикальные */
+.facts--rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}
+.facts--rail .fact{padding:clamp(16px,2.2vw,26px) clamp(14px,1.8vw,24px);border-left:1px solid var(--line)}
+.facts--rail .fact:first-child{padding-left:0;border-left:0}
+.facts--rail .fact b{color:var(--ink)}
+
 /* полоса прогресса чтения страницы */
 .progress{position:fixed;top:0;left:0;z-index:70;height:2px;width:var(--p,0%);background:linear-gradient(90deg,var(--gold-2),var(--accent));transition:width .08s linear}
 @media (prefers-reduced-motion:reduce){

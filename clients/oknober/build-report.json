@@ -1,13 +1,13 @@
 {
   "slug": "oknober",
-  "builtAt": "2026-12-06T16:14:23.920Z",
+  "builtAt": "2026-12-06T16:26:16.744Z",
   "palette": "sky",
   "type": "human",
   "texture": "light",
   "hero": "frame",
   "sections": [
     "ticker:default",
-    "types:cards",
+    "types:rows",
     "materials:default",
     "scheme:default",
     "calc:panel",
@@ -39,5 +39,5 @@
     "work-10.jpg",
     "work-8.jpg"
   ],
-  "bytes": 62316
+  "bytes": 62998
 }
