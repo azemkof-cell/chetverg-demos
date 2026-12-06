@@ -1,6 +1,6 @@
 {
   "slug": "autospas",
-  "builtAt": "2026-12-06T15:58:42.288Z",
+  "builtAt": "2026-12-06T16:14:23.807Z",
   "palette": "graphite",
   "type": "display",
   "texture": "grid",
@@ -9,6 +9,7 @@
     "ticker:default",
     "facts:cards",
     "types:chips",
+    "scheme:default",
     "calc:panel",
     "pay:chips",
     "amenities:grid",
@@ -35,5 +36,5 @@
     "rev-1.jpg",
     "rev-3.jpg"
   ],
-  "bytes": 52894
+  "bytes": 54707
 }

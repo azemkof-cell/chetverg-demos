@@ -359,7 +359,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .review__stars{color:var(--gold);font-size:15px;letter-spacing:.12em}
 .review blockquote{margin:0;font-size:15px;line-height:1.72;color:var(--ink)}
 .review figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
-.review figcaption b,.reviewL__meta b{color:var(--ink);font-weight:700}
+.review figcaption b,.reviewL__meta b{color:var(--ink);font-weight:700;white-space:nowrap}
 .reviewsL{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:960px}
 .reviewL{margin:0;padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line);display:grid;gap:16px}
 .reviewL blockquote{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(17px,2vw,24px);line-height:1.42;letter-spacing:-.02em;color:var(--ink)}
@@ -792,7 +792,12 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 
 /* ==== 42. НОВЫЕ БЛОКИ v4: TYPES, AMENITIES, CALC, PAY, PROMOS, ОТЗЫВЫ ==== */
 
-.nw{white-space:nowrap}
+/* Слово с дефисом не рвётся по строкам: «QR-код» не должен превращаться
+   в «QR-» + «код». Важно: правила вида .hero__stackFact span делают ЛЮБОЙ span
+   блочным и задают ему шрифт подписи — из-за этого значение в герое
+   («3750–4500 ₽») разъезжалось на две строки. Поэтому .nw возвращает всё
+   от родителя и остаётся строчным. Правило стоит после всех span-правил. */
+span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit;font-style:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;white-space:nowrap;vertical-align:baseline}
 
 /* --- TYPES: стена направлений, марок и видов работ --- */
 .types{display:grid;gap:clamp(26px,3vw,46px)}
@@ -822,6 +827,8 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .calc{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}
 .calc__price{display:grid;gap:8px;padding:clamp(22px,2.6vw,34px);border:1px solid var(--gold-soft);border-radius:var(--r-lg);background:var(--dark-glass)}
 .calc__num{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.04;letter-spacing:-.045em;color:var(--gold-2);font-variant-numeric:tabular-nums}
+/* длинное значение (диапазон с валютой) уменьшаем, чтобы валюта не уехала на вторую строку */
+.calc__num--long{font-size:clamp(26px,3vw,46px)}
 .calc__unit{font-size:14px;letter-spacing:.06em;color:var(--on-dark-2)}
 .calc__rows{list-style:none;margin:0;padding:0;display:grid}
 .calc__row{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:baseline;padding:15px 0;border-top:1px solid var(--line-dark)}
@@ -857,8 +864,8 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .revStats__track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--accent))}
 .revStats__n{text-align:right;font-variant-numeric:tabular-nums}
 .review__text{margin:0;font-size:15px;line-height:1.72;color:var(--ink)}
-.review__by{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
-.review__by b{color:var(--ink);font-weight:700}
+.review__by{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.review__by b{color:var(--ink);font-weight:700;white-space:nowrap}
 .review__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
 .review__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .reviewL__stars{color:var(--gold);letter-spacing:.1em}
@@ -886,5 +893,29 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 }
 @media (prefers-reduced-motion:reduce){
   .type:hover,.amen:hover,.pay:hover{transform:none !important}
+}
+
+/* ==== 44. СВОЯ ГРАФИКА: схема-чертёж между блоками ====
+   Это работа студии, а не материалы клиента: тонкие линии, пунктир,
+   узлы. Показывает графический уровень и разбавляет страницу. */
+.scheme{position:relative;overflow:hidden;background:var(--dark);color:var(--on-dark-2);--sch-accent:var(--gold-2);padding:clamp(26px,3.2vw,48px) 0}
+.scheme::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);background-size:46px 46px;opacity:.34}
+.scheme__in{position:relative;z-index:1}
+.scheme__art{position:relative;padding:clamp(12px,1.5vw,20px);border:1px solid var(--line-dark)}
+.scheme__svg{display:block;width:100%;height:auto}
+.scheme__svg .ln{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.62}
+.scheme__svg .acc{fill:none;stroke:var(--sch-accent);stroke-width:1.8;opacity:.95}
+.scheme__svg .dash{fill:none;stroke:currentColor;stroke-width:1.1;stroke-dasharray:7 9;opacity:.45;animation:march 9s linear infinite}
+.scheme__svg .fill{fill:var(--sch-accent);opacity:.10;stroke:none}
+.scheme__svg .node{fill:var(--sch-accent);stroke:none}
+.scheme__svg .cap{fill:currentColor;font-family:var(--f-display);font-size:17px;letter-spacing:.14em;opacity:.45}
+.scheme__cap{margin:26px 0 0;text-align:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2)}
+@keyframes march{to{stroke-dashoffset:-160}}
+
+/* полоса прогресса чтения страницы */
+.progress{position:fixed;top:0;left:0;z-index:70;height:2px;width:var(--p,0%);background:linear-gradient(90deg,var(--gold-2),var(--accent));transition:width .08s linear}
+@media (prefers-reduced-motion:reduce){
+  .scheme__svg .dash{animation:none}
+  .progress{transition:none}
 }
 

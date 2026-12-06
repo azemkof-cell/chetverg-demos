@@ -559,6 +559,61 @@
     });
   }
 
+  /* ---- 10. счётчики: число растёт, когда блок появился ---- */
+
+  function initCounters() {
+    var items = qsa('[data-count]');
+    if (!items.length || reduceMotion()) return;
+    var IO = win.IntersectionObserver;
+
+    function run(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var dec = parseInt(el.getAttribute('data-count-dec'), 10) || 0;
+      var sep = el.getAttribute('data-count-sep') || '.';
+      if (isNaN(target)) return;
+      var dur = 1100, t0 = null;
+
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        var v = target * e;
+        var s = dec ? v.toFixed(dec) : String(Math.round(v));
+        if (sep === ',') s = s.replace('.', ',');
+        el.textContent = s;
+        if (p < 1) win.requestAnimationFrame(frame);
+      }
+      win.requestAnimationFrame(frame);
+    }
+
+    if (!IO) { items.forEach(run); return; }
+    var io = new IO(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        run(entry.target);
+      });
+    }, { threshold: 0.35 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- 11. полоса прогресса ---- */
+
+  function initProgress() {
+    var bar = qs('[data-progress]');
+    if (!bar) return;
+    function upd() {
+      var h = doc.documentElement.scrollHeight - win.innerHeight;
+      var p = h > 0 ? pageY() / h : 0;
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      bar.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+    }
+    on(win, 'scroll', upd, PASSIVE);
+    on(win, 'resize', upd, PASSIVE);
+    upd();
+  }
+
   /* ------------------------------ старт ------------------------------- */
 
   function initAll() {
@@ -573,6 +628,8 @@
     initMenu();
     initHeader();
     initFilm();
+    initCounters();
+    initProgress();
     fitHeadings();
     /* после загрузки шрифтов кегль может измениться — пересчитываем */
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
