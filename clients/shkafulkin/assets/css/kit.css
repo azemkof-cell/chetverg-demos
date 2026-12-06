@@ -1103,3 +1103,37 @@ h2{font-size:clamp(30px,4.4vw,62px)}
 .scheme__art .sig__cross{background:var(--gold-2);opacity:.55}
 .scheme__art .sig__dot{border-color:var(--gold-2)}
 .scheme__art .sig__dot::after{background:var(--gold-2)}
+
+/* ==== 51. АРТ-НАПРАВЛЕНИЕ КЛИЕНТА: обработка фото и поверхностей ====
+   data-direction на <html>: object | material | process | editorial | illustrated.
+   Разные фотографии должны читаться одним голосом, а страницы пяти
+   клиентов — выглядеть по-разному. */
+
+/* object: фотография — предмет. Глубокая тень, чистый контраст. */
+[data-direction="object"] .hero__photo{box-shadow:var(--shadow-2)}
+[data-direction="object"] .hero__photo img{filter:contrast(1.06) saturate(1.03)}
+[data-direction="object"] .gal__cell img,[data-direction="object"] .mat__img{filter:contrast(1.05) saturate(1.02)}
+[data-direction="object"] .gal__cell:hover img,[data-direction="object"] .galW__cell:hover img{transform:scale(1.04)}
+
+/* material: тёплый мягкий свет, скругление крупнее, никакой резкости. */
+[data-direction="material"] .hero__photo img{filter:saturate(.92) brightness(1.04) contrast(.97)}
+[data-direction="material"] .gal__cell img,[data-direction="material"] .galW__cell img,[data-direction="material"] .galS__cell img,[data-direction="material"] .mat__img{filter:saturate(.9) brightness(1.04) contrast(.97)}
+[data-direction="material"] .gal__cell,[data-direction="material"] .mat{border-radius:18px}
+[data-direction="material"] .section{--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* process: все фотографии через один фильтр — чертёжный дуотон. */
+[data-direction="process"] .gal__cell img,[data-direction="process"] .galW__cell img,[data-direction="process"] .galS__cell img,[data-direction="process"] .mat__img,[data-direction="process"] .film__img{filter:grayscale(.92) contrast(1.12) brightness(1.03)}
+[data-direction="process"] .gal__cell::after,[data-direction="process"] .galW__cell::after,[data-direction="process"] .galS__cell::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--accent);mix-blend-mode:color;opacity:.5}
+[data-direction="process"] .gal__cell figcaption{z-index:2}
+
+/* editorial: видимая сетка колонок вместо текстуры. */
+[data-direction="editorial"] body{background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:25% 100%}
+[data-direction="editorial"] .gal__cell img{filter:saturate(.95) contrast(1.04)}
+
+/* illustrated: плоские заливки вместо рамок. */
+[data-direction="illustrated"] .amen{background:var(--accent-soft);border-color:transparent}
+[data-direction="illustrated"] .type{background:var(--accent-soft);border-color:transparent}
+[data-direction="illustrated"] .hero__photo img{filter:saturate(1.06) brightness(1.02)}
+
+/* Угловые метки на кадрах первого экрана (split, frame). */
+.hero__photo .hero__ticks,.hero--frame .hero__ticks{color:var(--gold-2);opacity:.9}
