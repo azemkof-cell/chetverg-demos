@@ -38,13 +38,13 @@
    Палитра ниже переопределяет весь набор целиком. */
 :root{
   /* фон и поверхности */ --bg:#f6efe6; --bg-2:#fbf7f1; --ink:#1b1310; --muted:#6f635b;
-  /* акценты */ --accent:#c2543a; --accent-2:#e0714f;
-  --accent-soft:rgba(194,84,58,.07); --accent-line:rgba(194,84,58,.30);
-  --gold:#d9a441; --gold-2:#f0cd8a; --gold-soft:rgba(217,164,65,.16);
+  /* акценты */ --accent:#b14d35; --accent-2:#e0714f;
+  --accent-soft:rgba(177,77,53,.07); --accent-line:rgba(177,77,53,.30);
+  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(217,164,65,.16);
   /* тёмные секции */ --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
   --on-dark-2:rgba(247,241,232,.70); --dark-glass:rgba(20,14,10,.82);
   /* линии */ --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
-  /* свечение первого экрана */ --glow-a:rgba(194,84,58,.34); --glow-b:rgba(217,164,65,.14);
+  /* свечение первого экрана */ --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   /* шрифты, движение, ширина */
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
   /* геометрия и тени — от палитры не зависят */
@@ -55,39 +55,39 @@
 /* ==== 3. ПАЛИТРЫ: data-palette на <html> (весь набор токенов) ==== */
 [data-palette="terracotta"]{
   --bg:#f6efe6; --bg-2:#fbf7f1; --ink:#1b1310; --muted:#6f635b;
-  --accent:#c2543a; --accent-2:#e0714f;
-  --accent-soft:rgba(194,84,58,.07); --accent-line:rgba(194,84,58,.30);
-  --gold:#d9a441; --gold-2:#f0cd8a; --gold-soft:rgba(217,164,65,.16);
+  --accent:#b14d35; --accent-2:#e0714f;
+  --accent-soft:rgba(177,77,53,.07); --accent-line:rgba(177,77,53,.30);
+  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(217,164,65,.16);
   --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
   --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(194,84,58,.34); --glow-b:rgba(217,164,65,.14);
+  --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="graphite"]{
   --bg:#f3f4f6; --bg-2:#ffffff; --ink:#16181c; --muted:#5f6672;
-  --accent:#d2453a; --accent-2:#e8695f;
-  --accent-soft:rgba(210,69,58,.07); --accent-line:rgba(210,69,58,.30);
-  --gold:#b08d4f; --gold-2:#d7bb85; --gold-soft:rgba(176,141,79,.18);
+  --accent:#ca392e; --accent-2:#e8695f;
+  --accent-soft:rgba(202,57,46,.07); --accent-line:rgba(202,57,46,.30);
+  --gold:#b08d4f; --gold-2:#d7bb85; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(176,141,79,.18);
   --dark:#1b1d21; --dark-2:#26292e; --on-dark:#f4f5f7;
   --line:rgba(22,24,28,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(210,69,58,.30); --glow-b:rgba(176,141,79,.12);
+  --glow-a:rgba(202,57,46,.30); --glow-b:rgba(176,141,79,.12);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sand"]{
   --bg:#f7f2e8; --bg-2:#fdfaf3; --ink:#23261f; --muted:#6b6f63;
-  --accent:#4f7a5a; --accent-2:#6e9c78;
-  --accent-soft:rgba(79,122,90,.08); --accent-line:rgba(79,122,90,.30);
-  --gold:#c9a25e; --gold-2:#e0c592; --gold-soft:rgba(201,162,94,.18);
+  --accent:#4d7658; --accent-2:#6e9c78;
+  --accent-soft:rgba(77,118,88,.08); --accent-line:rgba(77,118,88,.30);
+  --gold:#c9a25e; --gold-2:#e0c592; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(201,162,94,.18);
   --dark:#1e241d; --dark-2:#2b332a; --on-dark:#f3efe3;
   --line:rgba(35,38,31,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(79,122,90,.32); --glow-b:rgba(201,162,94,.16);
+  --glow-a:rgba(77,118,88,.32); --glow-b:rgba(201,162,94,.16);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="paper"]{
   --bg:#f5f7fa; --bg-2:#ffffff; --ink:#171c24; --muted:#5d6672;
   --accent:#2f6fb0; --accent-2:#5b93cb;
   --accent-soft:rgba(47,111,176,.08); --accent-line:rgba(47,111,176,.30);
-  --gold:#c8a96a; --gold-2:#dfc694; --gold-soft:rgba(200,169,106,.18);
+  --gold:#c8a96a; --gold-2:#dfc694; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(200,169,106,.18);
   --dark:#171c24; --dark-2:#222933; --on-dark:#f2f5f9;
   --line:rgba(23,28,36,.13); --line-dark:rgba(255,255,255,.15);
   --glow-a:rgba(47,111,176,.30); --glow-b:rgba(200,169,106,.14);
@@ -313,7 +313,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .price{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
 .price__card{position:relative;margin:0;padding:clamp(22px,2.4vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);display:flex;flex-direction:column;gap:8px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .price__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
-.price__card h4{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.5vw,19px);letter-spacing:-.02em}
+.price__card h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.5vw,19px);letter-spacing:-.02em}
 .price__value{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-height:1.05;font-size:clamp(28px,3.2vw,44px);color:var(--accent)}
 .price__unit{font-size:13px;color:var(--muted)}
 .price__card ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)}
@@ -407,7 +407,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .foot__brand b{font-family:var(--f-display);font-size:18px;color:var(--on-dark)}
 .foot__brand span{font-size:14px;max-width:30ch}
 .foot__col{display:flex;flex-direction:column;gap:8px;font-size:14.5px}
-.foot__col h4{margin:0 0 6px;font-family:var(--f-display);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.foot__col h3{margin:0 0 6px;font-family:var(--f-display);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .foot__col a{color:var(--on-dark-2);text-decoration:none;transition:color .3s}
 .foot__col a:hover{color:var(--gold-2)}
 .foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(34px,4vw,60px);padding-top:22px;border-top:1px solid var(--line-dark);font-size:12.5px;color:var(--on-dark-2)}
@@ -515,7 +515,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* карточки пакетов: та же структура .price, но в тёмной поверхности палитры */
 .studio .price__card{background:var(--dark-2);border-color:var(--line-dark);color:var(--on-dark)}
 .studio .price__card:hover{border-color:var(--accent-line)}
-.studio .price__card h4{color:var(--on-dark)}
+.studio .price__card h3{color:var(--on-dark)}
 .studio .price__value{color:var(--gold-2)}
 .studio .price__unit{color:var(--on-dark-2)}
 .studio .price__card ul{color:var(--on-dark-2)}
@@ -558,7 +558,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --bg:#0e1116; --bg-2:#151a21; --ink:#eef2f6; --muted:#9aa6b4;
   --accent:#4cc2e0; --accent-2:#8fd8ee;
   --accent-soft:rgba(76,194,224,.12); --accent-line:rgba(76,194,224,.34);
-  --gold:#c3a878; --gold-2:#e2cfa8; --gold-soft:rgba(195,168,120,.16);
+  --gold:#c3a878; --gold-2:#e2cfa8; --on-accent:#090b0f; --on-gold:#1a1206; --gold-soft:rgba(195,168,120,.16);
   --dark:#090b0f; --dark-2:#11151b; --on-dark:#eef2f6;
   --on-dark-2:rgba(238,242,246,.72);
   --line:rgba(238,242,246,.14); --line-dark:rgba(255,255,255,.16);
@@ -567,46 +567,46 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 }
 [data-palette="walnut"]{
   --bg:#f4ece1; --bg-2:#fbf6ee; --ink:#241a12; --muted:#75604e;
-  --accent:#b0562f; --accent-2:#cf7a4a;
-  --accent-soft:rgba(176,86,47,.08); --accent-line:rgba(176,86,47,.30);
-  --gold:#b08b4a; --gold-2:#dcbe7e; --gold-soft:rgba(176,139,74,.18);
+  --accent:#a7522c; --accent-2:#cf7a4a;
+  --accent-soft:rgba(167,82,44,.08); --accent-line:rgba(167,82,44,.30);
+  --gold:#b08b4a; --gold-2:#dcbe7e; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(176,139,74,.18);
   --dark:#241811; --dark-2:#31231a; --on-dark:#f6eee2;
   --on-dark-2:rgba(246,238,226,.70);
   --line:rgba(36,26,18,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(176,86,47,.30); --glow-b:rgba(176,139,74,.14);
+  --glow-a:rgba(167,82,44,.30); --glow-b:rgba(176,139,74,.14);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="olive"]{
   --bg:#eef0ea; --bg-2:#f8faf5; --ink:#1d221b; --muted:#616a58;
-  --accent:#8fae17; --accent-2:#a9c63a;
-  --accent-soft:rgba(143,174,23,.10); --accent-line:rgba(143,174,23,.34);
-  --gold:#9a8340; --gold-2:#c3ac6b; --gold-soft:rgba(154,131,64,.16);
+  --accent:#5f730f; --accent-2:#a9c63a;
+  --accent-soft:rgba(95,115,15,.10); --accent-line:rgba(95,115,15,.34);
+  --gold:#9a8340; --gold-2:#c3ac6b; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(154,131,64,.16);
   --dark:#12160f; --dark-2:#1c2118; --on-dark:#eef1e8;
   --on-dark-2:rgba(238,241,232,.70);
   --line:rgba(29,34,27,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(143,174,23,.28); --glow-b:rgba(154,131,64,.12);
+  --glow-a:rgba(95,115,15,.28); --glow-b:rgba(154,131,64,.12);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sky"]{
   --bg:#f2f7fc; --bg-2:#ffffff; --ink:#12212f; --muted:#5a6b7a;
-  --accent:#2f7fd0; --accent-2:#63a6e6;
-  --accent-soft:rgba(47,127,208,.07); --accent-line:rgba(47,127,208,.28);
-  --gold:#b9944f; --gold-2:#d9bc83; --gold-soft:rgba(185,148,79,.15);
+  --accent:#2a72ba; --accent-2:#63a6e6;
+  --accent-soft:rgba(42,114,186,.07); --accent-line:rgba(42,114,186,.28);
+  --gold:#b9944f; --gold-2:#d9bc83; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(185,148,79,.15);
   --dark:#0f1b26; --dark-2:#16283a; --on-dark:#eef5fb;
   --on-dark-2:rgba(238,245,251,.72);
   --line:rgba(18,33,47,.11); --line-dark:rgba(255,255,255,.15);
-  --glow-a:rgba(47,127,208,.26); --glow-b:rgba(185,148,79,.12);
+  --glow-a:rgba(42,114,186,.26); --glow-b:rgba(185,148,79,.12);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="rose"]{
   --bg:#fbf1ef; --bg-2:#fff9f7; --ink:#2c1d21; --muted:#7a6167;
-  --accent:#b96a7c; --accent-2:#d38f9d;
-  --accent-soft:rgba(185,106,124,.08); --accent-line:rgba(185,106,124,.30);
-  --gold:#a2764f; --gold-2:#cfa47a; --gold-soft:rgba(162,118,79,.16);
+  --accent:#ac5065; --accent-2:#d38f9d;
+  --accent-soft:rgba(172,80,101,.08); --accent-line:rgba(172,80,101,.30);
+  --gold:#a77951; --gold-2:#cfa47a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(167,121,81,.16);
   --dark:#241419; --dark-2:#322028; --on-dark:#f8efee;
   --on-dark-2:rgba(248,239,238,.72);
   --line:rgba(44,29,33,.12); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(185,106,124,.28); --glow-b:rgba(162,118,79,.14);
+  --glow-a:rgba(172,80,101,.28); --glow-b:rgba(167,121,81,.14);
   --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 
@@ -673,9 +673,14 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .film__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,20px);padding:16px clamp(18px,4vw,40px);background:var(--dark-2);border-top:1px solid var(--line-dark)}
 .film__btn{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line-dark);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:17px;line-height:1;cursor:pointer;transition:transform .35s var(--ease),background .35s var(--ease)}
 .film__btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.film__dots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;min-width:0}
-.film__dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid var(--line-dark);background:transparent;cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
-.film__dots button.is-on{background:var(--gold);border-color:var(--gold);transform:scale(1.3)}
+.film__dots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;min-width:0}
+/* кнопка 24×24: палец должен попасть, а не промахнуться между точками
+   (Lighthouse: target-size). Видимая точка — 10px, она живёт внутри
+   псевдоэлемента, сама кнопка остаётся невидимой. */
+.film__dots button{position:relative;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+.film__dots button::before{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;transform:translate(-50%,-50%);transition:background .3s var(--ease),transform .3s var(--ease)}
+.film__dots button:hover::before{border-color:var(--gold)}
+.film__dots button.is-on::before{background:var(--gold);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.3)}
 .film__count{font-size:13px;letter-spacing:.06em;color:var(--on-dark-2);font-variant-numeric:tabular-nums}
 
 /* ==== 35. НОВАЯ СЕКЦИЯ: FINDUS — как нас найти (карта только на CSS) ==== */
@@ -1225,9 +1230,11 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 .fact b,.calc__v,.revStats__num,.hero__numB,.book__list b,.types__glabel{font-variant-numeric:tabular-nums}
 
 /* ==== 54. ПЛАШКА РЕЙТИНГА НА УГЛУ КАДРА (механика frame) ==== */
-.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;place-content:center;gap:2px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:#2a1c0c;text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
+.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;place-content:center;gap:2px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--on-gold);text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
 .hero__corner b{display:block;font-family:var(--f-display);font-weight:800;font-size:23px;line-height:1;letter-spacing:-.03em}
-.hero__corner span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.78;line-height:1.2}
+/* без opacity: полупрозрачная подпись на золоте не набирала 4.5:1
+   (Lighthouse: color-contrast) — иерархию держит кегль, а не прозрачность. */
+.hero__corner span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
 @media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:82px;height:82px}.hero__corner b{font-size:18px}.hero__corner span{font-size:8.5px}}
 /* ==== 55. КРУГ v17: ПОЛЕВАЯ ПОДПИСЬ И ПЕРЕНОСЫ ==== */
 
@@ -1258,6 +1265,6 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
    откатывается; pretty не меняет перенос, а убирает «висячее» слово в конце
    абзаца. Оба свойства деградируют до обычного переноса там, где не
    поддержаны, — на них нельзя опираться в вёрстке. */
-h2,h3,.type__t,.amen__t,.price__card h4,.pull__text{text-wrap:balance}
+h2,h3,.type__t,.amen__t,.price__card h3,.pull__text{text-wrap:balance}
 p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text-wrap:pretty}
 

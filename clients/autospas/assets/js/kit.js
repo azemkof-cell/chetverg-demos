@@ -347,6 +347,8 @@
       if (open) panel.classList.add('is-open');
       else panel.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      /* имя кнопки совпадает с её состоянием: открыть / закрыть */
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       if (open) {
         prevOverflow = doc.body.style.overflow;
         doc.body.style.overflow = 'hidden';
@@ -644,6 +646,7 @@
      Текст клиента не сокращаем: он целиком в DOM, кнопка лишь раскрывает. */
   function initLongReviews() {
     var LIMIT = 420;
+    var seq = 0;
     qsa('.review__text, .reviewL blockquote').forEach(function (el) {
       var text = trim(el.textContent);
       if (text.length <= LIMIT) return;
@@ -654,11 +657,17 @@
       btn.type = 'button';
       btn.className = 'review__more';
       btn.textContent = 'Читать полностью';
-      el.setAttribute('aria-expanded', 'false');
+      /* aria-expanded живёт на кнопке, а не на цитате: на blockquote этот
+         атрибут недопустим (Lighthouse: aria-allowed-attr), и состояние
+         «показано / свернуто» относится именно к кнопке. Связь с текстом —
+         через aria-controls, текст получает свой id. */
+      if (!el.id) el.id = 'review-text-' + (++seq);
+      btn.setAttribute('aria-controls', el.id);
+      btn.setAttribute('aria-expanded', 'false');
       on(btn, 'click', function () {
         var open = card.classList.toggle('is-open');
         btn.textContent = open ? 'Свернуть' : 'Читать полностью';
-        el.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
       if (el.parentNode) el.parentNode.insertBefore(btn, el.nextSibling);
     });
