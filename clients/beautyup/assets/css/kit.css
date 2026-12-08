@@ -342,7 +342,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .gal__cell:hover img{transform:scale(1.04)}
 .gal__cell--tall img{aspect-ratio:3/4}
 .gal__cell--wide img{aspect-ratio:16/9}
-.gal__cell figcaption{position:absolute;inset:auto 0 0;padding:38px 16px 14px;font-size:13px;color:#fff;background:linear-gradient(to top,rgba(16,11,8,.88),rgba(16,11,8,0))}
+.gal__cell figcaption{position:absolute;inset:auto 0 0;padding:24px 16px 12px;font-size:13px;color:#fff;background:linear-gradient(to top,rgba(16,11,8,.92) 0%,rgba(16,11,8,.9) 70%,rgba(16,11,8,.45) 86%,rgba(16,11,8,0) 100%)}
 .galW{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .galW__cell{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
 .galW__cell img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1.3s var(--ease)}
@@ -662,7 +662,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .journey__mark::before{content:'шаг ' counter(jstep);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
 .journey__body{min-width:0}
 .journey__t{margin:0 0 8px;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.7vw,21px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.24)}
-.journey__x{margin:0;font-size:15px;line-height:1.66;color:var(--muted)}
+.journey__x{margin:0;max-width:66ch;font-size:15px;line-height:1.66;color:var(--muted)}
 
 /* ==== 34. НОВАЯ СЕКЦИЯ: FILM — кино-галерея (полная ширина) ==== */
 .section--film{position:relative;padding:0;background:var(--dark);color:var(--on-dark)}
@@ -1298,7 +1298,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
 
 /* Лид, вынесенный из липкой шапки, стоит в обычном потоке — снизу
    ему нужен воздух, иначе он прилипает к следующему блоку. */
-.lead--after{margin-bottom:clamp(18px,2.4vw,32px)}
+.lead--after{margin-bottom:clamp(18px,2.4vw,32px);max-width:66ch}
 
 /* --- липкая шапка длинного блока.
    Пока идёт длинный список (виды работ, отзывы), заголовок блока остаётся
