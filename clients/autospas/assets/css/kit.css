@@ -46,7 +46,7 @@
   /* линии */ --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
   /* свечение первого экрана */ --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   /* шрифты, движение, ширина */
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
   /* геометрия и тени — от палитры не зависят */
   --r-md:18px; --r-lg:26px;
   --shadow-1:0 24px 50px -28px rgba(20,12,8,.55); --shadow-2:0 50px 100px -46px rgba(0,0,0,.90);
@@ -61,7 +61,7 @@
   --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
   --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
   --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="graphite"]{
   --bg:#f3f4f6; --bg-2:#ffffff; --ink:#16181c; --muted:#5f6672;
@@ -71,7 +71,7 @@
   --dark:#1b1d21; --dark-2:#26292e; --on-dark:#f4f5f7;
   --line:rgba(22,24,28,.13); --line-dark:rgba(255,255,255,.14);
   --glow-a:rgba(202,57,46,.30); --glow-b:rgba(176,141,79,.12);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sand"]{
   --bg:#f7f2e8; --bg-2:#fdfaf3; --ink:#23261f; --muted:#6b6f63;
@@ -81,7 +81,7 @@
   --dark:#1e241d; --dark-2:#2b332a; --on-dark:#f3efe3;
   --line:rgba(35,38,31,.13); --line-dark:rgba(255,255,255,.14);
   --glow-a:rgba(77,118,88,.32); --glow-b:rgba(201,162,94,.16);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="paper"]{
   --bg:#f5f7fa; --bg-2:#ffffff; --ink:#171c24; --muted:#5d6672;
@@ -91,7 +91,7 @@
   --dark:#171c24; --dark-2:#222933; --on-dark:#f2f5f9;
   --line:rgba(23,28,36,.13); --line-dark:rgba(255,255,255,.15);
   --glow-a:rgba(47,111,176,.30); --glow-b:rgba(200,169,106,.14);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 
 /* ==== 4. БАЗА ==== */
@@ -564,7 +564,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --on-dark-2:rgba(238,242,246,.72);
   --line:rgba(238,242,246,.14); --line-dark:rgba(255,255,255,.16);
   --glow-a:rgba(76,194,224,.30); --glow-b:rgba(195,168,120,.12);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="walnut"]{
   --bg:#f4ece1; --bg-2:#fbf6ee; --ink:#241a12; --muted:#75604e;
@@ -575,7 +575,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --on-dark-2:rgba(246,238,226,.70);
   --line:rgba(36,26,18,.13); --line-dark:rgba(255,255,255,.14);
   --glow-a:rgba(167,82,44,.30); --glow-b:rgba(176,139,74,.14);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="olive"]{
   --bg:#eef0ea; --bg-2:#f8faf5; --ink:#1d221b; --muted:#616a58;
@@ -586,7 +586,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --on-dark-2:rgba(238,241,232,.70);
   --line:rgba(29,34,27,.13); --line-dark:rgba(255,255,255,.14);
   --glow-a:rgba(95,115,15,.28); --glow-b:rgba(154,131,64,.12);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sky"]{
   --bg:#f2f7fc; --bg-2:#ffffff; --ink:#12212f; --muted:#5a6b7a;
@@ -597,7 +597,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --on-dark-2:rgba(238,245,251,.72);
   --line:rgba(18,33,47,.11); --line-dark:rgba(255,255,255,.15);
   --glow-a:rgba(42,114,186,.26); --glow-b:rgba(185,148,79,.12);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="rose"]{
   --bg:#fbf1ef; --bg-2:#fff9f7; --ink:#2c1d21; --muted:#7a6167;
@@ -608,24 +608,24 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --on-dark-2:rgba(248,239,238,.72);
   --line:rgba(44,29,33,.12); --line-dark:rgba(255,255,255,.14);
   --glow-a:rgba(172,80,101,.28); --glow-b:rgba(167,121,81,.14);
-  --f-display:'Unbounded',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
+  --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 
 /* ==== 30. ТИПОГРАФИКА: ПЕРЕКЛЮЧАЕМАЯ (data-type на <html>) ====
    Переключение голоса — одной сменой --f-display. Правила стоят ПОСЛЕ палитр,
    поэтому data-type перекрывает --f-display, заданный палитрой. */
 :root{
-  --f-serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
-  --f-cond:'Oswald','Roboto Condensed',system-ui,sans-serif;
-  --f-human:'Manrope',system-ui,sans-serif;
+  --f-serif:'Cormorant Garamond','Cormorant Fallback','Playfair Display',Georgia,serif;
+  --f-cond:'Oswald','Oswald Fallback','Roboto Condensed',system-ui,sans-serif;
+  --f-human:'Manrope','Manrope Fallback',system-ui,sans-serif;
   /* плотность и трекинг дисплейного шрифта */
   --lh-display:1.08; --lh-hero:1.02;
   --ls-display:-.035em; --ls-hero:-.045em;
 }
-[data-type="display"]{--f-display:'Unbounded',system-ui,sans-serif;--lh-display:1.06;--lh-hero:1.02;--ls-display:-.035em;--ls-hero:-.045em}
-[data-type="serif"]{--f-display:'Cormorant Garamond','Playfair Display',Georgia,serif;--lh-display:1.05;--lh-hero:1.05;--ls-display:-.01em;--ls-hero:-.015em}
-[data-type="cond"]{--f-display:'Oswald','Roboto Condensed',system-ui,sans-serif;--lh-display:1.02;--lh-hero:1.00;--ls-display:-.01em;--ls-hero:-.01em}
-[data-type="human"]{--f-display:'Manrope',system-ui,sans-serif;--lh-display:1.12;--lh-hero:1.10;--ls-display:-.03em;--ls-hero:-.035em}
+[data-type="display"]{--f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif;--lh-display:1.06;--lh-hero:1.02;--ls-display:-.035em;--ls-hero:-.045em}
+[data-type="serif"]{--f-display:'Cormorant Garamond','Cormorant Fallback','Playfair Display',Georgia,serif;--lh-display:1.05;--lh-hero:1.05;--ls-display:-.01em;--ls-hero:-.015em}
+[data-type="cond"]{--f-display:'Oswald','Oswald Fallback','Roboto Condensed',system-ui,sans-serif;--lh-display:1.02;--lh-hero:1.00;--ls-display:-.01em;--ls-hero:-.01em}
+[data-type="human"]{--f-display:'Manrope','Manrope Fallback',system-ui,sans-serif;--lh-display:1.12;--lh-hero:1.10;--ls-display:-.03em;--ls-hero:-.035em}
 
 /* ==== 31. ТЕКСТУРЫ ФОНА (data-texture на <html>) ====
    Только CSS: градиенты, без картинок. Слабость — в альфе токенов,
@@ -1314,12 +1314,15 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
     z-index:3;
     margin-bottom:clamp(16px,2vw,24px);
   }
-  /* подложка: без неё содержимое блока видно по бокам от закреплённой шапки */
+  /* подложка: без неё содержимое блока видно по бокам от закреплённой шапки.
+     Низ на -40px, а не на -16px: лид секции и линия хода лежат в одной полосе
+     под шапкой, и лид печатался поверх линии. Подложка должна перекрывать
+     и линию хода (она на -18px), и текст, проходящий под закреплённой шапкой. */
   .section--sticky .head::before{
     content:'';position:absolute;z-index:-1;
     left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));
     width:auto;height:auto;
-    top:-24px;bottom:-16px;
+    top:-24px;bottom:-40px;
     background:var(--bg);
   }
   .section--dark.section--sticky .head::before{background:var(--dark);}
@@ -1351,4 +1354,64 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .section--sticky .head::after{animation:none!important;transform:scaleX(0)}
 }
 @keyframes secFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ==== 57. КРУГ v20: МЕТРИЧЕСКИЙ FALLBACK И ОПТИЧЕСКАЯ ОБРЕЗКА ==== */
+
+/* --- fallback с теми же метриками, что у веб-шрифта.
+   Пока веб-шрифт не пришёл, страница рисуется Arial/Georgia — но с той же
+   высотой строки и той же шириной строки. Перенос слов не меняется,
+   страница не прыгает: CLS 0 даже без preload.
+   Метрики сняты в браузере (canvas measureText на строке 100 px):
+   ascent/descent — fontBoundingBox, ширина — по контрольной строке.
+   size-adjust подобран по ширине (чтобы не менялся перенос), а не по
+   x-height: высота строки задаётся ascent/descent-override.
+   Источник: W3C CSS Fonts Module Level 5 (03.03.2026), sajjad.me 2026. */
+@font-face{
+  font-family:'Unbounded Fallback';
+  src:local('Arial');
+  size-adjust:120%;
+  ascent-override:100%;
+  descent-override:25%;
+  line-gap-override:0%;
+}
+@font-face{
+  font-family:'Manrope Fallback';
+  src:local('Arial');
+  size-adjust:101%;
+  ascent-override:107%;
+  descent-override:30%;
+  line-gap-override:0%;
+}
+@font-face{
+  font-family:'Cormorant Fallback';
+  src:local('Georgia');
+  size-adjust:85%;
+  ascent-override:92%;
+  descent-override:29%;
+  line-gap-override:0%;
+}
+/* У Oswald нет равного по ширине локального шрифта: Arial Narrow есть не
+   везде, и мы его не мерили. Поэтому fallback — обычный Arial, подобранный
+   по ширине: перенос не меняется, начертание на секунду другое. */
+@font-face{
+  font-family:'Oswald Fallback';
+  src:local('Arial');
+  size-adjust:81%;
+  ascent-override:119%;
+  descent-override:29%;
+  line-gap-override:0%;
+}
+
+/* --- оптическая обрезка заголовка первого экрана.
+   У шрифта над прописными буквами есть внутренний просвет: заголовок
+   кажется опущенным ниже, чем задумано. text-box срезает этот просвет,
+   и прописная встаёт по верхней границе блока. Chromium и Safari;
+   в Firefox правило не применяется — страница просто прежняя.
+   Только .hero__title. У h2 под заголовком идёт декоративная черта
+   (в липком блоке — линия хода), она стоит в потоке на 20 px ниже блока
+   заголовка. Обрезка срезает низ блока до базовой линии, черта
+   поднимается к выносным буквам: у «Автоспаса» линия резала «Д» и «д»
+   в «Двадцать девять работ». Замер: блок заголовка ниже на 6 px, черта
+   встала на базовую линию. Поэтому h2 не трогаем. */
+.hero__title{text-box:trim-both cap alphabetic}
 
