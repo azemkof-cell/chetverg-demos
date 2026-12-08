@@ -120,7 +120,7 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
 
 /* ==== 5. ДЕМО-ПОЛОСА И ШАПКА ==== */
 .demo-bar{position:fixed;inset:0 0 auto;z-index:60;background:var(--dark);border-bottom:1px solid var(--gold-soft);color:var(--on-dark-2);font-size:12.5px;text-align:center;padding:9px 14px}
-.demo-bar b{color:var(--gold-2);margin-right:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.demo-bar b{color:var(--gold-2);margin-right:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .top{position:fixed;inset:36px 0 auto;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
 .top.is-stuck{background:var(--dark-glass);backdrop-filter:blur(14px);box-shadow:0 18px 40px -32px rgba(0,0,0,.9)}
 /* Плакатный первый экран бывает светлым (палитры olive, walnut, sky, rose).
@@ -509,7 +509,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio::before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:var(--dark);z-index:-1}
 /* находки аудита сайта клиента */
 .studio__findings{margin:0 0 clamp(26px,3.2vw,42px);padding:clamp(18px,2.2vw,26px);border:1px solid var(--line-dark);border-radius:var(--r-lg);background:rgba(255,255,255,.04)}
-.studio__label{margin:0 0 14px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.studio__label{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .studio__list{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.62;color:var(--on-dark-2)}
 .studio__list li{position:relative;padding-left:24px}
 .studio__list li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
@@ -534,7 +534,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio__note{margin:16px 0 0;max-width:64ch;font-size:13.5px;line-height:1.6;color:var(--on-dark-2)}
 /* реквизиты студии */
 .studio__legal{margin-top:clamp(20px,2.6vw,32px);padding-top:16px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:6px 18px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.02em;color:var(--on-dark-2)}
-.studio__legal a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+.studio__legal a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid var(--gold-soft);padding-block:6px}
 .studio__legal a:hover{color:var(--on-dark)}
 /* две колонки — только от 900px, на телефоне список в одну колонку */
 @media (min-width:900px){
@@ -808,7 +808,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 /* --- TYPES: стена направлений, марок и видов работ --- */
 .types{display:grid;gap:clamp(26px,3vw,46px)}
 .types__group{display:grid;gap:clamp(14px,1.6vw,20px)}
-.types__glabel{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(11.5px,1vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.types__glabel{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(12px,1vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .types__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,16px)}
 .types__grid--chips{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .type{margin:0;padding:14px 17px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);display:flex;flex-direction:column;gap:5px;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
@@ -1025,7 +1025,7 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 .revStats__num{font-size:clamp(34px,4.2vw,56px)}
 .review.is-long .review__text,.reviewL.is-long blockquote{max-height:8.6em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 56%,transparent 100%)}
 .review.is-long.is-open .review__text,.reviewL.is-long.is-open blockquote{max-height:none;-webkit-mask-image:none;mask-image:none}
-.review__more{margin-top:4px;align-self:flex-start;border:0;background:none;padding:0 0 2px;cursor:pointer;font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent-line);transition:color .3s,border-color .3s}
+.review__more{margin-top:4px;align-self:flex-start;border:0;background:none;padding:0;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent-line);transition:color .3s,border-color .3s}
 .review__more:hover{color:var(--accent-2);border-color:var(--accent-2)}
 
 /* 48.4. Карточки: без белой заливки и скругления «приложения». */
@@ -1235,8 +1235,8 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 .hero__corner b{display:block;font-family:var(--f-display);font-weight:800;font-size:23px;line-height:1;letter-spacing:-.03em}
 /* без opacity: полупрозрачная подпись на золоте не набирала 4.5:1
    (Lighthouse: color-contrast) — иерархию держит кегль, а не прозрачность. */
-.hero__corner span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
-@media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:82px;height:82px}.hero__corner b{font-size:18px}.hero__corner span{font-size:8.5px}}
+.hero__corner span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
+@media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:86px;height:86px}.hero__corner b{font-size:18px}.hero__corner span{font-size:12px;letter-spacing:.02em;line-height:1.15;max-width:58px}}
 /* ==== 55. КРУГ v17: ПОЛЕВАЯ ПОДПИСЬ И ПЕРЕНОСЫ ==== */
 
 /* 55.1. ПОЛЕВАЯ ПОДПИСЬ: короткая строка идёт вниз по правому полю страницы.
@@ -1457,4 +1457,100 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
 @media (prefers-reduced-motion:reduce){
   .faq details::details-content{transition:none!important}
 }
+/* ==== 60. ПЕЧАТНАЯ ВЕРСИЯ: страница идёт в PDF (прайс, вопрос-ответ) ====
+   Источники: MDN «Printing» (media queries), MDN «print-color-adjust»,
+   flaviocopes «CSS printing» (25.11.2026). Три правила источника:
+   1) печать должна читаться в ч/б — цветные акценты уходят в тёмно-серый;
+   2) break-inside: avoid — запрос, а не магия: применять к компактным
+      карточкам, а не к длинному блоку;
+   3) закрытый <details> печатается пустым — ответы надо раскрыть. */
+@media print{
+  @page{margin:12mm}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* бумага: белый фон, тёмный текст. Палитры переопределяем целиком —
+     иначе тёмные секции печатаются чёрным пятном, а светлый текст на
+     них нечитаем. */
+  :root,[data-palette]{
+    --bg:#fff; --bg-2:#fff; --ink:#111; --muted:#45403b;
+    --accent:#1b1714; --accent-2:#3b3632; --accent-soft:rgba(27,23,20,.05); --accent-line:rgba(27,23,20,.35);
+    --gold:#3b3632; --gold-2:#3b3632; --on-accent:#fff; --on-gold:#fff; --gold-soft:rgba(59,54,50,.12);
+    --dark:#fff; --dark-2:#f4f2ef; --on-dark:#111; --on-dark-2:#45403b; --dark-glass:#fff;
+    --line:rgba(27,23,20,.28); --line-dark:rgba(27,23,20,.28);
+    --glow-a:transparent; --glow-b:transparent;
+    --shadow-1:none; --shadow-2:none;
+  }
+  body{background:#fff!important;color:#111!important}
+  /* шапка: остаётся логотип и телефон, навигация и кнопки — в сторону */
+  .top{position:static!important;inset:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 0 8mm!important;border:0!important}
+  .demo-bar{position:static!important;box-shadow:none!important}
+  .nav,.mm,.progress,.ticker,.hero__scroll,.form,.btn,.hero__silk,.hero__glow,.hero__grain,.sig,.sec__rh,.hero__watermark,.findus__map,.section--sticky .head::before{display:none!important}
+  /* подписи на фото: белым по серому снимку в ч/б не прочитать —
+     печатаем плашкой с тёмным текстом */
+  .gal__cell figcaption,.film__cap{background:#f1eeea!important;color:#111!important}
+  /* раскрыть то, что на экране свёрнуто: FAQ и длинные отзывы */
+  .faq details::details-content{height:auto!important;overflow:visible!important;content-visibility:visible!important;padding-bottom:12px!important;transition:none!important}
+  .review.is-long .review__text,.reviewL.is-long blockquote{max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+  /* карточки не рвутся, заголовок не остаётся один внизу страницы */
+  .type,.amen,.price__card,.gal__cell,.review,.pull,.whyCard,.pay,.progs__card,.fact,.calc__row,.stepsV__item,.whyTime__item,.book__list{break-inside:avoid}
+  h1,h2,h3,.kicker,.head{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  /* внешние ссылки: в PDF адрес — единственный способ туда попасть */
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;color:#555;word-break:break-all}
+  img{max-width:100%!important}
+  .hero{min-height:0!important;padding:0 0 8mm!important}
+  /* первый экран на бумаге: без фонового фото, текст тёмный на белом */
+  .hero__bg,.hero__bgScrim{display:none!important}
+  .hero{color:var(--ink)!important;background:#fff!important}
+  .hero__accent,.hero--poster .hero__accent{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+  .hero__chip{background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important;backdrop-filter:none!important}
+  .hero__corner b,.hero__corner span,.hero__note{color:var(--ink)!important}
+  /* v23-media: крупное фото в PDF печатается чёрной полосой во всю
+     страницу. Ограничиваем высоту и убираем кнопки слайдера —
+     это служебное, на бумаге ему не место. */
+  .film__stage{height:auto!important;min-height:0!important;max-height:62mm!important}
+  .film__img{height:62mm!important;object-fit:cover}
+  .film__bar{display:none!important}
+  /* v23-media2: подпись поверх фото в печати занимает весь снимок —
+     на бумаге она идёт обычной строкой под фото. */
+  .film__stage{height:auto!important;max-height:none!important}
+  .film__cap{position:static!important;display:flex!important;padding:5px 0 0!important;background:#f1eeea!important}
+  .film__t{font-size:14px!important;line-height:1.35!important}
+  .film__n{font-size:11px!important;padding:3px 9px!important}
+  .hero__photo img{object-position:50% 22%}
 
+  .hero__photo{max-height:62mm!important}
+  .hero__photo img{max-height:62mm!important;object-fit:cover}
+  .section{padding:8mm 0!important}
+  .wrap{padding:0!important}
+}
+
+/* ==== 62. ЛЕГЛИБНОСТЬ (v23-legibility): мелкий текст и цели нажатия ====
+   Находки стража scripts\check-digital-cdp.js на ширине 390.
+   Минимум WCAG 2.5.8 — 24×24 CSS px; пальцу на телефоне — 40 px.
+   Текст: ниже 12 px читать нельзя. */
+/* ==== 61. КОНТЕЙНЕРНЫЕ ЗАПРОСЫ: компонент решает по своей ширине ====
+   Источники: MDN «Container size and style queries», web.dev «How to use
+   container queries now» (2026). Правило: в ширину компонента смотрят
+   его ПОТОМКИ, а не он сам — поэтому контейнером становится карточка,
+   а правила живут внутри @container. Счётчики (counter-increment) в
+   контейнер с contain:style не кладём — нумерация типов ломается. */
+.gal__cell{container-type:inline-size;container-name:galc}
+.amen{container-type:inline-size;container-name:amenc}
+.price__card{container-type:inline-size;container-name:pricec}
+/* подпись на плитке: кегль по ширине плитки, в узкой — плотнее */
+.gal__cell figcaption{font-size:clamp(12px,3.4cqi,13px)}
+@container galc (max-width:320px){
+  .gal__cell figcaption{padding:20px 12px 10px;font-size:12px}
+}
+/* карточка преимущества: заголовок масштабируется по своей колонке */
+.amen__t{font-size:clamp(16px,7.4cqi,19px)}
+@container amenc (max-width:240px){
+  .amen__t{font-size:16px}
+  .amen{padding:16px}
+}
+/* карточка цены в узкой колонке — список не должен разваливаться */
+@container pricec (max-width:300px){
+  .price__card{padding:20px 18px}
+  .price__card h3{font-size:16px}
+  .price__card ul{font-size:13.5px}
+}
