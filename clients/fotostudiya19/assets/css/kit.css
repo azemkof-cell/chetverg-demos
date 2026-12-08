@@ -1415,3 +1415,46 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    встала на базовую линию. Поэтому h2 не трогаем. */
 .hero__title{text-box:trim-both cap alphabetic}
 
+/* ==== 58. КРУГ v21: КОНТРАСТ ТЕКСТА В ТЁМНЫХ СЕКЦИЯХ И ПЛАВНОЕ РАСКРЫТИЕ FAQ ====
+   Дефект нашли своими глазами и замером, а не Lighthouse: axe не считает
+   контраст текста, лежащего на секции с фоновой текстурой — подложку под
+   background-image он не определяет. Accessibility был 100, а вопросы FAQ
+   на всех страницах кита шли светлым --ink по тёмной секции: контраст
+   1,01:1, текст не читался. Замер: scripts\check-contrast-cdp.js. */
+
+/* 58.1. Текст в тёмных секциях берёт тёмные токены: вопрос и ответ FAQ,
+   номер шага, абзацы блока «как мы работаем», подпись блока «условия». */
+.section--dark .faq summary{color:var(--on-dark)}
+.section--dark .faq p{color:var(--on-dark-2)}
+.section--dark .faq details{border-bottom-color:var(--line-dark)}
+.section--dark .whyTime__num{color:var(--accent-2)}
+.section--dark .whyTime p{color:var(--on-dark-2)}
+.section--dark .studio__label{color:var(--gold-2)}
+
+/* 58.2. Кнопка-призрак на светлой плите: .btn--ghost рассчитан на тёмный
+   фон, на светлой плите схемы («Открыть на карте») он был не виден (1,08:1).
+   Своё правило — как у плаката (строка 739). */
+.findus__map .btn--ghost{background:rgba(0,0,0,.05);border-color:var(--line);color:var(--ink)}
+.findus__map .btn--ghost:hover{background:rgba(0,0,0,.10);border-color:var(--accent-line)}
+
+/* 58.3. Раскрытие ответа FAQ без единой строки JS.
+   ::details-content даёт бокс содержимого <details>, transition-behavior:
+   allow-discrete разрешает анимировать и его появление, interpolate-size:
+   allow-keywords — переход высоты в auto. Замер в Chromium: высоты
+   23 → 30 → 33 → 35 → 36 px при открытии, обратно при закрытии. Без
+   interpolate-size высота в auto не интерполируется — правило мгновенное.
+   В Firefox ::details-content не поддерживается: ответ открывается мгновенно.
+   Отступ ответа переехал с margin на padding обёртки: margin внутри бокса
+   обрезается по overflow:clip. */
+.faq{interpolate-size:allow-keywords}
+.faq details::details-content{
+  height:0;overflow:clip;
+  transition:height .34s var(--ease),padding-bottom .34s var(--ease),content-visibility .34s;
+  transition-behavior:allow-discrete;
+}
+.faq details[open]::details-content{height:auto;padding-bottom:22px}
+.faq details p{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){
+  .faq details::details-content{transition:none!important}
+}
+
