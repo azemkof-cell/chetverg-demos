@@ -625,9 +625,19 @@
 
   /* ---- 11. полоса прогресса ---- */
 
+  /* v24-progress-timeline: полосу чтения ведёт CSS-таймлайн прокрутки
+     (Baseline 2026) — прогресс считает браузер, JS не нужен.
+     Старый путь остаётся запасным: браузер без поддержки и режим
+     «меньше движения», где анимацию гасит prefers-reduced-motion. */
   function initProgress() {
     var bar = qs('[data-progress]');
     if (!bar) return;
+    var cssTl = false;
+    try {
+      cssTl = !!(win.CSS && win.CSS.supports && win.CSS.supports('animation-timeline', 'scroll()'));
+    } catch (e) { cssTl = false; }
+    var mq = win.matchMedia ? win.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var jsOn = false;
     function upd() {
       var h = doc.documentElement.scrollHeight - win.innerHeight;
       var p = h > 0 ? pageY() / h : 0;
@@ -635,9 +645,28 @@
       if (p > 1) p = 1;
       bar.style.setProperty('--p', (p * 100).toFixed(2) + '%');
     }
-    on(win, 'scroll', upd, PASSIVE);
-    on(win, 'resize', upd, PASSIVE);
-    upd();
+    function startJs() {
+      if (jsOn) return;
+      jsOn = true;
+      on(win, 'scroll', upd, PASSIVE);
+      on(win, 'resize', upd, PASSIVE);
+      upd();
+    }
+    function stopJs() {
+      if (!jsOn) return;
+      jsOn = false;
+      win.removeEventListener('scroll', upd, PASSIVE);
+      win.removeEventListener('resize', upd, PASSIVE);
+      bar.style.setProperty('--p', '0%');
+    }
+    function apply() {
+      if (cssTl && !(mq && mq.matches)) stopJs(); else startJs();
+    }
+    apply();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', apply);
+      else if (mq.addListener) mq.addListener(apply);
+    }
   }
 
   /* ------------------------------ старт ------------------------------- */

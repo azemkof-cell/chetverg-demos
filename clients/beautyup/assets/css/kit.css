@@ -1554,3 +1554,45 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .price__card h3{font-size:16px}
   .price__card ul{font-size:13.5px}
 }
+
+/* ==== 63. ССЫЛКИ И ПОЛОСА ЧТЕНИЯ (v24) ====
+   Источники: sajjad.me «How to use text-decoration properties for better
+   links?» (11.10.2026); MDN «scroll() CSS function» (Baseline 2026,
+   10.2026); MDN «Scroll-driven animation timelines».
+   1) Подчёркивание, которое не режет буквы: бордр перечёркивает выносные
+      (р, у, д, ц), настоящее text-decoration со skip-ink их обходит,
+      толщина — в em, поэтому не ломается на мелком кегле.
+   2) Полосу чтения ведёт CSS-таймлайн прокрутки: JS не нужен. */
+
+/* 1. Ссылки, которые не кнопки и не навигация: настоящее подчёркивание.
+   WCAG 1.4.1 — ссылка не должна узнаваться только по цвету. */
+.book__list a,.studio__legal a,.foot__col a{
+  text-decoration:underline;
+  text-decoration-thickness:.08em;
+  text-underline-offset:.18em;
+  text-decoration-skip-ink:auto;
+  transition:text-decoration-color .25s var(--ease),text-underline-offset .25s var(--ease);
+}
+.book__list a{border-bottom:0;text-decoration-color:var(--accent-line)}
+.book__list a:hover{text-decoration-color:var(--accent);text-underline-offset:.22em}
+.studio__legal a{border-bottom:0;text-decoration-color:var(--gold-soft)}
+.studio__legal a:hover{text-decoration-color:var(--gold-2);text-underline-offset:.22em}
+.foot__col a{text-decoration-color:rgba(255,255,255,.3)}
+.foot__col a:hover{text-decoration-color:var(--gold-2);text-underline-offset:.22em}
+@media (prefers-reduced-motion:reduce){
+  .book__list a,.studio__legal a,.foot__col a{transition:none!important}
+}
+
+/* 2. Полоса чтения — прогресс считает браузер, без единой строки JS.
+   animation-duration нужен для Firefox: без него анимация не идёт. */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .progress{
+      width:100%;
+      animation:progressFill linear both;
+      animation-duration:1ms;
+      animation-timeline:scroll(root block);
+    }
+    @keyframes progressFill{from{width:0}to{width:100%}}
+  }
+}
