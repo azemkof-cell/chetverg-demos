@@ -454,6 +454,14 @@
         var p = photos[idx] || {};
         if (img) {
           if (p.src) img.setAttribute('src', p.src);
+          /* v25: кадр обёрнут в <picture> с WebP — меняем и <source>,
+             иначе в плёнке останется первое фото. Если webp нет,
+             браузер сам вернётся к JPEG внутри <img>. */
+          var picEl = img.parentNode;
+          if (picEl && picEl.tagName === 'PICTURE') {
+            var srcEl = picEl.querySelector('source');
+            if (srcEl && p.src) srcEl.setAttribute('srcset', p.src.replace(/\.[a-z0-9]+$/i, '.webp'));
+          }
           img.setAttribute('alt', p.alt || p.caption || '');
           img.style.opacity = '1';
         }

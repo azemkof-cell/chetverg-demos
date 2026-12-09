@@ -717,7 +717,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .materials__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
 .mat{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .mat:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
-.mat__img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.mat__img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
 .mat__name{margin:0;padding:clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px) 0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.6vw,19px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.2)}
 .mat__x{margin:0;padding:8px clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px);font-size:14.5px;line-height:1.64;color:var(--muted)}
 /* карточка без фото — типографическая, на цветной подложке */
@@ -1554,6 +1554,16 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .price__card h3{font-size:16px}
   .price__card ul{font-size:13.5px}
 }
+
+/* ==== 64. АДАПТИВНЫЕ КАРТИНКИ: <picture> (v25) ====
+   Генератор оборачивает фото в <picture>: <source> отдаёт WebP с srcset,
+   <img> внутри — JPEG (запасной вариант). Обёртка picture по умолчанию
+   строчная: она даёт строку с интерлиньяжем (лишние пиксели в плитке)
+   и обрывает цепочку высот. display:block и height:100% это чинит.
+   Высота нужна там, где картинка заполняет фиксированную коробку:
+   плёнка (78vh) и плитки мозаики первого экрана. */
+picture{display:block}
+.film__stage picture,.hero__tile picture{height:100%}
 
 /* ==== 63. ССЫЛКИ И ПОЛОСА ЧТЕНИЯ (v24) ====
    Источники: sajjad.me «How to use text-decoration properties for better
