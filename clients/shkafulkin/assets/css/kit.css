@@ -1483,7 +1483,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   /* шапка: остаётся логотип и телефон, навигация и кнопки — в сторону */
   .top{position:static!important;inset:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 0 8mm!important;border:0!important}
   .demo-bar{position:static!important;box-shadow:none!important}
-  .nav,.mm,.progress,.ticker,.hero__scroll,.form,.btn,.hero__silk,.hero__glow,.hero__grain,.sig,.sec__rh,.hero__watermark,.findus__map,.section--sticky .head::before{display:none!important}
+  .nav,.mm,.progress,.ticker,.hero__scroll,.form,.btn,.leadpop,.hero__silk,.hero__glow,.hero__grain,.sig,.sec__rh,.hero__watermark,.findus__map,.section--sticky .head::before{display:none!important}
   /* подписи на фото: белым по серому снимку в ч/б не прочитать —
      печатаем плашкой с тёмным текстом */
   .gal__cell figcaption,.film__cap{background:#f1eeea!important;color:#111!important}
@@ -1553,6 +1553,96 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .price__card{padding:20px 18px}
   .price__card h3{font-size:16px}
   .price__card ul{font-size:13.5px}
+}
+
+/* ==== 65. ЖИВАЯ ФОРМА: ФОРМА ОТВЕЧАЕТ САМА (:has()) ====
+   Источники: css.dev «The :has() selector» (реактивные формы и
+   контент-ориентированные компоненты); Blanche Agency «2026 Web Design
+   That Actually Converts» (13.01.2026) — микровзаимодействия, которые
+   снимают трение: посетитель видит, что уже сделано.
+   Пока человек в поле — карточка светится акцентом, подпись поля
+   становится акцентной, заполненное поле получает точку-отметку,
+   выбранный канал ответа становится пилюлей. Всё на CSS, ни строки JS. */
+.form:has(input:focus),.form:has(textarea:focus){
+  border-color:var(--accent-line);
+  box-shadow:0 0 0 4px var(--accent-soft),var(--shadow-2);
+}
+.field>span,.field legend{transition:color .3s var(--ease)}
+.field:has(input:focus)>span,.field:has(textarea:focus)>span,
+.field:has(input:focus)>legend{color:var(--accent)}
+.field:has(input:not([type=radio]):not(:placeholder-shown))>span::after,
+.field:has(textarea:not(:placeholder-shown))>span::after{
+  content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--accent);margin-left:9px;vertical-align:middle;
+}
+.field--radio label{
+  border:1px solid transparent;border-radius:999px;padding:6px 12px;margin-right:10px;
+  transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);
+}
+.field--radio label:has(input:checked){
+  background:var(--accent-soft);border-color:var(--accent-line);color:var(--ink);
+}
+
+/* ==== 66. ВЕРХНИЙ СЛОЙ: ЛИСТ ЗАЯВКИ (popover) ====
+   Источники: Chrome for Developers «Animate Elements To and From Top
+   Layer» — @starting-style для входа, transition-behavior: allow-discrete
+   вместе с display и overlay для выхода (для элементов верхнего слоя это
+   обязательные свойства); MDN «Using the Popover API» — popovertarget,
+   :popover-open, light dismiss, верхний слой.
+   Кнопка «Записаться» открывает лист на любом экране: снизу на телефоне,
+   карточкой на десктопе. Открытие — без JS (popovertarget), закрытие —
+   крестиком, Esc или кликом мимо. В старом браузере без popover — обычная
+   ссылка на форму. */
+.lead-fallback{display:none}
+.leadpop{
+  position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:88vh;margin:0;
+  border:0;border-radius:26px 26px 0 0;
+  padding:24px clamp(20px,5vw,34px) calc(28px + env(safe-area-inset-bottom));
+  background:var(--bg-2);color:var(--ink);
+  box-shadow:0 -28px 70px -34px rgba(12,9,7,.55);
+  overflow:auto;
+  opacity:0;transform:translateY(20px);
+  transition-property:opacity,transform,display,overlay;
+  transition-duration:.34s;transition-timing-function:var(--ease);
+  transition-behavior:allow-discrete;
+}
+.leadpop:popover-open{opacity:1;transform:none}
+@starting-style{.leadpop:popover-open{opacity:0;transform:translateY(20px)}}
+.leadpop::backdrop{background:rgba(12,9,7,.52);backdrop-filter:blur(3px);opacity:0;transition:opacity .34s var(--ease)}
+.leadpop:popover-open::backdrop{opacity:1}
+@starting-style{.leadpop:popover-open::backdrop{opacity:0}}
+@media (min-width:900px){
+  .leadpop{
+    inset:0;margin:auto;width:min(520px,calc(100vw - 40px));height:fit-content;max-height:88vh;border-radius:26px;
+    padding:30px 34px 34px;box-shadow:0 40px 90px -40px rgba(12,9,7,.6);
+  }
+}
+.leadpop__top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.leadpop__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(22px,5vw,28px);line-height:1.16;letter-spacing:-.02em}
+.leadpop__x{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:42ch}
+.leadpop__close{
+  flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:50%;background:var(--bg);
+  color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s;
+}
+.leadpop__close:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.leadpop__close svg{width:16px;height:16px}
+.leadpop__form{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 18px 20px;box-shadow:none;margin-top:16px}
+.leadpop__tel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .3s,background .3s}
+.leadpop__tel:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.leadpop__tel b{font-size:16px}
+.leadpop__tel span{color:var(--muted);font-size:13px}
+.leadpop__work{margin:10px 0 0;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){
+  .form:has(input:focus),.form:has(textarea:focus),
+  .field>span,.field legend,.field--radio label,
+  .leadpop,.leadpop::backdrop,.leadpop__close,.leadpop__tel{transition:none!important}
+}
+/* без popover лист не существует — остаётся обычная ссылка на форму */
+@supports not selector(:popover-open){
+  .leadpop{display:none}
+  .lead-open{display:none!important}
+  .lead-fallback{display:inline-flex}
 }
 
 /* ==== 64. АДАПТИВНЫЕ КАРТИНКИ: <picture> (v25) ====

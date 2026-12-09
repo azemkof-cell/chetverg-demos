@@ -282,7 +282,12 @@
   }
 
   function initLeadForm() {
-    var form = qs('[data-lead-form]');
+    qsa('[data-lead-form]').forEach(initOneLeadForm);
+  }
+
+  /* Формы может быть две: та же форма стоит в подвале страницы и в листе
+     верхнего слоя (popover). Обе должны работать одинаково. */
+  function initOneLeadForm(form) {
     if (!form) return;
     /* своя проверка полей — браузерная не нужна */
     form.setAttribute('novalidate', 'novalidate');
@@ -324,6 +329,9 @@
         ? 'https://t.me/' + tg + '?text=' + encodeURIComponent(text)
         : 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text);
       win.open(url, '_blank');
+      /* форма может лежать в листе верхнего слоя — закрываем его */
+      var pop = closest(form, '[popover]');
+      if (pop && pop.hidePopover) { try { pop.hidePopover(); } catch (err) { } }
     });
 
     /* ошибка гаснет при правке */
