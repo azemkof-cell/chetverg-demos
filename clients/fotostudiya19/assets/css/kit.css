@@ -1819,3 +1819,45 @@ picture{display:block}
     @keyframes progressFill{from{width:0}to{width:100%}}
   }
 }
+/* ==== 71. СХЕМА СТРАНИЦЫ И СВОЯ ПОЛОСА ПРОКРУТКИ (v29) ====
+   Источники: MDN «color-scheme» — страница объявляет, какую схему (светлую
+   или тёмную) она умеет; без объявления браузер выбирает схему сам и красит
+   свои элементы (полосу прокрутки, некрашеные контролы) по теме ОС — на
+   светлой странице это чужой тёмный ползунок; CSS Color Adjust §3.2 —
+   «normal» значит «схема не выбрана», «only light» — «страница только
+   светлая»; MDN «scrollbar-color» и «scrollbar-width» — свои полосы
+   прокрутки без единой строки JS.
+   Правило: страница дизайнера одноцветная, поэтому схему объявляем честно:
+   светлые палитры — only light, тёмная (midnight) — only dark. Полоса
+   тонкая (thin), ползунок — --muted, дорожка — --bg; у midnight свои тёмные
+   значения. Firefox и Chrome 121+ берут стандартные свойства, Chrome до 121
+   — запасной путь через ::-webkit-scrollbar. */
+:root{
+  color-scheme:only light;
+  scrollbar-color:var(--muted) var(--bg);
+  scrollbar-width:thin;
+}
+:is(html[data-palette="midnight"]){
+  color-scheme:only dark;
+  scrollbar-color:var(--on-dark-2) var(--dark);
+}
+/* запасной путь для Chrome до 121 — там стандартных свойств ещё нет */
+html::-webkit-scrollbar{width:11px;height:11px}
+html::-webkit-scrollbar-track{background:var(--bg)}
+html::-webkit-scrollbar-thumb{background:var(--muted);border-radius:6px}
+html::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+html[data-palette="midnight"]::-webkit-scrollbar-track{background:var(--dark)}
+html[data-palette="midnight"]::-webkit-scrollbar-thumb{background:var(--on-dark-2)}
+
+/* ==== 72. СИСТЕМНЫЕ МЕЛОЧИ В ПАЛИТРЕ (v29) ====
+   Источники: MDN «::selection» — выделение текста браузер красит сам
+   (Highlight/HighlightText), и оно выбивается из фирменной палитры;
+   MDN «::placeholder» — подсказка поля по умолчанию #757575 (контраст
+   4.1:1 на светлом фоне) и полупрозрачна в Firefox; MDN «caret-color» —
+   каретка в поле рисуется системным цветом, а не акцентом.
+   Правило: всё, что рисует браузер, должно быть в палитре и с проверяемым
+   контрастом — иначе страница в одном месте говорит на языке бренда, а в
+   другом на языке системы. */
+::selection{background-color:var(--accent);color:var(--on-accent)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}
+.field input,.field textarea{caret-color:var(--accent)}
