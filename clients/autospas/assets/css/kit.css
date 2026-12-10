@@ -389,6 +389,19 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .field>span,.field legend{display:block;margin-bottom:8px;font-size:13px;color:var(--muted)}
 .field input,.field textarea{width:100%;max-width:100%;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);transition:border-color .3s,box-shadow .3s}
 .field textarea{resize:vertical;min-height:92px}
+
+/* ==== 70. ПОЛЕ, КОТОРОЕ РАСТЁТ ПОД ТЕКСТ (field-sizing: content) ====
+   Источники: MDN «field-sizing CSS property» — Baseline «newly available»
+   (Chrome 123+), поддержка в других движках пока неполная; MDN «Styling web
+   forms»; brainstormsandraves «CSS field-sizing: Auto-Growing Textareas and
+   Inputs Without a Script»; dommagnifi.co «field-sizing: content».
+   Что делаем: поле «Что хотите — если знаете» растёт под набранный текст —
+   без единой строки JS. Высоту ограничиваем (max-height): длинный текст не
+   должен вытолкнуть кнопку «Отправить заявку» за экран, дальше поле
+   показывает свой скролл. Без поддержки — обычный textarea с rows=3. */
+@supports (field-sizing: content){
+  .field textarea{field-sizing:content;min-height:92px;max-height:38vh}
+}
 .field--radio{display:block;margin-bottom:18px}
 .field--radio label{display:inline-flex;align-items:center;gap:8px;margin-right:18px;font-size:15px}
 .field--radio input{accent-color:var(--accent);width:18px;height:18px}
@@ -1721,6 +1734,38 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   /* Кольцо фокуса: толще и ближе — заметнее при слабом зрении. */
   :focus-visible{outline-width:3px;outline-offset:2px}
   .btn--ghost{border-color:currentColor}
+}
+
+/* ==== 69. ПОЛЬЗОВАТЕЛЬ ПРОСИТ МЕНЬШЕ ПРОЗРАЧНОСТИ (prefers-reduced-transparency) ====
+   Источники: MDN «prefers-reduced-transparency CSS media feature» — система
+   сообщает «меньше прозрачности» (iOS «Reduce Transparency», macOS «Reduce
+   transparency»); Chrome for Developers «CSS prefers-reduced-transparency»;
+   css.dev «prefers-reduced-transparency CSS at-rule»; Dave Bitter «Your user
+   doesn't prefer your design» — стекло в 2D не всегда уместно; matuzo.at
+   «Day 103: the prefers-reduced-transparency media feature».
+   Что делаем: снимаем размытие (backdrop-filter) со всех стеклянных слоёв
+   и заменяем полупрозрачные подложки плотными: тёмные берут --dark-2
+   палитры, светлые — --bg-2, подложка листа — плотнее и без blur.
+   Художественные размытия первого экрана (.hero__silk, .hero__glow) — это
+   арт-дирекшн, а не материал интерфейса: их не трогаем.
+   Печать не трогаем: @media screen. Режим forced-colors исключён:
+   там системные цвета важнее наших (как в блоке 68). */
+@media screen and (prefers-reduced-transparency: reduce) and (forced-colors: none){
+  :root{--dark-glass:var(--dark)}
+  .top.is-stuck,body:has(.hero--poster) .top,
+  .btn--ghost,.badge,.hero__chip,.hero__quote,.hero__nums,
+  .leadpop::backdrop{backdrop-filter:none}
+  .btn--ghost{background:var(--dark-2);border-color:var(--line-dark)}
+  .btn--ghost:hover{background:var(--dark);border-color:var(--on-dark-2)}
+  .hero--poster .btn--ghost{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
+  .hero--poster .btn--ghost:hover{background:var(--bg);border-color:var(--accent-line);color:var(--ink)}
+  .findus__map .btn--ghost{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
+  .findus__map .btn--ghost:hover{background:var(--bg);border-color:var(--accent-line);color:var(--ink)}
+  .badge{background:var(--dark-2)}
+  .burger{background:var(--dark-2)}
+  .film__btn{background:var(--dark-2)}
+  .studio__findings{background:var(--dark-2)}
+  .leadpop::backdrop{background:rgba(12,9,7,.72)}
 }
 
 /* ==== 64. АДАПТИВНЫЕ КАРТИНКИ: <picture> (v25) ====
