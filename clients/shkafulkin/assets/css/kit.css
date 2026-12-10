@@ -1645,6 +1645,84 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .lead-fallback{display:inline-flex}
 }
 
+/* ==== 67. РЕЖИМ ВЫСОКОЙ КОНТРАСТНОСТИ СИСТЕМЫ (forced-colors) ====
+   Источники: Chrome for Developers «Color | Modern Web Guidance» (11.11.2026) —
+   браузер перекрашивает цвета автора системными ключевыми, убирает
+   box-shadow, text-shadow и градиентные фоны; MDN «forced-colors CSS media
+   feature» — список перекрываемых свойств и подложки за текстом;
+   bestpractic.org «Stop Shipping Custom UI That Disappears in forced-colors
+   Mode» (18.10.2026) — край рисуем border, а не тенью; ui.zhanmingchen.com
+   «Forced colors mode» — граница всюду, где край держала тень или заливка.
+   Правило Chrome: отдельный дизайн для этого режима не делаем — только
+   точечные правки там, где теряется смысл. forced-color-adjust:none не
+   используем нигде: палитра system-контраст важнее фирменных цветов.
+   Системные ключевые слова (Canvas, CanvasText, ButtonFace, Highlight)
+   браузер не перекрашивает — значит результат под нашим контролем. */
+@media (forced-colors: active){
+  /* Кнопка: градиент исчезает, а без заливки главный призыв страницы
+     выглядит как обычная ссылка — даём системную заливку. */
+  .btn--gold{background:ButtonFace;color:ButtonText;box-shadow:none}
+  .btn--ghost{background:ButtonFace;color:ButtonText;border-color:ButtonBorder;backdrop-filter:none}
+  /* Шапка: тень пропадает — остаётся линия снизу, иначе шапка сливается
+     с страницей при прокрутке. */
+  .top{border-bottom:1px solid CanvasText}
+  .top.is-stuck{background:Canvas;backdrop-filter:none}
+  /* Полоса чтения: градиент исчезает — системный цвет выделения. */
+  .progress{background:Highlight}
+  /* Водяной знак: точка внутри кольца. */
+  .sig__dot::after{background:CanvasText}
+  /* Лист верхнего слоя: белое на белом — нужен контур. */
+  .leadpop{border:1px solid CanvasText}
+  .leadpop__close{border-color:CanvasText}
+  .leadpop__tel{border-color:CanvasText}
+  /* Точка-отметка заполненного поля: заливка исчезает — рисуем обводкой. */
+  .field:has(input:not([type=radio]):not(:placeholder-shown))>span::after,
+  .field:has(textarea:not(:placeholder-shown))>span::after{
+    background:transparent;border:1.5px solid CanvasText;
+  }
+  /* Пилюля выбранного канала ответа: заливка исчезает — держим контур. */
+  .field--radio label:has(input:checked){border-color:CanvasText}
+  /* Мобильное меню: тёмный градиент исчезает — задаём свою подложку. */
+  .mm{background:Canvas}
+  /* Печать в этом режиме — обычная печать, системные цвета не нужны. */
+}
+
+/* ==== 68. ПОЛЬЗОВАТЕЛЬ ПРОСИТ БОЛЬШЕ КОНТРАСТА (prefers-contrast: more) ====
+   Источники: web.dev «Media features» — @media (prefers-contrast: more)
+   отвечает на просьбу системы о большем контрасте; там же: при включённом
+   forced-colors значение prefers-contrast тоже выставляется, поэтому этот
+   блок работает только когда forced-colors выключен (иначе система уже всё
+   перекрасила). MDN «prefers-contrast CSS media feature» — значения
+   more / less / custom.
+   Что усиливаем: разделители (--line 0.12 → 0.42), подписи (--muted темнее),
+   кольцо фокуса (2 → 3 px), контур кнопки-призрака. */
+@media (prefers-contrast: more) and (forced-colors: none){
+  :root,
+  [data-palette="terracotta"],[data-palette="graphite"],[data-palette="sand"],
+  [data-palette="paper"],[data-palette="walnut"],[data-palette="olive"],
+  :is([data-palette="sky"],[data-palette="rose"]){
+    --line:rgba(27,19,16,.42);
+    --line-dark:rgba(255,255,255,.46);
+  }
+  /* Тёмная палитра: линия у неё светлая, подпись — наоборот. */
+  :is([data-palette="midnight"]){
+    --line:rgba(238,242,246,.46);
+    --line-dark:rgba(255,255,255,.5);
+    --muted:#c6d2de;
+  }
+  :is([data-palette="terracotta"]){--muted:#4a4039}
+  :is([data-palette="graphite"]){--muted:#3e4550}
+  :is([data-palette="sand"]){--muted:#474b40}
+  :is([data-palette="paper"]){--muted:#3e4550}
+  :is([data-palette="walnut"]){--muted:#54443a}
+  :is([data-palette="olive"]){--muted:#454c40}
+  :is([data-palette="sky"]){--muted:#3f4c58}
+  :is([data-palette="rose"]){--muted:#55444a}
+  /* Кольцо фокуса: толще и ближе — заметнее при слабом зрении. */
+  :focus-visible{outline-width:3px;outline-offset:2px}
+  .btn--ghost{border-color:currentColor}
+}
+
 /* ==== 64. АДАПТИВНЫЕ КАРТИНКИ: <picture> (v25) ====
    Генератор оборачивает фото в <picture>: <source> отдаёт WebP с srcset,
    <img> внутри — JPEG (запасной вариант). Обёртка picture по умолчанию
