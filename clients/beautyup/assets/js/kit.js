@@ -362,20 +362,17 @@
 
   /* ---- 8. мобильное меню ---- */
 
+  /* Меню — нативный верхний слой (Popover API): кнопка-инвокер открывает и
+     закрывает панель сама, Escape и крестик тоже работают без скрипта.
+     Скрипту остаётся мелочь: имя кнопки, aria-expanded и блокировка
+     прокрутки. В старом браузере без popover — прежний путь на классах. */
   function initMenu() {
     var toggle = qs('[data-menu-toggle]');
     var panel = qs('[data-menu-panel]');
     if (!toggle || !panel) return;
-    var isOpen = false;
     var prevOverflow = '';
 
-    function setMenu(open) {
-      isOpen = open;
-      if (open) panel.classList.add('is-open');
-      else panel.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      /* имя кнопки совпадает с её состоянием: открыть / закрыть */
-      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    function lockScroll(open) {
       if (open) {
         prevOverflow = doc.body.style.overflow;
         doc.body.style.overflow = 'hidden';
@@ -383,21 +380,49 @@
         doc.body.style.overflow = prevOverflow;
       }
     }
+
+    if (typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype) {
+      function syncState() {
+        var open = false;
+        try { open = panel.matches(':popover-open'); } catch (err) { open = false; }
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        /* имя кнопки совпадает с её состоянием: открыть / закрыть */
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        lockScroll(open);
+      }
+      on(panel, 'toggle', syncState);
+      /* переход по ссылке закрывает (якорь сам верхний слой не закрывает) */
+      on(panel, 'click', function (e) {
+        var link = closest(e.target, 'a');
+        if (!link || !panel.contains(link)) return;
+        if (panel.hidePopover) { try { panel.hidePopover(); } catch (err) { } }
+      });
+      syncState();
+      return;
+    }
+
+    /* старый браузер: панель открывает скрипт */
+    var isOpen = false;
+    function setMenu(open) {
+      isOpen = open;
+      if (open) panel.classList.add('is-open');
+      else panel.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      lockScroll(open);
+    }
     on(toggle, 'click', function (e) {
       e.preventDefault();
       setMenu(!isOpen);
     });
-    /* переход по ссылке закрывает */
     on(panel, 'click', function (e) {
       var link = closest(e.target, 'a');
       if (link && panel.contains(link)) setMenu(false);
     });
-    /* escape закрывает */
     on(doc, 'keydown', function (e) {
       if (!isOpen) return;
       if (e.key === 'Escape' || e.keyCode === 27) setMenu(false);
     });
-    /* клик мимо панели закрывает */
     on(doc, 'click', function (e) {
       if (!isOpen) return;
       var t = e.target;
@@ -405,6 +430,9 @@
       if (panel.contains(t) || toggle.contains(t)) return;
       setMenu(false);
     });
+    /* крестик в панели: в старом браузере он не нативный */
+    var closeBtn = qs('[data-menu-close]');
+    if (closeBtn) on(closeBtn, 'click', function (e) { e.preventDefault(); setMenu(false); });
   }
 
   /* ---- 9. шапка ---- */
