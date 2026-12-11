@@ -96,7 +96,18 @@
 
 /* ==== 4. БАЗА ==== */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
+/* ==== 4.1. ПРОКРУТКА К ЦЕЛИ: ОТСТУП ИЗ ТЕХ ЖЕ ЧИСЕЛ, ЧТО И САМА СТОПКА ====
+   Липкая стопка (полоса «демо-версия» + шапка) перекрывает страницу сверху.
+   Отступ прокрутки стоял числом 92 px, а стопка выше 104 px на телефоне и
+   114 px на десктопе: верх цели уезжал под шапку (замер v34). Теперь отступ
+   считается из тех же переменных, которыми задана сама стопка:
+   --bar-reserve — запас под полосу (на узких экранах она переносится на две
+   строки и становится выше), --head-h — высота шапки, --jump-gap — воздух
+   над целью перехода. Меняется шапка — меняется и отступ: числа живут рядом. */
+:root{--bar-reserve:39px;--head-h:78px;--jump-gap:14px}
+@media (max-width:899px){:root{--head-h:68px}}
+@media (max-width:380px){:root{--bar-reserve:60px}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap))}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.62;font-weight:400;overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -119,15 +130,20 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
 .lead{margin:0;font-size:clamp(15.5px,1.4vw,17.5px);line-height:1.66;color:var(--muted)}
 
 /* ==== 5. ДЕМО-ПОЛОСА И ШАПКА ==== */
-.demo-bar{position:fixed;inset:0 0 auto;z-index:60;background:var(--dark);border-bottom:1px solid var(--gold-soft);color:var(--on-dark-2);font-size:12.5px;text-align:center;padding:9px 14px}
+/* Полоса и шапка — одна липкая стопка. Раньше шапка висела фиксированно
+   на 36 px сверху, а полоса была высотой 39 px (на узких экранах 60 px —
+   переносилась на две строки) и наезжала на шапку. В стопке полоса всегда
+   стоит над шапкой, какой бы высоты ни была. */
+.chrome{position:fixed;inset:0 0 auto;z-index:50}
+.demo-bar{position:relative;background:var(--dark);border-bottom:1px solid var(--gold-soft);color:var(--on-dark-2);font-size:12.5px;text-align:center;padding:9px 14px}
 .demo-bar b{color:var(--gold-2);margin-right:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-.top{position:fixed;inset:36px 0 auto;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
+.top{position:relative;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
 .top.is-stuck{background:var(--dark-glass);backdrop-filter:blur(14px);box-shadow:0 18px 40px -32px rgba(0,0,0,.9)}
 /* Плакатный первый экран бывает светлым (палитры olive, walnut, sky, rose).
    Шапка с светлым текстом поверх него не читается — даём ей постоянное
    тёмное стекло. Тёмные палитры (midnight) выглядят как обычно. */
 body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(14px)}
-.top__in{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:78px}
+.top__in{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:var(--head-h)}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--on-dark)}
 .brand__mark{display:block;width:34px;height:34px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--dark-2)}
 .brand__name{font-family:var(--f-display);font-weight:700;font-size:16.5px;letter-spacing:-.02em}
@@ -487,7 +503,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 @media (max-width:899px){
   .nav{display:none}
   .burger{display:grid}
-  .top__in{min-height:68px}
   /* длинное имя клиента не должно выталкивать бургер за край экрана */
   .brand{min-width:0}
   .brand__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1468,6 +1483,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   body{background:#fff!important;color:#111!important}
   /* шапка: остаётся логотип и телефон, навигация и кнопки — в сторону */
   .top{position:static!important;inset:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 0 8mm!important;border:0!important}
+  .chrome{position:static!important;inset:auto!important}
   .demo-bar{position:static!important;box-shadow:none!important}
   .skip,.nav,.mm,.progress,.ticker,.hero__scroll,.form,.btn,.leadpop,.hero__silk,.hero__glow,.hero__grain,.sig,.sec__rh,.hero__watermark,.findus__map,.section--sticky .head::before{display:none!important}
   /* подписи на фото: белым по серому снимку в ч/б не прочитать —
@@ -2196,4 +2212,16 @@ html:not(.js) .film__bar{display:none}
 @media screen and (prefers-reduced-transparency: reduce) and (forced-colors: none){
   body:has(.hero--cover[data-skin="light"]) .top{backdrop-filter:none}
   .hero--cover[data-skin="light"] .btn--ghost{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
+}
+
+/* ==== 80. КУДА ПРИВЕЛА ССЫЛКА: ЦЕЛЬ ПОМЕЧАЕТСЯ ====
+   Пункт меню — это обещание «вот сюда». Без отклика страница выглядит так,
+   будто ничего не произошло: длинная лента однотипных секций, и где человек
+   оказался — не видно. Помечаем цель акцентной чертой слева от заголовка:
+   тихо, без движения и без единой строки скрипта (:target — работает сам).
+   Правило не анимируется: при prefers-reduced-motion чёрта просто есть. */
+.section:target .head h2{position:relative}
+.section:target .head h2::before{
+  content:'';position:absolute;left:clamp(-14px,-1vw,-8px);top:.16em;bottom:.16em;width:3px;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold-2),var(--accent));
 }
