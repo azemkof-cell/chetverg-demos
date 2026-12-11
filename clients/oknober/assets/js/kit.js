@@ -281,6 +281,18 @@
     if (wrap) wrap.classList.remove('is-error');
   }
 
+  /* Статус формы: видимая строка и одновременно живая область для
+     скринридера (WCAG 4.1.3). Элемент один на форму — в секции записи и в
+     листе верхнего слоя, поэтому объявление не дублируется. */
+  function setFormStatus(form, text, isError) {
+    if (!form) return;
+    var box = form.querySelector('.form__status');
+    if (!box) return;
+    box.textContent = text || '';
+    if (isError) box.classList.add('is-error');
+    else box.classList.remove('is-error');
+  }
+
   function initLeadForm() {
     qsa('[data-lead-form]').forEach(initOneLeadForm);
   }
@@ -310,8 +322,11 @@
           bad.classList.add('is-error');
           var wrap = closest(bad, '.field');
           if (wrap) wrap.classList.add('is-error');
+          bad.setAttribute('aria-invalid', 'true');
           focusEl(bad);
         }
+        /* страница говорит вслух: что не заполнено (WCAG 4.1.3) */
+        setFormStatus(form, 'Заполните имя и телефон — эти поля обязательны.', true);
         return;
       }
       form.classList.remove('is-error');
@@ -328,6 +343,8 @@
       var url = (channel === 'tg' && tg)
         ? 'https://t.me/' + tg + '?text=' + encodeURIComponent(text)
         : 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text);
+      /* сообщаем, что произошло: дальше — мессенджер */
+      setFormStatus(form, 'Открываем мессенджер — отправьте готовое сообщение.', false);
       win.open(url, '_blank');
       /* форма может лежать в листе верхнего слоя — закрываем его */
       var pop = closest(form, '[popover]');
@@ -338,6 +355,8 @@
     on(form, 'input', function (e) {
       form.classList.remove('is-error');
       clearFieldError(e.target);
+      if (e.target && e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
+      setFormStatus(form, '', false);
     });
   }
 
