@@ -2095,7 +2095,9 @@ body:has(.hero--cover[data-skin="light"]) .top{background:var(--dark-glass);back
   .hero--cover[data-variant="radial"] .hero__cta{justify-content:center}
   .hero--cover[data-variant="radial"] .hero__coverSpec{grid-area:spec;justify-content:center;border-top:0;border-left:0;padding-top:10px}
   .hero--cover[data-variant="radial"] .hero__nums{grid-area:nums;justify-content:center;border-top:1px solid var(--line-dark);margin-top:clamp(20px,3vw,42px);width:min(900px,100%)}
-  .hero--cover[data-variant="radial"] .hero__sheet{top:42%;width:min(1400px,112%);opacity:.38;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 38%,transparent 78%);mask-image:radial-gradient(circle at 50% 50%,#000 0 38%,transparent 78%)}
+  /* маска держит чертёж ПО КРАЯМ, а в центре (под заголовком и лидом)
+     рисунок растворяется: иначе линии чертежа шли сквозь текст. */
+  .hero--cover[data-variant="radial"] .hero__sheet{top:42%;width:min(1400px,112%);opacity:.46;-webkit-mask-image:radial-gradient(ellipse 46% 34% at 50% 46%,transparent 0 52%,rgba(0,0,0,.7) 74%,#000 96%);mask-image:radial-gradient(ellipse 46% 34% at 50% 46%,transparent 0 52%,rgba(0,0,0,.7) 74%,#000 96%)}
 
   /* ТАБЛИЦА — текст слева, чертёж в рамке справа: инженерный лист */
   .hero--cover[data-variant="plate"] .hero__coverGrid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"copy art" "spec spec" "nums nums";align-content:center;gap:clamp(24px,3vw,56px)}
@@ -2132,6 +2134,6 @@ body:has(.hero--cover[data-skin="light"]) .top{background:var(--dark-glass);back
   .hero--cover[data-variant="band"] .hero__coverArt{display:block;padding:12px 0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
   .hero--cover[data-variant="frame"] .hero__copy{padding:18px;border:1px solid var(--line-dark)}
   .hero--cover[data-variant="radial"] .hero__coverSpec{justify-content:center}
-  .hero--cover[data-variant="radial"] .hero__sheet{opacity:.22}
+  .hero--cover[data-variant="radial"] .hero__sheet{opacity:.26;-webkit-mask-image:radial-gradient(ellipse 74% 30% at 50% 44%,transparent 0 54%,rgba(0,0,0,.7) 78%,#000 98%);mask-image:radial-gradient(ellipse 74% 30% at 50% 44%,transparent 0 54%,rgba(0,0,0,.7) 78%,#000 98%)}
 }
 
