@@ -156,13 +156,13 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-family:var(--f-body);font-size:15.5px;font-weight:700;letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;max-width:100%;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s}
 .btn--lg{min-height:58px;padding:0 30px;font-size:16px}
 .btn--full{width:100%}
-.btn--gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#2a1c0c;box-shadow:0 18px 38px -24px var(--gold-soft)}
+.btn--gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);box-shadow:0 18px 38px -24px var(--gold-soft)}
 .btn--gold:hover{transform:translateY(-2px);box-shadow:0 26px 50px -24px var(--gold)}
 .btn--ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.26);color:var(--on-dark);backdrop-filter:blur(8px)}
 .btn--ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5)}
 
 /* ==== 7. ПЕРВЫЙ ЭКРАН: ОБЩАЯ ЧАСТЬ ==== */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(94vh,880px);display:flex;flex-direction:column;justify-content:center;padding:calc(clamp(118px,15vh,190px) + 34px) 0 clamp(72px,9vh,120px);color:var(--on-dark);background:radial-gradient(120% 80% at 76% 4%,var(--glow-a),transparent 58%),radial-gradient(90% 70% at 6% 94%,var(--glow-b),transparent 60%),linear-gradient(158deg,var(--dark-2) 0%,var(--dark) 48%,var(--dark-2) 100%)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(94vh,880px);min-height:min(94svh,880px);display:flex;flex-direction:column;justify-content:center;padding:calc(clamp(118px,15vh,190px) + 34px);padding:calc(clamp(118px,15svh,190px) + 34px) 0 clamp(72px,9svh,120px);color:var(--on-dark);background:radial-gradient(120% 80% at 76% 4%,var(--glow-a),transparent 58%),radial-gradient(90% 70% at 6% 94%,var(--glow-b),transparent 60%),linear-gradient(158deg,var(--dark-2) 0%,var(--dark) 48%,var(--dark-2) 100%)}
 .hero__silk{position:absolute;inset:-20%;z-index:-2;pointer-events:none;filter:blur(30px);background:radial-gradient(38% 30% at 22% 26%,var(--glow-a),transparent 68%),radial-gradient(32% 26% at 74% 64%,var(--glow-b),transparent 70%),radial-gradient(26% 22% at 52% 14%,rgba(255,255,255,.07),transparent 72%);animation:silk 46s ease-in-out infinite alternate}
 @keyframes silk{from{transform:translate3d(-4%,-3%,0) scale(1.02) rotate(-2deg)}to{transform:translate3d(5%,4%,0) scale(1.14) rotate(3deg)}}
 .hero__glow{position:absolute;inset:-30%;z-index:-2;pointer-events:none;opacity:.85;background:conic-gradient(from 0deg at 72% 28%,transparent 0deg,rgba(255,255,255,.07) 55deg,transparent 130deg);animation:sweep 72s linear infinite}
@@ -204,7 +204,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 @keyframes sweepLight{0%,100%{transform:translateX(-70%);opacity:0}14%{opacity:1}56%{transform:translateX(70%);opacity:1}70%{opacity:0}}
 
 /* ==== 9. МЕХАНИКА 2: ФОТО ВО ВСЮ ШИРИНУ (hero--full) ==== */
-.hero--full{min-height:min(96vh,900px);justify-content:flex-end}
+.hero--full{min-height:min(96vh,900px);min-height:min(96svh,900px);justify-content:flex-end}
 .hero__bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .hero__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero__bgScrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(10,7,5,.78) 0%,rgba(10,7,5,.34) 38%,rgba(10,7,5,.88) 100%),linear-gradient(105deg,rgba(10,7,5,.55),transparent 60%)}
@@ -215,7 +215,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .hero__chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:clamp(28px,4vw,52px)}
 
 /* ==== 10. МЕХАНИКА 3: БЕЗ ФОТО, КРУПНАЯ ТИПОГРАФИКА (hero--stack) ==== */
-.hero--stack{min-height:min(90vh,820px)}
+.hero--stack{min-height:min(90vh,820px);min-height:min(90svh,820px)}
 .hero__in--stack{max-width:1000px;margin-inline:auto;text-align:center}
 .hero--stack .hero__copy{max-width:860px;margin-inline:auto}
 .hero--stack .hero__lead{margin-inline:auto}
@@ -279,7 +279,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .prg__label{margin:0 0 9px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .prg__text{margin:0;font-size:15px;line-height:1.68;color:var(--muted)}
 .prg__col--when .prg__text{color:var(--ink)}
-.prg__cta{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(18px,2.2vw,28px);padding:13px 22px;border-radius:999px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:14px;color:#2a1c0c;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 18px 38px -26px var(--gold);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.prg__cta{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(18px,2.2vw,28px);padding:13px 22px;border-radius:999px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--on-gold);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 18px 38px -26px var(--gold);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .prg__cta:hover{transform:translateY(-2px);box-shadow:0 24px 46px -24px var(--gold)}
 
 /* ==== 15. ПРОГРАММЫ: КАРТОЧКИ ==== */
@@ -400,7 +400,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
    должен вытолкнуть кнопку «Отправить заявку» за экран, дальше поле
    показывает свой скролл. Без поддержки — обычный textarea с rows=3. */
 @supports (field-sizing: content){
-  .field textarea{field-sizing:content;min-height:92px;max-height:38vh}
+  .field textarea{field-sizing:content;min-height:92px;max-height:38vh;max-height:38svh}
 }
 .field--radio{display:block;margin-bottom:18px}
 .field--radio label{display:inline-flex;align-items:center;gap:8px;margin-right:18px;font-size:15px}
@@ -679,7 +679,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 
 /* ==== 34. НОВАЯ СЕКЦИЯ: FILM — кино-галерея (полная ширина) ==== */
 .section--film{position:relative;padding:0;background:var(--dark);color:var(--on-dark)}
-.film__stage{position:relative;height:78vh;min-height:360px;overflow:hidden;background:var(--dark-2)}
+.film__stage{position:relative;height:78vh;height:78svh;min-height:360px;overflow:hidden;background:var(--dark-2)}
 .film__img{width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease)}
 .film__cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px;padding:clamp(24px,5vw,60px) clamp(18px,4vw,48px);background:linear-gradient(to top,rgba(8,6,5,.90),rgba(8,6,5,.55) 45%,rgba(8,6,5,0))}
 .film__n{flex:0 0 auto;padding:6px 12px;border:1px solid var(--gold-soft);border-radius:999px;font-family:var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.12em;color:var(--gold-2)}
@@ -739,7 +739,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .mat--type .mat__x,.mat:not(:has(.mat__img)) .mat__x{padding:8px 18px 18px}
 
 /* ==== 38. МЕХАНИКА 5: ПЛАКАТ (hero--poster) — чистый постер ==== */
-.hero--poster{min-height:min(92vh,840px);color:var(--ink);background:linear-gradient(165deg,var(--bg-2) 0%,var(--bg) 58%,var(--bg-2) 100%)}
+.hero--poster{min-height:min(92vh,840px);min-height:min(92svh,840px);color:var(--ink);background:linear-gradient(165deg,var(--bg-2) 0%,var(--bg) 58%,var(--bg-2) 100%)}
 .hero--poster .hero__copy{max-width:min(660px,100%)}
 .hero--poster .hero__title{font-size:clamp(34px,6.2vw,92px);line-height:var(--lh-hero,1.02);letter-spacing:var(--ls-hero,-.045em);max-width:min(100%,620px)}
 /* заголовки не рвутся посреди слова: слоговые переносы запрещены,
@@ -758,7 +758,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .hero__frameNote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:14px 18px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 /* ==== 39. МЕХАНИКА 6: РАЗВОРОТ (hero--split) — 55/45 + карточка владельца ==== */
-.hero--split{min-height:min(92vh,860px)}
+.hero--split{min-height:min(92vh,860px);min-height:min(92svh,860px)}
 .hero__split{display:grid;gap:clamp(16px,2vw,26px);min-width:0}
 .hero--split .hero__photo{border-color:var(--line-dark)}
 .hero--split .hero__photo img{aspect-ratio:4/3}
@@ -798,7 +798,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
   .hero--poster .hero__poster{width:100%}
 }
 @media (max-width:720px){
-  .film__stage{height:62vh;min-height:280px}
+  .film__stage{height:62vh;height:62svh;min-height:280px}
   .film__cap{padding:24px 18px}
   .film__count{width:100%;text-align:center}
 }
@@ -1608,7 +1608,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    ссылка на форму. */
 .lead-fallback{display:none}
 .leadpop{
-  position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:88vh;margin:0;
+  position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:88vh;max-height:88svh;margin:0;
   border:0;border-radius:26px 26px 0 0;
   padding:24px clamp(20px,5vw,34px) calc(28px + env(safe-area-inset-bottom));
   background:var(--bg-2);color:var(--ink);
@@ -1626,7 +1626,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
 @starting-style{.leadpop:popover-open::backdrop{opacity:0}}
 @media (min-width:900px){
   .leadpop{
-    inset:0;margin:auto;width:min(520px,calc(100vw - 40px));height:fit-content;max-height:88vh;border-radius:26px;
+    inset:0;margin:auto;width:min(520px,calc(100vw - 40px));height:fit-content;max-height:88vh;max-height:88svh;border-radius:26px;
     padding:30px 34px 34px;box-shadow:0 40px 90px -40px rgba(12,9,7,.6);
   }
 }
@@ -1774,7 +1774,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    строчная: она даёт строку с интерлиньяжем (лишние пиксели в плитке)
    и обрывает цепочку высот. display:block и height:100% это чинит.
    Высота нужна там, где картинка заполняет фиксированную коробку:
-   плёнка (78vh) и плитки мозаики первого экрана. */
+   плёнка (78svh) и плитки мозаики первого экрана. */
 picture{display:block}
 .film__stage picture,.hero__tile picture{height:100%}
 
@@ -1920,3 +1920,49 @@ main[tabindex="-1"]:focus{outline:none}
   min-height:1.2em;
 }
 .form__status.is-error{color:var(--accent)}
+/* ==== 75. ЛИПКАЯ ПАНЕЛЬ ДЕЙСТВИЯ НА ТЕЛЕФОНЕ (v31) ====
+   Источники: empire-ui «Landing Page Design Patterns in 2026: Above the
+   Fold, Hero, CTA» — липкая нижняя панель с действием на мобильном даёт
+   кратно больше видимости призыва, чем кнопка только в тексте; там же —
+   обязательный `env(safe-area-inset-bottom)` для iOS и требование не
+   перекрывать содержимое; MDN «env()» — у safe-area есть значение по
+   умолчанию, без него правило целиком отваливается.
+   Что делаем: на ширине до 900 px внизу висит панель с телефоном и главным
+   действием страницы. На десктопе её нет — там действие уже есть в шапке.
+   Контент под панель не уезжает: страница получает отступ снизу.
+   Мобильное меню панель прячет (иначе она плавает поверх меню).
+   Печать: панели на бумаге не место, отступ снизу тоже снимается. */
+.actionbar{display:none}
+@media (max-width:899px){
+  .actionbar{
+    display:flex;align-items:center;gap:10px;
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom, 0px));
+    background:var(--dark);color:var(--on-dark);
+    border-top:1px solid var(--line-dark);
+    box-shadow:0 -18px 40px -32px rgba(0,0,0,.9);
+    transition:opacity .3s var(--ease),visibility .3s var(--ease);
+  }
+  .actionbar__tel{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    min-height:52px;padding:0 18px;border-radius:999px;
+    border:1px solid var(--line-dark);color:var(--on-dark);
+    font-size:15px;font-weight:700;text-decoration:none;
+  }
+  .actionbar__tel:hover{border-color:var(--gold-soft);color:var(--gold-2)}
+  .actionbar__tel:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+  .actionbar__cta{flex:1;min-width:0;display:flex}
+  .actionbar__cta .btn{width:100%;padding:0 18px;font-size:15px}
+  .actionbar__label{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* подвал не должен уезжать под панель */
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
+  /* открытое мобильное меню — панель убирается */
+  body:has(.mm.is-open) .actionbar{opacity:0;visibility:hidden;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .actionbar{transition:none!important}
+}
+@media print{
+  .actionbar{display:none!important}
+  body{padding-bottom:0!important}
+}
