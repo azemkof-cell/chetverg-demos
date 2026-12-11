@@ -135,11 +135,8 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .nav{display:flex;gap:clamp(12px,1.6vw,26px);margin-left:auto}
 .nav a{position:relative;text-decoration:none;font-size:14.5px;color:var(--on-dark-2);padding:6px 0;transition:color .3s;white-space:nowrap}
 .nav a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .45s var(--ease)}
-.nav a:hover{color:var(--on-dark)}
-.nav a:hover::after{right:0}
 .top__side{display:flex;align-items:center;gap:16px}
 .top__tel{text-decoration:none;font-size:15px;font-weight:700;color:var(--on-dark);white-space:nowrap;transition:color .3s}
-.top__tel:hover{color:var(--gold-2)}
 /* бургер: две полоски, при aria-expanded="true" — крестик */
 .burger{display:none;width:46px;height:46px;border:1px solid var(--line-dark);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;margin-left:auto;padding:0;place-items:center;gap:6px}
 .burger span{display:block;width:18px;height:1.5px;background:var(--on-dark);transition:transform .35s var(--ease),opacity .3s}
@@ -157,9 +154,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .btn--lg{min-height:58px;padding:0 30px;font-size:16px}
 .btn--full{width:100%}
 .btn--gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--on-gold);box-shadow:0 18px 38px -24px var(--gold-soft)}
-.btn--gold:hover{transform:translateY(-2px);box-shadow:0 26px 50px -24px var(--gold)}
 .btn--ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.26);color:var(--on-dark);backdrop-filter:blur(8px)}
-.btn--ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5)}
 
 /* ==== 7. ПЕРВЫЙ ЭКРАН: ОБЩАЯ ЧАСТЬ ==== */
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(94vh,880px);min-height:min(94svh,880px);display:flex;flex-direction:column;justify-content:center;padding:calc(clamp(118px,15vh,190px) + 34px);padding:calc(clamp(118px,15svh,190px) + 34px) 0 clamp(72px,9svh,120px);color:var(--on-dark);background:radial-gradient(120% 80% at 76% 4%,var(--glow-a),transparent 58%),radial-gradient(90% 70% at 6% 94%,var(--glow-b),transparent 60%),linear-gradient(158deg,var(--dark-2) 0%,var(--dark) 48%,var(--dark-2) 100%)}
@@ -193,7 +188,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* ==== 8. МЕХАНИКА 1: ФОТО В НАКЛОННОЙ РАМКЕ (hero--frame) ==== */
 .hero--frame .hero__in{align-items:center}
 .hero__frame{position:relative;margin:0;perspective:1400px;transform:rotate(1.6deg);transition:transform .9s var(--ease)}
-.hero__frame:hover{transform:rotate(0deg) translateY(-6px)}
 .hero__photo{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--gold-soft);box-shadow:var(--shadow-2);transform:translate3d(var(--px,0px),var(--py,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease);will-change:transform}
 .hero__photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .hero__photo::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,8,6,.55),transparent 42%)}
@@ -231,7 +225,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .hero__mosaic{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:180px;gap:14px}
 .hero__tile{position:relative;margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--dark-2);border:1px solid var(--line-dark)}
 .hero__tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
-.hero__tile:hover img{transform:scale(1.05)}
 
 /* ==== 12. БЕГУЩАЯ СТРОКА: трек должен содержать два одинаковых набора ==== */
 .ticker{overflow:hidden;background:var(--dark-2);border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft);padding:15px 0}
@@ -259,7 +252,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .prg__row{border-top:1px solid var(--line)}
 .prg__row:last-of-type{border-bottom:1px solid var(--line)}
 .prg__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;width:100%;margin:0;padding:clamp(15px,1.7vw,21px) 0;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;appearance:none;transition:color .35s var(--ease)}
-.prg__head:hover{color:var(--accent)}
 .prg__num{flex:0 0 30px;font-family:var(--f-display);font-size:12px;letter-spacing:.1em;color:var(--accent);opacity:.5;transition:opacity .35s}
 .prg__row.is-open .prg__num{opacity:1}
 .prg__name{flex:1 1 180px;min-width:0;font-family:var(--f-display);font-weight:700;font-size:clamp(16.5px,1.75vw,22px);letter-spacing:-.025em;line-height:1.24}
@@ -280,14 +272,12 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .prg__text{margin:0;font-size:15px;line-height:1.68;color:var(--muted)}
 .prg__col--when .prg__text{color:var(--ink)}
 .prg__cta{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(18px,2.2vw,28px);padding:13px 22px;border-radius:999px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--on-gold);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 18px 38px -26px var(--gold);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.prg__cta:hover{transform:translateY(-2px);box-shadow:0 24px 46px -24px var(--gold)}
 
 /* ==== 15. ПРОГРАММЫ: КАРТОЧКИ ==== */
 .progs{display:grid;gap:0}
 .progs__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.8vw,22px)}
 .progs__card,.whyCard{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .progs__card{padding:clamp(20px,2.2vw,28px)}
-.progs__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
 .progs__card h4{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.5vw,19px);letter-spacing:-.02em;line-height:1.28}
 .progs__card p{margin:0;font-size:14.5px;line-height:1.64;color:var(--muted)}
 .progs__meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
@@ -300,7 +290,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .why p{margin:0;font-size:15px;line-height:1.66;color:var(--muted)}
 .whyCards{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
 .whyCard{padding:clamp(22px,2.4vw,30px)}
-.whyCard:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
 .whyCard__icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:19px;line-height:1}
 .whyCard h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:-.02em}
 .whyCard p{margin:0;font-size:14.5px;line-height:1.64;color:var(--muted)}
@@ -313,7 +302,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* ==== 17. ЦЕНЫ ==== */
 .price{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
 .price__card{position:relative;margin:0;padding:clamp(22px,2.4vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);display:flex;flex-direction:column;gap:8px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.price__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
 .price__card h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.5vw,19px);letter-spacing:-.02em}
 .price__value{font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;line-height:1.05;font-size:clamp(28px,3.2vw,44px);color:var(--accent)}
 .price__unit{font-size:13px;color:var(--muted)}
@@ -339,14 +327,12 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .gal{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .gal__cell{position:relative;margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
 .gal__cell img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.3s var(--ease)}
-.gal__cell:hover img{transform:scale(1.04)}
 .gal__cell--tall img{aspect-ratio:3/4}
 .gal__cell--wide img{aspect-ratio:16/9}
 .gal__cell figcaption{position:absolute;inset:auto 0 0;padding:24px 16px 12px;font-size:13px;color:#fff;background:linear-gradient(to top,rgba(16,11,8,.92) 0%,rgba(16,11,8,.9) 70%,rgba(16,11,8,.45) 86%,rgba(16,11,8,0) 100%)}
 .galW{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .galW__cell{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
 .galW__cell img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1.3s var(--ease)}
-.galW__cell:hover img{transform:scale(1.04)}
 /* лента: горизонтальная прокрутка без полосы прокрутки */
 .galS{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
 .galS::-webkit-scrollbar{display:none}
@@ -356,7 +342,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* ==== 20. ОТЗЫВЫ: КАРТОЧКИ И КРУПНЫЙ СПИСОК ==== */
 .reviews{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .review{margin:0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;display:flex;flex-direction:column;gap:15px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.review:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
 .review__stars{color:var(--gold);font-size:15px;letter-spacing:.12em}
 .review blockquote{margin:0;font-size:15px;line-height:1.72;color:var(--ink)}
 .review figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
@@ -383,7 +368,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .book__list b{font-weight:600}
 .book__list a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line)}
 .book__map{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--accent);border:1px solid var(--accent-line);border-radius:999px;padding:12px 20px;transition:background .35s,border-color .35s}
-.book__map:hover{background:var(--accent-soft);border-color:var(--accent)}
 .form{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,34px);box-shadow:var(--shadow-2)}
 .field{display:block;margin-bottom:16px;border:0;padding:0}
 .field>span,.field legend{display:block;margin-bottom:8px;font-size:13px;color:var(--muted)}
@@ -423,7 +407,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .foot__col{display:flex;flex-direction:column;gap:8px;font-size:14.5px}
 .foot__col h3{margin:0 0 6px;font-family:var(--f-display);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .foot__col a{color:var(--on-dark-2);text-decoration:none;transition:color .3s}
-.foot__col a:hover{color:var(--gold-2)}
 .foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(34px,4vw,60px);padding-top:22px;border-top:1px solid var(--line-dark);font-size:12.5px;color:var(--on-dark-2)}
 
 /* ==== 24. ПОЯВЛЕНИЕ И КАСКАД ==== */
@@ -528,7 +511,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio__list li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 /* карточки пакетов: та же структура .price, но в тёмной поверхности палитры */
 .studio .price__card{background:var(--dark-2);border-color:var(--line-dark);color:var(--on-dark)}
-.studio .price__card:hover{border-color:var(--accent-line)}
 .studio .price__card h3{color:var(--on-dark)}
 .studio .price__value{color:var(--gold-2)}
 .studio .price__unit{color:var(--on-dark-2)}
@@ -548,7 +530,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* реквизиты студии */
 .studio__legal{margin-top:clamp(20px,2.6vw,32px);padding-top:16px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:6px 18px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.02em;color:var(--on-dark-2)}
 .studio__legal a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid var(--gold-soft);padding-block:6px}
-.studio__legal a:hover{color:var(--on-dark)}
 /* две колонки — только от 900px, на телефоне список в одну колонку */
 @media (min-width:900px){
   .studio__list--cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}
@@ -659,7 +640,6 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 /* ==== 32. НОВАЯ СЕКЦИЯ: TRUST — почему можно доверять ==== */
 .trust__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.8vw,22px)}
 .trust__card{margin:0;padding:clamp(20px,2.2vw,28px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
-.trust__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
 .trust__ico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
 .trust__ico svg{width:22px;height:22px;display:block}
 .trust__ico span{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1}
@@ -686,14 +666,12 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .film__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,2.1vw,27px);line-height:var(--lh-display,1.2);letter-spacing:var(--ls-display,-.02em);color:var(--on-dark)}
 .film__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,20px);padding:16px clamp(18px,4vw,40px);background:var(--dark-2);border-top:1px solid var(--line-dark)}
 .film__btn{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line-dark);background:rgba(255,255,255,.06);color:var(--on-dark);font-size:17px;line-height:1;cursor:pointer;transition:transform .35s var(--ease),background .35s var(--ease)}
-.film__btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .film__dots{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;min-width:0}
 /* кнопка 24×24: палец должен попасть, а не промахнуться между точками
    (Lighthouse: target-size). Видимая точка — 10px, она живёт внутри
    псевдоэлемента, сама кнопка остаётся невидимой. */
 .film__dots button{position:relative;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
 .film__dots button::before{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;transform:translate(-50%,-50%);transition:background .3s var(--ease),transform .3s var(--ease)}
-.film__dots button:hover::before{border-color:var(--gold)}
 .film__dots button.is-on::before{background:var(--gold);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.3)}
 .film__count{font-size:13px;letter-spacing:.06em;color:var(--on-dark-2);font-variant-numeric:tabular-nums}
 
@@ -720,7 +698,6 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 /* ==== 36. НОВАЯ СЕКЦИЯ: MASTERS — мастера и направления ==== */
 .masters__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
 .master{margin:0;padding:clamp(20px,2.2vw,28px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);display:flex;flex-direction:column;gap:9px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
-.master:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
 .master__ava{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
 .master__name{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.7vw,20px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.2)}
 .master__role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -729,7 +706,6 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 /* ==== 37. НОВАЯ СЕКЦИЯ: MATERIALS — материалы и образцы ==== */
 .materials__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px)}
 .mat{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.mat:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
 .mat__img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
 .mat__name{margin:0;padding:clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px) 0;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,1.6vw,19px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.2)}
 .mat__x{margin:0;padding:8px clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px);font-size:14.5px;line-height:1.64;color:var(--muted)}
@@ -750,7 +726,6 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .hero--poster .hero__note{color:var(--muted)}
 .hero--poster .badge{background:var(--bg-2);border-color:var(--accent-line);color:var(--muted)}
 .hero--poster .btn--ghost{background:rgba(0,0,0,.05);border-color:var(--line);color:var(--ink)}
-.hero--poster .btn--ghost:hover{background:rgba(0,0,0,.10);border-color:var(--accent-line)}
 .hero--poster .hero__scroll{border-color:var(--line)}
 .hero--poster .hero__scroll span{background:var(--accent)}
 .hero__poster{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2);overflow:hidden;box-shadow:var(--shadow-1)}
@@ -825,18 +800,15 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .types__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,16px)}
 .types__grid--chips{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .type{margin:0;padding:14px 17px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);display:flex;flex-direction:column;gap:5px;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
-.type:hover{transform:translateY(-3px);border-color:var(--accent-line);box-shadow:var(--shadow-1)}
 .type__t{font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
 .type__x{font-size:13px;line-height:1.55;color:var(--muted)}
 /* чипы — компактная строка без рамки */
 .types__grid--chips .type{padding:11px 15px;border-radius:999px;border-color:var(--accent-line);background:var(--accent-soft)}
 .types__grid--chips .type__t{font-size:14px}
-.types__grid--chips .type:hover{transform:none;background:var(--accent-soft);box-shadow:none;border-color:var(--accent)}
 
 /* --- AMENITIES: условия и удобства --- */
 .amen__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.6vw,20px)}
 .amen{margin:0;padding:clamp(18px,2vw,24px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);display:flex;flex-direction:column;gap:9px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
-.amen:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
 .amen__ico{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--bg-2);border:1px solid var(--accent-line);color:var(--accent)}
 .amen__ico svg{width:23px;height:23px;display:block}
 .amen__t{margin:0;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.28;letter-spacing:var(--ls-display,-.02em)}
@@ -859,7 +831,6 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 /* --- PAY: способы оплаты --- */
 .pay__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.4vw,16px)}
 .pay{margin:0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);display:flex;flex-wrap:wrap;align-items:center;gap:10px 13px;transition:transform .35s var(--ease),border-color .35s var(--ease)}
-.pay:hover{transform:translateY(-3px);border-color:var(--accent-line)}
 .pay__ico{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
 .pay__ico svg{width:20px;height:20px;display:block}
 .pay__t{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.015em}
@@ -981,7 +952,6 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .types__grid--rows .type::before{content:counter(typ,decimal-leading-zero);font-family:var(--f-display);font-size:11.5px;letter-spacing:.16em;color:var(--accent);opacity:.85}
 .types__grid--rows .type__t{font-size:clamp(15.5px,1.4vw,18px)}
 .types__grid--rows .type__x{text-align:right}
-.types__grid--rows .type:hover{transform:none;background:none;box-shadow:none;border-color:var(--line)}
 @media (min-width:900px){
   .types__grid--rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(30px,4.4vw,64px)}
 }
@@ -1029,7 +999,6 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 /* 48.3. Отзывы — редакционные: без белых коробок, тонкая линия сверху. */
 .reviews{gap:clamp(18px,2.2vw,30px) clamp(24px,3vw,52px)}
 .review{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:clamp(20px,2.4vw,30px) 0;gap:13px}
-.review:hover{transform:none;box-shadow:none;border-top-color:var(--accent-line)}
 .review--lead{padding:clamp(22px,2.8vw,36px) 0}
 .reviews--featured{gap:clamp(18px,2.2vw,28px) clamp(24px,3vw,52px)}
 .reviewL{padding:clamp(18px,2.2vw,28px) 0}
@@ -1039,7 +1008,6 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 .review.is-long .review__text,.reviewL.is-long blockquote{max-height:8.6em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 56%,transparent 100%)}
 .review.is-long.is-open .review__text,.reviewL.is-long.is-open blockquote{max-height:none;-webkit-mask-image:none;mask-image:none}
 .review__more{margin-top:4px;align-self:flex-start;border:0;background:none;padding:0;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent-line);transition:color .3s,border-color .3s}
-.review__more:hover{color:var(--accent-2);border-color:var(--accent-2)}
 
 /* 48.4. Карточки: без белой заливки и скругления «приложения». */
 .type,.amen,.pay{background:transparent;border-color:var(--line);border-radius:12px}
@@ -1084,17 +1052,8 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 html.js .reveal.is-in{opacity:1;transform:none}
 
-/* 49.3. БЕЗ HOVER-ПОДЪЁМОВ: карточка реагирует цветом и линией, а не прыжком. */
-.type:hover,.amen:hover,.pay:hover,.progs__card:hover,.whyCard:hover,.price__card:hover{transform:none;box-shadow:none}
-.type:hover{border-color:var(--accent-line)}
-.amen:hover{border-color:var(--accent-line)}
-.pay:hover{border-color:var(--accent-line)}
-.progs__card:hover,.whyCard:hover,.price__card:hover{border-color:var(--accent-line)}
-.type:hover .type__t,.amen:hover .amen__t{color:var(--accent)}
-
 /* 49.4. ССЫЛКА: подчёркивание проявляется, а не заливается слева. */
 .nav a::after{right:0;opacity:0;transition:opacity .35s var(--ease)}
-.nav a:hover::after{opacity:1}
 
 /* 49.5. Акцентная линия под заголовком дорисовывается при появлении. */
 .head::after{transform:scaleX(0);transform-origin:left center;transition:transform 1s var(--ease)}
@@ -1132,7 +1091,6 @@ h2{font-size:clamp(30px,4.4vw,62px)}
 [data-direction="object"] .hero__photo{box-shadow:var(--shadow-2)}
 [data-direction="object"] .hero__photo img{filter:contrast(1.06) saturate(1.03)}
 [data-direction="object"] .gal__cell img,[data-direction="object"] .mat__img{filter:contrast(1.05) saturate(1.02)}
-[data-direction="object"] .gal__cell:hover img,[data-direction="object"] .galW__cell:hover img{transform:scale(1.04)}
 
 /* material: тёплый мягкий свет, скругление крупнее, никакой резкости. */
 [data-direction="material"] .hero__photo img{filter:saturate(.92) brightness(1.04) contrast(.97)}
@@ -1207,9 +1165,7 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 
 /* 52.2. Подсветка кадра под курсором: мягкое пятно следует за мышью. */
 .hero__spot{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.22),transparent 70%);mix-blend-mode:soft-light}
-.hero__photo:hover .hero__spot,.hero__tile:hover .hero__spot{opacity:1}
 .hero__photo img,.hero__tile img{transition:transform 1.3s var(--ease)}
-.hero__photo:hover img{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.hero__spot{display:none}}
 
 /* 52.3. Цифры — линия, а не ряд плиток (как в плакате). */
@@ -1233,8 +1189,6 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
   .btn:hover .btn__label{transform:translate3d(var(--mx,0px),var(--my,0px),0)}
 }
 @media (prefers-reduced-motion:reduce){.btn__label{transform:none!important;transition:none!important}}
-/* hover не поднимает саму кнопку — только тень и надпись */
-.btn--gold:hover{transform:none}
 
 /* 53.2. Прогресс страницы — элемент композиции: полоса и капля на её конце. */
 .progress{height:3px}
@@ -1448,7 +1402,6 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    фон, на светлой плите схемы («Открыть на карте») он был не виден (1,08:1).
    Своё правило — как у плаката (строка 739). */
 .findus__map .btn--ghost{background:rgba(0,0,0,.05);border-color:var(--line);color:var(--ink)}
-.findus__map .btn--ghost:hover{background:rgba(0,0,0,.10);border-color:var(--accent-line)}
 
 /* 58.3. Раскрытие ответа FAQ без единой строки JS.
    ::details-content даёт бокс содержимого <details>, transition-behavior:
@@ -1638,11 +1591,9 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   border:1px solid var(--line);border-radius:50%;background:var(--bg);
   color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s;
 }
-.leadpop__close:hover{border-color:var(--accent-line);background:var(--accent-soft)}
 .leadpop__close svg{width:16px;height:16px}
 .leadpop__form{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 18px 20px;box-shadow:none;margin-top:16px}
 .leadpop__tel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .3s,background .3s}
-.leadpop__tel:hover{border-color:var(--accent-line);background:var(--accent-soft)}
 .leadpop__tel b{font-size:16px}
 .leadpop__tel span{color:var(--muted);font-size:13px}
 .leadpop__work{margin:10px 0 0;color:var(--muted);font-size:13px}
@@ -1756,11 +1707,8 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .btn--ghost,.badge,.hero__chip,.hero__quote,.hero__nums,
   .leadpop::backdrop{backdrop-filter:none}
   .btn--ghost{background:var(--dark-2);border-color:var(--line-dark)}
-  .btn--ghost:hover{background:var(--dark);border-color:var(--on-dark-2)}
   .hero--poster .btn--ghost{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
-  .hero--poster .btn--ghost:hover{background:var(--bg);border-color:var(--accent-line);color:var(--ink)}
   .findus__map .btn--ghost{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
-  .findus__map .btn--ghost:hover{background:var(--bg);border-color:var(--accent-line);color:var(--ink)}
   .badge{background:var(--dark-2)}
   .burger{background:var(--dark-2)}
   .film__btn{background:var(--dark-2)}
@@ -1797,11 +1745,8 @@ picture{display:block}
   transition:text-decoration-color .25s var(--ease),text-underline-offset .25s var(--ease);
 }
 .book__list a{border-bottom:0;text-decoration-color:var(--accent-line)}
-.book__list a:hover{text-decoration-color:var(--accent);text-underline-offset:.22em}
 .studio__legal a{border-bottom:0;text-decoration-color:var(--gold-soft)}
-.studio__legal a:hover{text-decoration-color:var(--gold-2);text-underline-offset:.22em}
 .foot__col a{text-decoration-color:rgba(255,255,255,.3)}
-.foot__col a:hover{text-decoration-color:var(--gold-2);text-underline-offset:.22em}
 @media (prefers-reduced-motion:reduce){
   .book__list a,.studio__legal a,.foot__col a{transition:none!important}
 }
@@ -1845,7 +1790,6 @@ picture{display:block}
 html::-webkit-scrollbar{width:11px;height:11px}
 html::-webkit-scrollbar-track{background:var(--bg)}
 html::-webkit-scrollbar-thumb{background:var(--muted);border-radius:6px}
-html::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 html[data-palette="midnight"]::-webkit-scrollbar-track{background:var(--dark)}
 html[data-palette="midnight"]::-webkit-scrollbar-thumb{background:var(--on-dark-2)}
 
@@ -1949,7 +1893,6 @@ main[tabindex="-1"]:focus{outline:none}
     border:1px solid var(--line-dark);color:var(--on-dark);
     font-size:15px;font-weight:700;text-decoration:none;
   }
-  .actionbar__tel:hover{border-color:var(--gold-soft);color:var(--gold-2)}
   .actionbar__tel:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
   .actionbar__cta{flex:1;min-width:0;display:flex}
   .actionbar__cta .btn{width:100%;padding:0 18px;font-size:15px}
@@ -1966,3 +1909,79 @@ main[tabindex="-1"]:focus{outline:none}
   .actionbar{display:none!important}
   body{padding-bottom:0!important}
 }
+
+/* ==== 76. ТАЧ-УСТРОЙСТВО: НАВЕДЕНИЕ — ТОЛЬКО С КУРСОРОМ, НАЖАТИЕ — ВСЕГДА ====
+   Источники: MDN «:hover CSS pseudo-class» — на тач-экранах псевдокласс
+   может держаться после касания («залипает»); CORE JSC «Fix CSS Hover States
+   That Stay Stuck "Active" on Mobile Touch Devices After a Tap» (18.10.2026) —
+   hover-оформление живёт только в @media (hover:hover), а настоящий отклик
+   на палец даёт :active.
+   Все :hover-правила кита собраны здесь: без курсора наведения нет. */
+@media (hover:hover){
+  .nav a:hover{color:var(--on-dark)}
+  .nav a:hover::after{right:0}
+  .top__tel:hover{color:var(--gold-2)}
+  .btn--gold:hover{transform:translateY(-2px);box-shadow:0 26px 50px -24px var(--gold)}
+  .btn--ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5)}
+  .hero__frame:hover{transform:rotate(0deg) translateY(-6px)}
+  .hero__tile:hover img{transform:scale(1.05)}
+  .prg__head:hover{color:var(--accent)}
+  .prg__cta:hover{transform:translateY(-2px);box-shadow:0 24px 46px -24px var(--gold)}
+  .progs__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+  .whyCard:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
+  .price__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
+  .gal__cell:hover img{transform:scale(1.04)}
+  .galW__cell:hover img{transform:scale(1.04)}
+  .review:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
+  .book__map:hover{background:var(--accent-soft);border-color:var(--accent)}
+  .foot__col a:hover{color:var(--gold-2)}
+  .studio .price__card:hover{border-color:var(--accent-line)}
+  .studio__legal a:hover{color:var(--on-dark)}
+  .trust__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+  .film__btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+  .film__dots button:hover::before{border-color:var(--gold)}
+  .master:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+  .mat:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
+  .hero--poster .btn--ghost:hover{background:rgba(0,0,0,.10);border-color:var(--accent-line)}
+  .type:hover{transform:translateY(-3px);border-color:var(--accent-line);box-shadow:var(--shadow-1)}
+  .types__grid--chips .type:hover{transform:none;background:var(--accent-soft);box-shadow:none;border-color:var(--accent)}
+  .amen:hover{transform:translateY(-4px);box-shadow:var(--shadow-1);border-color:var(--accent-line)}
+  .pay:hover{transform:translateY(-3px);border-color:var(--accent-line)}
+  .types__grid--rows .type:hover{transform:none;background:none;box-shadow:none;border-color:var(--line)}
+  .review:hover{transform:none;box-shadow:none;border-top-color:var(--accent-line)}
+  .review__more:hover{color:var(--accent-2);border-color:var(--accent-2)}
+  /* 49.3. БЕЗ HOVER-ПОДЪЁМОВ: карточка реагирует цветом и линией, а не прыжком. */ .type:hover,.amen:hover,.pay:hover,.progs__card:hover,.whyCard:hover,.price__card:hover{transform:none;box-shadow:none}
+  .type:hover{border-color:var(--accent-line)}
+  .amen:hover{border-color:var(--accent-line)}
+  .pay:hover{border-color:var(--accent-line)}
+  .progs__card:hover,.whyCard:hover,.price__card:hover{border-color:var(--accent-line)}
+  .type:hover .type__t,.amen:hover .amen__t{color:var(--accent)}
+  .nav a:hover::after{opacity:1}
+  [data-direction="object"] .gal__cell:hover img,[data-direction="object"] .galW__cell:hover img{transform:scale(1.04)}
+  .hero__photo:hover .hero__spot,.hero__tile:hover .hero__spot{opacity:1}
+  .hero__photo:hover img{transform:scale(1.03)}
+  /* hover не поднимает саму кнопку — только тень и надпись */ .btn--gold:hover{transform:none}
+  .findus__map .btn--ghost:hover{background:rgba(0,0,0,.10);border-color:var(--accent-line)}
+  .leadpop__close:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+  .leadpop__tel:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+  .book__list a:hover{text-decoration-color:var(--accent);text-underline-offset:.22em}
+  .studio__legal a:hover{text-decoration-color:var(--gold-2);text-underline-offset:.22em}
+  .foot__col a:hover{text-decoration-color:var(--gold-2);text-underline-offset:.22em}
+  html::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+}
+@media screen and (prefers-reduced-transparency: reduce) and (forced-colors: none) and (hover:hover){
+  .btn--ghost:hover{background:var(--dark);border-color:var(--on-dark-2)}
+  .hero--poster .btn--ghost:hover{background:var(--bg);border-color:var(--accent-line);color:var(--ink)}
+  .findus__map .btn--ghost:hover{background:var(--bg);border-color:var(--accent-line);color:var(--ink)}
+}
+@media (max-width:899px) and (hover:hover){
+  .actionbar__tel:hover{border-color:var(--gold-soft);color:var(--gold-2)}
+}
+
+/* 76.2. НАЖАТОЕ СОСТОЯНИЕ: палец вместо курсора. Отклик есть всегда,
+   движение — только когда движение разрешено. */
+.btn:active,.book__map:active,.review__more:active,.leadpop__tel:active,.leadpop__close:active,.film__btn:active,.top__tel:active{filter:brightness(.96)}
+@media (prefers-reduced-motion:no-preference){
+  .btn:active,.book__map:active,.review__more:active,.film__btn:active{transform:translateY(1px)}
+}
+
