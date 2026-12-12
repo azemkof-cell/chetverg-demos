@@ -388,7 +388,12 @@
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         /* имя кнопки совпадает с её состоянием: открыть / закрыть */
         toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-        lockScroll(open);
+        /* Прокрутку страницы теперь держит CSS: overscroll-behavior на панели
+           и на подложке. body{overflow:hidden} убирал полосу прокрутки —
+           вёрстка прыгала по горизонтали, а позиция прокрутки могла сброситься
+           (Chrome for Developers, Modern Web Guidance:
+           «prevent-page-scroll-under-modal-dialog» — не блокировать прокрутку
+           через overflow на html/body). */
       }
       on(panel, 'toggle', syncState);
       /* переход по ссылке закрывает (якорь сам верхний слой не закрывает) */

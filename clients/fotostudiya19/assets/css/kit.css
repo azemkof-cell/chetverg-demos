@@ -169,13 +169,17 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
    Открывает и закрывает его сам браузер: кнопка-инвокер (popovertarget),
    Escape и крестик в панели. Без единой строки скрипта меню работает.
    Старый браузер без popover — прежний путь на классе .is-open (kit.js). */
-.mm{position:fixed;inset:0;z-index:45;margin:0;border:0;width:auto;height:auto;max-width:none;max-height:none;overflow:auto;color:var(--on-dark);
+.mm{position:fixed;inset:0;z-index:45;margin:0;border:0;width:auto;height:auto;max-width:none;max-height:none;overflow:auto;color:var(--on-dark);overscroll-behavior:contain;
   flex-direction:column;justify-content:center;gap:30px;padding:90px clamp(20px,6vw,40px) 40px;
   background:linear-gradient(160deg,var(--dark-2),var(--dark) 60%);
   opacity:0;visibility:hidden;transform:translateY(-12px);
   transition-property:opacity,transform,visibility,display,overlay;transition-duration:.4s;transition-timing-function:var(--ease);transition-behavior:allow-discrete}
 .mm.is-open{display:flex;opacity:1;visibility:visible;transform:none}
 .mm:popover-open{display:flex;opacity:1;visibility:visible;transform:none}
+/* Подложка меню: у поповера она события не ловит, но панель меню закрывает
+   весь экран — колесо попадает в саму панель, а её overscroll-behavior
+   удерживает страницу. */
+.mm::backdrop{overflow:hidden;overscroll-behavior:contain}
 @starting-style{.mm:popover-open{opacity:0;visibility:hidden;transform:translateY(-12px)}}
 /* крестик в панели: панель закрывает весь экран, бургер под ней не виден */
 .mm__x{position:absolute;top:11px;right:var(--pad);width:46px;height:46px;display:none;place-items:center;gap:6px;padding:0;
@@ -1598,6 +1602,13 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    крестиком, Esc или кликом мимо. В старом браузере без popover — обычная
    ссылка на форму. */
 .lead-fallback{display:none}
+/* Слой-ловушка под листом заявки. Подложка поповера (::backdrop) события не
+   ловит: по точке над затемнением Chrome отдаёт элемент страницы под ним, и
+   колесо прокручивало страницу под окном. Слой перехватывает колесо
+   (overscroll-behavior: contain) и клик мимо — по нему поповер закрывается
+   сам (light dismiss). Прозрачный: затемнение даёт ::backdrop. */
+.scrim{position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none}
+body:has(.leadpop:popover-open) .scrim{visibility:visible;pointer-events:auto;overflow:hidden;overscroll-behavior:contain}
 .leadpop{
   position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:88vh;max-height:88svh;margin:0;
   border:0;border-radius:26px 26px 0 0;
@@ -1605,6 +1616,10 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   background:var(--bg-2);color:var(--ink);
   box-shadow:0 -28px 70px -34px rgba(12,9,7,.55);
   overflow:auto;
+  /* Прокрутка не доходит до страницы под окном: overscroll-behavior
+     удерживает колесо внутри панели. Рецепт — Chrome for Developers,
+     Modern Web Guidance «prevent-page-scroll-under-modal-dialog». */
+  overscroll-behavior:contain;
   opacity:0;transform:translateY(20px);
   transition-property:opacity,transform,display,overlay;
   transition-duration:.34s;transition-timing-function:var(--ease);
@@ -1612,7 +1627,11 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
 }
 .leadpop:popover-open{opacity:1;transform:none}
 @starting-style{.leadpop:popover-open{opacity:0;transform:translateY(20px)}}
-.leadpop::backdrop{background:rgba(12,9,7,.52);backdrop-filter:blur(3px);opacity:0;transition:opacity .34s var(--ease)}
+.leadpop::backdrop{background:rgba(12,9,7,.52);backdrop-filter:blur(3px);opacity:0;transition:opacity .34s var(--ease);
+  /* У <dialog> подложка ловит события, у поповера — нет: по точке над
+     затемнением Chrome отдаёт страницу под ним. Поэтому удержание колеса
+     делает слой .scrim, а правило остаётся на будущее. */
+  overflow:hidden;overscroll-behavior:contain}
 .leadpop:popover-open::backdrop{opacity:1}
 @starting-style{.leadpop:popover-open::backdrop{opacity:0}}
 @media (min-width:900px){
