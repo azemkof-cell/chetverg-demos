@@ -2283,3 +2283,52 @@ html:not(.js) .film__bar{display:none}
    текст поменяют. Поддержка: Chrome 114+, Edge 114+, Safari 17.5+,
    Firefox 121+; в старых браузерах свойство просто игнорируется. */
 h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review__reply,.studio__note,.trust__x,.amen__x,.mat__x,.calc__note,.pay__x,.promo__x,.type__x,.why p{text-wrap:balance}
+
+/* ==== 83. ДВА ГОЛОСА В ЗАГОЛОВКЕ (v39) ====
+   Источники: dokle.design — разбор Awwwards SOTD 08.11.2026 (Extrafazant):
+   тяжёлый гротеск в обычных словах и светлый широкий голос на «слове
+   движения»; Tilda «14 Web Design Trends for 2027», галерея «The Small
+   Moments Get the Craft» — мелочь, которой уделено внимание, меняет
+   характер страницы.
+   Что делаем: внутри УЖЕ ЗАГРУЖЕННОЙ гарнитуры меняем ось веса у
+   акцентной фразы. Заголовок говорит тяжело, вторая фраза отвечает тише
+   и шире: вместо плотного трекинга заголовка — разрядка. Ноль байт
+   трафика: шрифт тот же, начертание другое. Вес подбираем по data-type —
+   у каждой гарнитуры своя ось: Unbounded 400–800, Oswald 200–700,
+   Manrope 200–800, Cormorant Garamond 300–700.
+   Градиент и живой блик (блок 73) остаются: акцент должен быть не
+   просто тише, а иначе окрашен. */
+[data-type="display"] .hero__accent{font-weight:400;letter-spacing:.012em}
+[data-type="cond"] .hero__accent{font-weight:300;letter-spacing:.02em}
+[data-type="human"] .hero__accent{font-weight:300;letter-spacing:.01em}
+[data-type="serif"] .hero__accent{font-weight:400;letter-spacing:.015em}
+
+/* ==== 84. ПОДВАЛ КАК ПОСЛЕДНИЙ ЭКРАН (v39) ====
+   Источник: Tilda «14 Web Design Trends for 2027» — «The Small Moments Get
+   the Craft»: подвалу нужна та же работа, что первому экрану. Страница,
+   которая заканчивается списком ссылок, заканчивается ничем.
+   Что делаем: подвал получает собственную композицию — крупная реплика
+   клиента, телефон как главный элемент, часы и адрес, действия. Один
+   последний экран с одной задачей: перезвонить или написать.
+   Блок включается флагом brief.footerFinal.enabled — старые страницы
+   остаются как были. */
+.foot__final{margin-top:clamp(36px,4.4vw,72px);padding-top:clamp(26px,3.2vw,48px);border-top:1px solid var(--line-dark);display:grid;gap:clamp(16px,1.6vw,26px)}
+.foot__finalSay{display:grid;gap:clamp(10px,1vw,16px);align-content:end}
+.foot__finalLead{margin:0;max-width:22ch;font-family:var(--f-display);font-weight:600;font-size:clamp(21px,2.4vw,36px);line-height:1.18;letter-spacing:-.015em;color:var(--on-dark);text-wrap:balance}
+.foot__finalLead::before{content:'';display:block;width:54px;height:2px;margin:0 0 14px;background:linear-gradient(90deg,var(--gold),transparent)}
+.foot__finalMeta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--on-dark-2)}
+.foot__finalAct{display:grid;gap:clamp(12px,1.2vw,20px);align-content:end;justify-items:start}
+.foot__finalTel{max-width:100%;font-family:var(--f-display);font-weight:700;font-size:clamp(23px,2.7vw,44px);line-height:1.05;letter-spacing:-.025em;color:var(--gold-2);text-decoration:none;overflow-wrap:anywhere}
+.foot__finalActs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot__finalMsg{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line-dark);border-radius:999px;font-size:14px;color:var(--on-dark);text-decoration:none;transition:border-color .3s,color .3s}
+@media (hover:hover){
+  .foot__finalTel:hover{text-decoration:underline}
+  .foot__finalMsg:hover{border-color:var(--gold-soft);color:var(--gold-2)}
+}
+@media (prefers-reduced-motion:reduce){.foot__finalMsg{transition:none}}
+/* сетка — только от 900px: иначе телефон получит десктопную раскладку */
+@media (min-width:900px){
+  .foot__final{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .foot__finalAct{justify-items:end;text-align:right}
+  .foot__finalActs{justify-content:flex-end}
+}
