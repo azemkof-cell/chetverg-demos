@@ -2268,3 +2268,16 @@ html:not(.js) .film__bar{display:none}
   .mm{padding-top:calc(90px + var(--safe-t,0px));padding-left:max(clamp(20px,6vw,40px),var(--safe-l,0px));padding-right:max(clamp(20px,6vw,40px),var(--safe-r,0px));padding-bottom:calc(40px + var(--safe-b,0px))}
   .mm__x{top:calc(11px + var(--safe-t,0px));right:max(var(--pad),var(--safe-r,0px))}
 }
+
+
+/* ==== 82. РАМКА ТЕКСТА: БАЛАНС СТРОК (text-wrap: balance) ==== */
+/* Замер (круг v36): у лид-абзацев последняя строка часто оставалась коротким
+   «хвостом» — 9–43 % ширины колонки («От кухни до ванной — всё…»: 654/65 px).
+   text-wrap: balance перераспределяет слова по строкам, НЕ меняя их число:
+   тот же абзац стал 380/338 (48–90 % ширины). Высота блока не меняется —
+   сдвига лома нет (CLS = 0).
+   Заголовки правило тоже держит: браузер и сам ищет оптимальный перенос,
+   поэтому на них разницы нет — но правило остаётся как страховка, если
+   текст поменяют. Поддержка: Chrome 114+, Edge 114+, Safari 17.5+,
+   Firefox 121+; в старых браузерах свойство просто игнорируется. */
+h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review__reply,.studio__note,.trust__x,.amen__x,.mat__x,.calc__note,.pay__x,.promo__x,.type__x,.why p{text-wrap:balance}
