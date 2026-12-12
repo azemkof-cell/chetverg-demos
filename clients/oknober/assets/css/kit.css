@@ -818,7 +818,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit;font-style:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;white-space:nowrap;vertical-align:baseline}
 
 /* --- TYPES: стена направлений, марок и видов работ --- */
-.types{display:grid;gap:clamp(26px,3vw,46px)}
+.types{display:grid;gap:clamp(26px,3vw,46px);counter-reset:typ}
 .types__group{display:grid;gap:clamp(14px,1.6vw,20px)}
 .types__glabel{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(12px,1vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .types__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,16px)}
@@ -971,7 +971,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .head::after{content:'';display:block;width:54px;height:2px;margin-top:20px;background:var(--accent);opacity:.9}
 
 /* список направлений — редакционная колонка с номерами */
-.types__grid--rows{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:typ}
+.types__grid--rows{grid-template-columns:minmax(0,1fr);gap:0}
 .types__grid--rows .type{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:baseline;padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;counter-increment:typ;transition:none}
 .types__grid--rows .type::before{content:counter(typ,decimal-leading-zero);font-family:var(--f-display);font-size:11.5px;letter-spacing:.16em;color:var(--accent);opacity:.85}
 .types__grid--rows .type__t{font-size:clamp(15.5px,1.4vw,18px)}
@@ -2283,6 +2283,33 @@ html:not(.js) .film__bar{display:none}
    текст поменяют. Поддержка: Chrome 114+, Edge 114+, Safari 17.5+,
    Firefox 121+; в старых браузерах свойство просто игнорируется. */
 h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review__reply,.studio__note,.trust__x,.amen__x,.mat__x,.calc__note,.pay__x,.promo__x,.type__x,.why p{text-wrap:balance}
+
+/* ==== 85. КАТАЛОГ КАК ОГЛАВЛЕНИЕ (v40) ====
+   Источники: kraftbase «Best website designs 2026: Webby and Awwwards
+   winners» — Grids by Obys, Awwwards Site of the Month, ноябрь 2026:
+   «оглавление как первый экран»: нумерованный список, у каждой записи
+   короткое описание; websitedesignawards — UNCUT.wtf, Site of the Day
+   09.12.2026: «count badges lend it an orderly, tactile quality».
+   Что делаем: каталог направлений читается как оглавление. Номер — сквозная
+   позиция во всём списке (а не внутри группы — счётчик стоял на каждой
+   группе и номера перезапускались: «девятнадцать направлений», а номера
+   шли 01–04 дважды). У группы — счётчик позиций, внизу — итог.
+   Числа табличные, колонки выровнены; на телефоне описание идёт строкой
+   ниже, а не в третьей колонке: в 350 px три колонки не читаются. */
+.types__glabel{display:flex;align-items:center;gap:10px}
+.types__gcount{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:21px;padding:0 7px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;font-variant-numeric:tabular-nums}
+.types__total{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.types__grid--rows .type__t{transition:color .3s var(--ease)}
+.types__grid--rows .type::before{font-size:12.5px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+/* телефон: номер и название в одну строку, описание — под ними */
+@media (max-width:899px){
+  .types__grid--rows .type{grid-template-columns:44px minmax(0,1fr);row-gap:2px}
+  .types__grid--rows .type__x{grid-column:2;text-align:left}
+}
+/* десктоп: названию — шире, описанию — уже: так они стоят рядом */
+@media (min-width:900px){
+  .types__grid--rows .type{grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr)}
+}
 
 /* ==== 83. ДВА ГОЛОСА В ЗАГОЛОВКЕ (v39) ====
    Источники: dokle.design — разбор Awwwards SOTD 08.11.2026 (Extrafazant):
