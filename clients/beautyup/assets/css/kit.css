@@ -35,66 +35,47 @@
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
 /* ==== 2. ТОКЕНЫ: по умолчанию палитра terracotta ====
-   Палитра ниже переопределяет весь набор целиком. */
+   Палитра ниже задаёт свою базу; производные цвета считаются в блоке 29a. */
 :root{
   /* фон и поверхности */ --bg:#f6efe6; --bg-2:#fbf7f1; --ink:#1b1310; --muted:#6f635b;
   /* акценты */ --accent:#b14d35; --accent-2:#e0714f;
-  --accent-soft:rgba(177,77,53,.07); --accent-line:rgba(177,77,53,.30);
-  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(217,164,65,.16);
+  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206;
   /* тёмные секции */ --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
-  --on-dark-2:rgba(247,241,232,.70); --dark-glass:rgba(20,14,10,.82);
-  /* линии */ --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
-  /* свечение первого экрана */ --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   /* шрифты, движение, ширина */
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
   /* геометрия и тени — от палитры не зависят */
   --r-md:18px; --r-lg:26px;
   --shadow-1:0 24px 50px -28px rgba(20,12,8,.55); --shadow-2:0 50px 100px -46px rgba(0,0,0,.90);
 }
-
 /* ==== 3. ПАЛИТРЫ: data-palette на <html> (весь набор токенов) ==== */
 [data-palette="terracotta"]{
   --bg:#f6efe6; --bg-2:#fbf7f1; --ink:#1b1310; --muted:#6f635b;
   --accent:#b14d35; --accent-2:#e0714f;
-  --accent-soft:rgba(177,77,53,.07); --accent-line:rgba(177,77,53,.30);
-  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(217,164,65,.16);
+  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
-  --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="graphite"]{
   --bg:#f3f4f6; --bg-2:#ffffff; --ink:#16181c; --muted:#5f6672;
   --accent:#ca392e; --accent-2:#e8695f;
-  --accent-soft:rgba(202,57,46,.07); --accent-line:rgba(202,57,46,.30);
-  --gold:#b08d4f; --gold-2:#d7bb85; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(176,141,79,.18);
+  --gold:#b08d4f; --gold-2:#d7bb85; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#1b1d21; --dark-2:#26292e; --on-dark:#f4f5f7;
-  --line:rgba(22,24,28,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(202,57,46,.30); --glow-b:rgba(176,141,79,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sand"]{
   --bg:#f7f2e8; --bg-2:#fdfaf3; --ink:#23261f; --muted:#6b6f63;
   --accent:#4d7658; --accent-2:#6e9c78;
-  --accent-soft:rgba(77,118,88,.08); --accent-line:rgba(77,118,88,.30);
-  --gold:#c9a25e; --gold-2:#e0c592; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(201,162,94,.18);
+  --gold:#c9a25e; --gold-2:#e0c592; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#1e241d; --dark-2:#2b332a; --on-dark:#f3efe3;
-  --line:rgba(35,38,31,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(77,118,88,.32); --glow-b:rgba(201,162,94,.16);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="paper"]{
   --bg:#f5f7fa; --bg-2:#ffffff; --ink:#171c24; --muted:#5d6672;
   --accent:#2f6fb0; --accent-2:#5b93cb;
-  --accent-soft:rgba(47,111,176,.08); --accent-line:rgba(47,111,176,.30);
-  --gold:#c8a96a; --gold-2:#dfc694; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(200,169,106,.18);
+  --gold:#c8a96a; --gold-2:#dfc694; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#171c24; --dark-2:#222933; --on-dark:#f2f5f9;
-  --line:rgba(23,28,36,.13); --line-dark:rgba(255,255,255,.15);
-  --glow-a:rgba(47,111,176,.30); --glow-b:rgba(200,169,106,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
-}
-
-/* ==== 4. БАЗА ==== */
+}/* ==== 4. БАЗА ==== */
 *,*::before,*::after{box-sizing:border-box}
 /* ==== 4.1. ПРОКРУТКА К ЦЕЛИ: ОТСТУП ИЗ ТЕХ ЖЕ ЧИСЕЛ, ЧТО И САМА СТОПКА ====
    Липкая стопка (полоса «демо-версия» + шапка) перекрывает страницу сверху.
@@ -589,64 +570,66 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 
 /* ==== 29. ПАЛИТРЫ: НОВЫЕ (всего 9 — 4 старых + 5 новых) ====
    Тёмная палитра midnight: --ink и --muted светлые, линии светлые. */
-
 [data-palette="midnight"]{
   --bg:#0e1116; --bg-2:#151a21; --ink:#eef2f6; --muted:#9aa6b4;
   --accent:#4cc2e0; --accent-2:#8fd8ee;
-  --accent-soft:rgba(76,194,224,.12); --accent-line:rgba(76,194,224,.34);
-  --gold:#c3a878; --gold-2:#e2cfa8; --on-accent:#090b0f; --on-gold:#1a1206; --gold-soft:rgba(195,168,120,.16);
+  --gold:#c3a878; --gold-2:#e2cfa8; --on-accent:#090b0f; --on-gold:#1a1206;
   --dark:#090b0f; --dark-2:#11151b; --on-dark:#eef2f6;
-  --on-dark-2:rgba(238,242,246,.72);
-  --line:rgba(238,242,246,.14); --line-dark:rgba(255,255,255,.16);
-  --glow-a:rgba(76,194,224,.30); --glow-b:rgba(195,168,120,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="walnut"]{
   --bg:#f4ece1; --bg-2:#fbf6ee; --ink:#241a12; --muted:#75604e;
   --accent:#a7522c; --accent-2:#cf7a4a;
-  --accent-soft:rgba(167,82,44,.08); --accent-line:rgba(167,82,44,.30);
-  --gold:#b08b4a; --gold-2:#dcbe7e; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(176,139,74,.18);
+  --gold:#b08b4a; --gold-2:#dcbe7e; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#241811; --dark-2:#31231a; --on-dark:#f6eee2;
-  --on-dark-2:rgba(246,238,226,.70);
-  --line:rgba(36,26,18,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(167,82,44,.30); --glow-b:rgba(176,139,74,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="olive"]{
   --bg:#eef0ea; --bg-2:#f8faf5; --ink:#1d221b; --muted:#616a58;
   --accent:#5f730f; --accent-2:#a9c63a;
-  --accent-soft:rgba(95,115,15,.10); --accent-line:rgba(95,115,15,.34);
-  --gold:#9a8340; --gold-2:#c3ac6b; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(154,131,64,.16);
+  --gold:#9a8340; --gold-2:#c3ac6b; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#12160f; --dark-2:#1c2118; --on-dark:#eef1e8;
-  --on-dark-2:rgba(238,241,232,.70);
-  --line:rgba(29,34,27,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(95,115,15,.28); --glow-b:rgba(154,131,64,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sky"]{
   --bg:#f2f7fc; --bg-2:#ffffff; --ink:#12212f; --muted:#5a6b7a;
   --accent:#2a72ba; --accent-2:#63a6e6;
-  --accent-soft:rgba(42,114,186,.07); --accent-line:rgba(42,114,186,.28);
-  --gold:#b9944f; --gold-2:#d9bc83; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(185,148,79,.15);
+  --gold:#b9944f; --gold-2:#d9bc83; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#0f1b26; --dark-2:#16283a; --on-dark:#eef5fb;
-  --on-dark-2:rgba(238,245,251,.72);
-  --line:rgba(18,33,47,.11); --line-dark:rgba(255,255,255,.15);
-  --glow-a:rgba(42,114,186,.26); --glow-b:rgba(185,148,79,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="rose"]{
   --bg:#fbf1ef; --bg-2:#fff9f7; --ink:#2c1d21; --muted:#7a6167;
   --accent:#ac5065; --accent-2:#d38f9d;
-  --accent-soft:rgba(172,80,101,.08); --accent-line:rgba(172,80,101,.30);
-  --gold:#a77951; --gold-2:#cfa47a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(167,121,81,.16);
+  --gold:#a77951; --gold-2:#cfa47a; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#241419; --dark-2:#322028; --on-dark:#f8efee;
-  --on-dark-2:rgba(248,239,238,.72);
-  --line:rgba(44,29,33,.12); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(172,80,101,.28); --glow-b:rgba(167,121,81,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
-
-/* ==== 30. ТИПОГРАФИКА: ПЕРЕКЛЮЧАЕМАЯ (data-type на <html>) ====
+/* ==== 29a. ПРОИЗВОДНЫЕ ЦВЕТА: палитра задаёт базу, шкала — прозрачность ====
+   Раньше каждая палитра хранила ручные копии своих цветов: рядом с
+   --accent:#b14d35 стояло --accent-soft:rgba(177,77,53,.07) — тот же
+   акцент, вписанный руками. Смена акцента требовала правки четырёх строк,
+   а расхождение альфы между палитрами (.07/.08/.10/.12 у одного токена)
+   выдавало палитру за чужую дизайн-систему. Теперь палитра задаёт только
+   базу, а тон считается: один базовый цвет — одна производная.
+   Шкала прозрачности общая для всех девяти палитр (v38). */
+:root{
+  --t-tint:8%; --t-gold:16%; --t-strong:30%; --t-mid:13%; --t-hair:15%; --t-muted:70%; --t-glass:82%;
+  /* от акцента */
+  --accent-soft:color-mix(in srgb,var(--accent) var(--t-tint),transparent);
+  --accent-line:color-mix(in srgb,var(--accent) var(--t-strong),transparent);
+  /* от золота */
+  --gold-soft:color-mix(in srgb,var(--gold) var(--t-gold),transparent);
+  /* линии: на светлом — от чернил, на тёмном — белые */
+  --line:color-mix(in srgb,var(--ink) var(--t-mid),transparent);
+  --line-dark:color-mix(in srgb,#fff var(--t-hair),transparent);
+  /* текст на тёмном — от своего цвета, а не от чужого */
+  --on-dark-2:color-mix(in srgb,var(--on-dark) var(--t-muted),transparent);
+  /* тёмное стекло — свой тон палитры (чуть глубже --dark), а не terracotta */
+  --dark-glass:rgb(from var(--dark) calc(r * .86) calc(g * .86) calc(b * .86) / var(--t-glass));
+  --glow-a:color-mix(in srgb,var(--accent) var(--t-strong),transparent);
+  --glow-b:color-mix(in srgb,var(--gold) var(--t-mid),transparent);
+}/* ==== 30. ТИПОГРАФИКА: ПЕРЕКЛЮЧАЕМАЯ (data-type на <html>) ====
    Переключение голоса — одной сменой --f-display. Правила стоят ПОСЛЕ палитр,
    поэтому data-type перекрывает --f-display, заданный палитрой. */
 :root{
@@ -1715,20 +1698,20 @@ body:has(.leadpop:popover-open) .scrim{visibility:visible;pointer-events:auto;ov
    блок работает только когда forced-colors выключен (иначе система уже всё
    перекрасила). MDN «prefers-contrast CSS media feature» — значения
    more / less / custom.
-   Что усиливаем: разделители (--line 0.12 → 0.42), подписи (--muted темнее),
+   Что усиливаем: разделители (--line 0.13 → 0.42), подписи (--muted темнее),
    кольцо фокуса (2 → 3 px), контур кнопки-призрака. */
 @media (prefers-contrast: more) and (forced-colors: none){
   :root,
   [data-palette="terracotta"],[data-palette="graphite"],[data-palette="sand"],
   [data-palette="paper"],[data-palette="walnut"],[data-palette="olive"],
   :is([data-palette="sky"],[data-palette="rose"]){
-    --line:rgba(27,19,16,.42);
-    --line-dark:rgba(255,255,255,.46);
+    --line:color-mix(in srgb,var(--ink) 42%,transparent);
+    --line-dark:color-mix(in srgb,#fff 46%,transparent);
   }
   /* Тёмная палитра: линия у неё светлая, подпись — наоборот. */
   :is([data-palette="midnight"]){
-    --line:rgba(238,242,246,.46);
-    --line-dark:rgba(255,255,255,.5);
+    --line:color-mix(in srgb,var(--ink) 46%,transparent);
+    --line-dark:color-mix(in srgb,#fff 50%,transparent);
     --muted:#c6d2de;
   }
   :is([data-palette="terracotta"]){--muted:#4a4039}
