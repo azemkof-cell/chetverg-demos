@@ -541,6 +541,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio .price--single .price__card{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,34px)}
 .studio .price--single .price__lead{display:flex;flex-direction:column;gap:6px}
 .studio .price--single .price__value{font-size:clamp(34px,4.6vw,64px)}
+.studio .price--single .price__unit{font-size:clamp(15px,1.5vw,21px)}
 .studio .price--single .price__incl .studio__label{margin-bottom:10px}
 .studio .price--single .price__incl ul{margin-top:0}
 /* условия работы */
@@ -1226,11 +1227,11 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 .fact b,.calc__v,.revStats__num,.hero__numB,.book__list b,.types__glabel{font-variant-numeric:tabular-nums}
 
 /* ==== 54. ПЛАШКА РЕЙТИНГА НА УГЛУ КАДРА (механика frame) ==== */
-.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;place-content:center;gap:2px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--on-gold);text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
+.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:2px;padding:0 9px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--on-gold);text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
 .hero__corner b{display:block;font-family:var(--f-display);font-weight:800;font-size:23px;line-height:1;letter-spacing:-.03em}
 /* без opacity: полупрозрачная подпись на золоте не набирала 4.5:1
    (Lighthouse: color-contrast) — иерархию держит кегль, а не прозрачность. */
-.hero__corner span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
+.hero__corner span{display:block;width:100%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
 @media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:86px;height:86px}.hero__corner b{font-size:18px}.hero__corner span{font-size:12px;letter-spacing:.02em;line-height:1.15;max-width:58px}}
 /* ==== 55. КРУГ v17: ПОЛЕВАЯ ПОДПИСЬ И ПЕРЕНОСЫ ==== */
 
@@ -2065,7 +2066,10 @@ main[tabindex="-1"]:focus{outline:none}
 .hero--cover[data-skin="light"] .hero__numB{color:var(--accent)}
 .hero--cover[data-skin="light"] .hero__num span{color:var(--muted)}
 .hero--cover[data-skin="light"] .hero__nums{border-color:var(--line)}
-.hero--cover .hero__corner{right:-18px;top:-18px}
+/* Плашка целиком внутри кадра: когда она свисала наружу (-18px), кадр с
+   overflow:hidden срезал половину подписи — «РЕЙТИНГ НА» терял последнюю
+   букву. Внутри кадра круг читается целиком. */
+.hero--cover .hero__corner{right:16px;top:16px}
 /* на светлой обложке шапка должна остаться тёмной — иначе её не прочесть */
 body:has(.hero--cover[data-skin="light"]) .top{background:var(--dark-glass);backdrop-filter:blur(14px)}
 @media (prefers-reduced-motion:reduce){.hero__coverThumb:hover{transform:none}}
@@ -2419,4 +2423,53 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
   .reel__track{animation:none!important;transform:none!important}
 }
 @keyframes reelRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% + 100cqw),0,0)}}
+
+/* ==== 88. КРУГ v43: ХРЕБЕТ, КОТОРЫЙ ЧИТАЕТСЯ, И МЕСТО В ПЕРВОМ ЭКРАНЕ ==== */
+/* 88.1. ХРЕБЕТ. Вертикальная линия слева больше не статична: пока идёт раздел,
+   она заполняется акцентом, выше остаётся заполненной — страница читается
+   как карта прочитанного. Только CSS: scroll-driven анимация по view-таймлайну
+   самой секции. 0 байт JS, без внешних запросов, при prefers-reduced-motion
+   линия остаётся тонкой и неподвижной.
+   Источники: MDN «animation-timeline» (Baseline, октябрь 2026) — scroll-driven
+   анимации стали Baseline; web.dev «New to the web platform in October»;
+   thanor.ai «Web design trends 2026» — «scroll drives the film». */
+@property --spine{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
+@keyframes spineFill{ from{ --spine:0% } to{ --spine:100% } }
+@media (min-width:1340px){
+  .section::before{
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--accent) 78%, transparent) 0 var(--spine), transparent var(--spine) 100%),
+      color-mix(in srgb, currentColor 10%, transparent);
+    opacity:1;
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .section::before{
+      animation:spineFill linear both;
+      animation-timeline:view();
+      animation-range:contain 0% contain 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .section::before{ --spine:0%; }
+}
+
+/* 88.2. МЕСТО В ПЕРВОМ ЭКРАНЕ: где клиент работает и когда открыт.
+   Слова клиента: content.badge и company.address — ничего не выдумано.
+   Источник: Speck Designs «The Conversion Roadmap» (14.01.2026) — за первые
+   5 секунд сервисная страница отвечает «кому помогаете, что делаете, где
+   работаете и что делать дальше», а доверие ставится рядом с кнопкой. */
+.hero__place{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:clamp(14px,1.8vw,22px) 0 0;font-size:12.5px;line-height:1.5;letter-spacing:.01em;color:var(--muted)}
+.hero__place::before{content:'';width:7px;height:7px;background:var(--accent);transform:rotate(45deg);flex:0 0 auto}
+.hero__place b{font-weight:600;color:var(--ink)}
+.hero__place i{font-style:normal}
+.hero__placeSep{opacity:.55}
+.hero--cover[data-skin="dark"] .hero__place{color:var(--on-dark-2)}
+.hero--cover[data-skin="dark"] .hero__place b{color:var(--on-dark)}
+
+/* 88.3. ЦЕНА И ЕДИНИЦА В ОДНУ СТРОКУ: «60 000 ₽» — одно число, а не число
+   и отдельно висящий под ним знак. */
+.price__sum{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 
