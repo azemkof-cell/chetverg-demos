@@ -2373,3 +2373,50 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
    Тот же приём, что итоговая строка каталога (блок 85), только для пути. */
 .journey__end{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin:0 0 0 38px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .journey__end b{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* ==== 87. ЛЕНТА РАБОТ: полоса, которую ведёт скролл (v42) ====
+   Источники: EXHIBITA «Trends by Genre» (12.12.2026, 715 award-сайтов) —
+   жанр Photography: ×6,4 Photographic, ×4,1 Gallery, ×4,3 Infinite Scroll
+   («how to show the work without competing with it»); Property: ×2,9
+   Parallax. web.dev «New to the web platform in October» — scroll-driven
+   animations стали Baseline 27.10.2026, полосу можно вести скроллом.
+   Что делаем: работа клиента перестаёт быть стеной сеткой (2,5–2,8 тыс. px)
+   и становится полосой, которая едет горизонтально, пока блок держит экран.
+   Полоса закреплена (sticky) и едет по разбегу: длина разбега считается
+   по числу кадров (--reel-run), поэтому скорость одинакова на всех страницах.
+   Без поддержки scroll-driven остаётся обычная прокручиваемая полоса со
+   снапом; при prefers-reduced-motion — то же, без движения. Ноль байт
+   трафика, ноль строк JS. */
+.reel{position:relative;overflow:clip;container-type:inline-size;container-name:reel}
+.reel__track{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.reel__track::-webkit-scrollbar{height:4px}
+.reel__track::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.reel__item{flex:0 0 auto;width:min(62vw,360px);margin:0;scroll-snap-align:start}
+.reel__item img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--line);background:var(--bg-2)}
+.reel__cap{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:32ch}
+.reel__n{display:inline-block;margin-right:8px;color:var(--accent);font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.reel__foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:16px 0 0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reel__foot b{color:var(--ink);font-weight:700}
+.reel__hint{display:none}
+@media (max-width:899px){
+  .reel__hint{display:inline}
+}
+@media (min-width:900px){
+  .reel__item{width:clamp(250px,22vw,360px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @media (min-width:900px){
+      .reel{height:calc(100vh + var(--reel-run,1200px));height:calc(100svh + var(--reel-run,1200px));view-timeline:--reel block}
+      .reel__pin{position:sticky;top:0;min-height:100vh;min-height:100svh;padding-top:calc(var(--bar-reserve) + var(--head-h));display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,32px)}
+      .reel__track{width:max-content;max-width:none;overflow-x:visible;padding-right:0;scrollbar-width:none;
+        animation:reelRun linear both;animation-timeline:--reel;
+        animation-range:contain calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap)) contain 100%}
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .reel__track{animation:none!important;transform:none!important}
+}
+@keyframes reelRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% + 100cqw),0,0)}}
+
