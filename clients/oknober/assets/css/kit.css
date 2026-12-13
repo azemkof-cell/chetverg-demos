@@ -1034,6 +1034,14 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 .reviewL blockquote{font-size:clamp(16px,1.7vw,21px);line-height:1.5;max-width:64ch}
 .revStats{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:clamp(16px,2vw,26px) 0;justify-content:space-between;gap:clamp(18px,2.6vw,44px)}
 .revStats__num{font-size:clamp(34px,4.2vw,56px)}
+/* Полоса без разбивки по звёздам: данных мало, а полоса во всю ширину
+   оставляла пустую половину (1160 px полосы при 170 px содержимого).
+   Разметка решает по данным: когда разбивки нет, класс revStats--solo
+   превращает полосу в компактный знак с рейтингом (круг v45). */
+.revStats--solo{width:fit-content;max-width:100%;justify-content:flex-start;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);padding:clamp(9px,1.1vw,14px) clamp(13px,1.5vw,20px);gap:clamp(10px,1.2vw,16px)}
+.revStats--solo .revStats__left{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px clamp(10px,1.2vw,16px);min-width:0}
+.revStats--solo .revStats__num{font-size:clamp(28px,3vw,40px)}
+.revStats--solo .revStats__stars{font-size:15px}
 .review.is-long .review__text,.reviewL.is-long blockquote{max-height:8.6em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 56%,transparent 100%)}
 .review.is-long.is-open .review__text,.reviewL.is-long.is-open blockquote{max-height:none;-webkit-mask-image:none;mask-image:none}
 .review__more{margin-top:4px;align-self:flex-start;border:0;background:none;padding:0;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent-line);transition:color .3s,border-color .3s}
@@ -1306,19 +1314,30 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .section--sticky{view-timeline:--sec block;}
   .section--sticky .head{
     position:sticky;
-    top:124px;
+    /* Отступ от реальной высоты шапки страницы: лента (--bar-h) + ряд шапки
+       (--head-h) + воздух. В компактном режиме лента уехала — и липкая
+       шапка поднимается вместе с ней (--head-shrink). Раньше стояло жёсткое
+       124 px: после круга v44 между шапкой и липкой шапкой зиял провал
+       в 46 px. --head-shrink зарегистрирован через @property, поэтому вне
+       анимации переменная равна 0 и отступ не меняется. */
+    top:calc(var(--safe-t,0px) + var(--bar-h) + var(--head-h) + 7px - var(--bar-h) * var(--head-shrink));
     z-index:3;
     margin-bottom:clamp(16px,2vw,24px);
   }
   /* подложка: без неё содержимое блока видно по бокам от закреплённой шапки.
      Низ на -40px, а не на -16px: лид секции и линия хода лежат в одной полосе
      под шапкой, и лид печатался поверх линии. Подложка должна перекрывать
-     и линию хода (она на -18px), и текст, проходящий под закреплённой шапкой. */
+     и линию хода (она на -18px), и текст, проходящий под закреплённой шапкой.
+     Круг v45: низ подложки — по нижней кромке шапки (bottom:0). Раньше был
+     -40px, и подложка накрывала первую строку лида, который стоит под
+     шапкой: строка обрезалась на четырёх страницах из пяти. Линия хода
+     переехала на ту же кромку (bottom:0) — визуально она осталась на месте
+     (нижний отступ h2 входит в бокс шапки), но больше не заходит на текст. */
   .section--sticky .head::before{
     content:'';position:absolute;z-index:-1;
     left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));
     width:auto;height:auto;
-    top:-24px;bottom:-40px;
+    top:-24px;bottom:0;
     background:var(--bg);
   }
   .section--dark.section--sticky .head::before{background:var(--dark);}
@@ -1331,7 +1350,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
     left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));
     width:auto;height:2px;margin-top:0;display:block;
     grid-column:auto;grid-row:auto;
-    bottom:-18px;
+    bottom:0;
     background:var(--accent);opacity:1;
     transform:scaleX(0);transform-origin:0 50%;
     transition:none;
@@ -2489,7 +2508,12 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 @keyframes headShrink{ from{ --head-shrink:0 } to{ --head-shrink:1 } }
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:scroll()){
-    .chrome{
+    /* Анимация на :root, а не на .chrome: переменную --head-shrink видят все
+       блоки страницы, а не только шапка. Липкая шапка секции считает свой
+       отступ от РЕАЛЬНОЙ высоты шапки страницы (круг v45): после компактного
+       режима шапка занимает 78 px, а не 117, и липкая шапка не должна
+       отпускать текст на 46 px ниже неё. */
+    :root{
       animation:headShrink linear both;
       animation-timeline:scroll(root block);
       animation-range:120px 420px;
