@@ -85,9 +85,9 @@
    --bar-reserve — запас под полосу (на узких экранах она переносится на две
    строки и становится выше), --head-h — высота шапки, --jump-gap — воздух
    над целью перехода. Меняется шапка — меняется и отступ: числа живут рядом. */
-:root{--bar-reserve:calc(39px + var(--safe-t,0px));--head-h:78px;--jump-gap:14px}
+:root{--bar-reserve:calc(39px + var(--safe-t,0px));--bar-h:39px;--head-h:78px;--jump-gap:14px}
 @media (max-width:899px){:root{--head-h:68px}}
-@media (max-width:380px){:root{--bar-reserve:calc(60px + var(--safe-t,0px))}}
+@media (max-width:380px){:root{--bar-reserve:calc(60px + var(--safe-t,0px));--bar-h:60px}}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap))}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.62;font-weight:400;overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
@@ -128,7 +128,7 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
 body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(14px)}
 .top__in{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:var(--head-h)}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--on-dark)}
-.brand__mark{display:block;width:34px;height:34px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--dark-2)}
+.brand__mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--dark-2);font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1;letter-spacing:0;color:var(--on-dark)}
 .brand__name{font-family:var(--f-display);font-weight:700;font-size:16.5px;letter-spacing:-.02em}
 .brand__name em{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);border:1px solid var(--gold-soft);border-radius:999px;padding:3px 8px 2px;margin-left:6px;vertical-align:2px}
 .nav{display:flex;gap:clamp(12px,1.6vw,26px);margin-left:auto}
@@ -2472,4 +2472,39 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 /* 88.3. ЦЕНА И ЕДИНИЦА В ОДНУ СТРОКУ: «60 000 ₽» — одно число, а не число
    и отдельно висящий под ним знак. */
 .price__sum{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+/* ==== 89. КРУГ v44: ШАПКА УСТУПАЕТ МЕСТО ЧИТАТЕЛЮ ==== */
+/* 89.1. Компактная шапка. X078 «Editorial Reading UX: Why Giant Sticky Headers
+   Steal 25% of Laptop Screens» (09.10.2026): липкая шапка в 110 px съедает до
+   четверти экрана, а по данным NNGroup постоянное движение по краю снижает
+   понимание чтения до 22 %. Лечится компактной шапкой: читатель ушёл с первого
+   экрана — лента «демо-версия» уходит вверх, ряд шапки поднимается на её
+   высоту (--bar-h: 39 px, на узких экранах 60), и текст получает
+   освободившиеся 39 px. Двигает прокрутка (scroll-driven), 0 байт JS.
+   ТОЛЬКО TRANSFORM. Высоту шапки не трогаем: любое изменение высоты двигает
+   содержимое шапки и даёт CLS — замер v44: мгновенный возврат прокрутки
+   (22 px за кадр) дал CLS 0,17 при пороге 0,1. Transform вёрстку не двигает.
+   При prefers-reduced-motion (нет анимации) --head-shrink остаётся 0, и
+   transform не применяется — шапка обычная. */
+@property --head-shrink{ syntax:'<number>'; inherits:true; initial-value:0; }
+@keyframes headShrink{ from{ --head-shrink:0 } to{ --head-shrink:1 } }
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .chrome{
+      animation:headShrink linear both;
+      animation-timeline:scroll(root block);
+      animation-range:120px 420px;
+    }
+    /* лента уходит из экрана, ряд шапки встаёт на её место */
+    .demo-bar{transform:translateY(calc(-100% * var(--head-shrink)))}
+    .top{transform:translateY(calc(-1 * var(--bar-h) * var(--head-shrink)))}
+  }
+}
+
+/* 89.2. Полоса чтения — у нижней кромки шапки, а не отдельной полосой поверх
+   экрана. X078: «embed the progress bar directly along the bottom edge of your
+   compact sticky header rather than floating disconnected across the viewport»,
+   и толщина не больше 2–3 px — «ambient whisper». Полоса переехала внутрь
+   .top (генератор) — едет вместе с компактной шапкой и всегда лежит на её
+   нижней кромке. */
+.top .progress{position:absolute;left:0;top:auto;bottom:0;height:2px;z-index:2}
 
