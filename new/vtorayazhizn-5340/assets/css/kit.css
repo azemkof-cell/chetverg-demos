@@ -2615,3 +2615,222 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
   .form__errsum__list a{color:CanvasText}
 }
 
+
+/* ==== 79. НОВЫЕ СЕКЦИИ И КОМПОЗИЦИИ (14.12.2026) ====
+   Задача: страницы перестали быть одинаковыми. Первый экран у каждого
+   свой, а дальше шёл один и тот же набор блков. Добавлены три новых блока
+   (сейчас/станет, паспорт, постер) и новые раскладки для обычных —
+   теперь у блока не «карточки против списка», а разные композиции. */
+
+/* --- 79.1 «СЕЙЧАС → СТАНЕТ»: что на их сайте и что будет на вашем --- */
+.section--ba{background:var(--bg-2)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,2.2vw,38px);align-items:stretch}
+.ba__col{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,2.2vw,30px);background:var(--bg)}
+.ba__cap{margin:0 0 16px;font:600 11.5px/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ba__list{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.ba__item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.55;color:var(--ink)}
+.ba__mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;flex:none;margin-top:1px}
+.ba__col--now .ba__mark{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.ba__col--now .ba__item{color:var(--muted)}
+.ba__col--next{background:var(--accent-soft);border-color:var(--accent-line)}
+.ba__col--next .ba__mark{background:var(--accent);color:var(--on-accent)}
+.ba__arrow{display:grid;place-items:center;font-size:clamp(22px,2.6vw,34px);color:var(--accent);line-height:1;animation:baPulse 2.6s var(--ease) infinite}
+@keyframes baPulse{0%,100%{transform:translateX(0);opacity:.75}50%{transform:translateX(6px);opacity:1}}
+@media (max-width:899px){
+  .ba{grid-template-columns:minmax(0,1fr)}
+  .ba__arrow{transform:rotate(90deg);height:26px;animation:none}
+}
+
+/* --- 79.2 ПАСПОРТ: факты о компании в техническом виде --- */
+.section--spec{background:var(--bg)}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,56px)}
+.spec__row{display:grid;gap:7px;padding:17px 0;border-top:1px solid var(--line)}
+.spec__row dt{font:600 11px/1.3 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.spec__row dd{margin:0;font:500 16px/1.5 var(--f-body);color:var(--ink)}
+.spec__row--wide{grid-column:1/-1}
+.spec__row--wide dd{font-family:var(--f-display);font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em}
+@media (max-width:899px){ .spec{grid-template-columns:minmax(0,1fr)} }
+
+/* --- 79.3 ПОСТЕР: крупный тезис и чертёж --- */
+.section--poster{position:relative;overflow:hidden;background:var(--dark);color:var(--on-dark)}
+.poster{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,60px);align-items:center}
+.poster__copy{position:relative;z-index:2}
+.poster__kicker{margin:0 0 14px;font:600 11.5px/1.3 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2)}
+.poster__t{margin:0 0 16px;font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4.2vw,58px);line-height:1.04;letter-spacing:-.02em;max-width:15ch}
+.poster__x{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.62;color:rgba(247,241,232,.74);max-width:52ch}
+.poster__art{position:relative;z-index:1;opacity:.42;mix-blend-mode:screen;justify-self:end;width:100%}
+.poster__art svg{display:block;width:100%;height:auto}
+@media (max-width:899px){
+  .poster{grid-template-columns:minmax(0,1fr)}
+  .poster__art{opacity:.26;justify-self:start}
+}
+
+/* --- 79.4 ТИПЫ: оглавление с номерами и крупные блоки --- */
+.types__grid--index{grid-template-columns:minmax(0,1fr);gap:0}
+.types__grid--index .type{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:baseline;padding:18px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;transition:none}
+.types__grid--index .type::before{content:counter(typ,decimal-leading-zero);font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1;color:var(--accent);opacity:.9}
+.types__grid--index .type__t{font-size:clamp(17px,1.7vw,22px)}
+.types__grid--index .type__x{text-align:right;color:var(--muted)}
+.types__grid--big{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.types__grid--big .type{display:flex;align-items:flex-end;min-height:clamp(104px,13vw,168px);padding:clamp(18px,2.2vw,30px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2)}
+.types__grid--big .type__t{font-family:var(--f-display);font-weight:700;font-size:clamp(18px,2vw,28px);line-height:1.08;letter-spacing:-.01em}
+.types__grid--big .type__x{margin-top:8px;text-align:left}
+@media (max-width:899px){
+  .types__grid--index .type{grid-template-columns:44px minmax(0,1fr)}
+  .types__grid--index .type__x{grid-column:2;text-align:left}
+  .types__grid--big{grid-template-columns:minmax(0,1fr)}
+}
+
+/* --- 79.5 УСЛОВИЯ: рейка, список, плитка --- */
+.amen__grid--rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.amen__grid--rail .amen{flex:0 0 clamp(230px,25vw,320px);scroll-snap:start}
+.amen__grid--list{grid-template-columns:minmax(0,1fr);gap:0}
+.amen__grid--list .amen{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:baseline;padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.amen__grid--list .amen__t{font-size:clamp(15px,1.35vw,17px)}
+.amen__grid--list .amen__x{color:var(--muted)}
+.amen__grid--tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
+.amen__grid--tiles .amen{border:1px solid var(--line);border-right-width:0;border-bottom-width:0;border-radius:0;padding:clamp(14px,1.6vw,22px);background:var(--bg-2);box-shadow:none}
+@media (max-width:899px){
+  .amen__grid--list .amen{grid-template-columns:36px minmax(0,1fr)}
+  .amen__grid--list .amen__x{grid-column:2}
+}
+
+/* --- 79.6 МАРШРУТ: линия с точками --- */
+.journey__list--line{display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding-left:36px;counter-reset:step}
+.journey__list--line::before{content:'';position:absolute;left:10px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--accent),var(--line))}
+.journey__list--line .journey__item{position:relative;padding:0 0 26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(12px,2vw,32px);align-items:baseline}
+.journey__list--line .journey__item:last-child{padding-bottom:0}
+.journey__list--line .journey__item::before{content:'';position:absolute;left:-36px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.journey__list--line .journey__mark{font-family:var(--f-display);font-weight:700;font-size:clamp(15px,1.5vw,19px);color:var(--accent)}
+@media (max-width:899px){
+  .journey__list--line .journey__item{grid-template-columns:minmax(0,1fr)}
+}
+
+/* --- 79.7 ВОПРОСЫ: две колонки --- */
+.faq--cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,52px)}
+@media (max-width:899px){ .faq--cols{grid-template-columns:minmax(0,1fr)} }
+
+/* --- 79.8 ОПЛАТА: списком и карточками --- */
+.pay__grid--list{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.pay__grid--list .pay{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:baseline;padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.pay__grid--list .pay__x{color:var(--muted)}
+.pay__grid--cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(10px,1.4vw,18px)}
+.pay__grid--cards .pay{border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);padding:clamp(16px,1.8vw,24px)}
+@media (max-width:899px){ .pay__grid--list .pay{grid-template-columns:36px minmax(0,1fr)} .pay__grid--list .pay__x{grid-column:2} }
+
+/* --- 79.9 ДОВЕРИЕ: крупные числа --- */
+.trust--facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(12px,1.6vw,22px)}
+.trust--facts .trust__card{border:0;border-top:2px solid var(--accent);border-radius:0;background:none;padding:18px 0 0;box-shadow:none}
+.trust--facts .trust__ico{display:none}
+.trust--facts .trust__t{font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.01em}
+.trust--facts .trust__x{color:var(--muted);font-size:14.5px}
+
+/* --- 79.10 КАК НАС НАЙТИ: по центру --- */
+.findus--center .findus__grid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.findus--center .findus__list{max-width:640px;width:100%;text-align:left}
+.findus--center .findus__map{max-width:640px;width:100%;margin-top:clamp(18px,2.4vw,32px)}
+
+/* --- 79.11 ЗАЯВКА: во всю ширину --- */
+.book--full{grid-template-columns:minmax(0,1fr)}
+.book--full .book__col{max-width:none}
+.book--full .book__copy{max-width:58ch}
+
+/* --- 79.12 БЕГУЩАЯ СТРОКА: крупно и с наклоном --- */
+.ticker--big .ticker__track{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,44px);letter-spacing:-.01em;transform:skewX(-6deg)}
+.ticker--big{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(8px,1.2vw,16px) 0}
+
+/* --- 79.13 БЛИК ПОД КУРСОРОМ: карточки отзываются на мышь --- */
+.amen,.whyCard,.trust__card,.price__card{position:relative;overflow:hidden}
+.amen::after,.whyCard::after,.trust__card::after,.price__card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(177,77,53,.13),transparent 70%)}
+.amen:hover::after,.whyCard:hover::after,.trust__card:hover::after,.price__card:hover::after{opacity:1}
+.section--dark .amen::after,.section--dark .whyCard::after,.section--dark .trust__card::after,.section--dark .price__card::after{background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(240,205,138,.16),transparent 70%)}
+@media (prefers-reduced-motion:reduce){
+  .ba__arrow{animation:none}
+  .amen::after,.whyCard::after,.trust__card::after,.price__card::after{transition:none}
+}
+
+/* ==== 80. НОВЫЕ КОМПОЗИЦИИ СЕКЦИЙ (раунд второй) ==== */
+/* Задача: страницы ниже первого экрана не читались как шаблон. Решение: у каждого типа блока 3-4 разные раскладки. */
+/* Правило сетки: колонки - только в @media (min-width: 900px), иначе телефон получает десктопную сетку. */
+
+/* 80.0 Блик под курсором: карточкам нужен свой контекст и скруглённый край */
+.amen,.whyCard,.trust__card{position:relative;overflow:hidden}
+.amen::after,.whyCard::after,.trust__card::after,.price__card::after{border-radius:inherit}
+
+/* 80.1 Почему мы - крупным списком: тема слева, текст справа */
+.why--big{grid-template-columns:minmax(0,1fr);gap:0}
+.why--big li{padding-top:clamp(20px,2.4vw,30px)}
+.why--big li h3{margin:0 0 10px;font-family:var(--f-display);font-weight:700;font-size:clamp(21px,2.9vw,38px);letter-spacing:-.03em;line-height:1.08}
+.why--big li p{margin:0;font-size:clamp(15px,1.35vw,16.5px);line-height:1.62;max-width:62ch}
+@media (min-width:900px){
+  .why--big li{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(20px,3vw,56px);align-items:baseline}
+}
+
+/* 80.2 Вопросы - нумерованный список */
+.faq--list{list-style:none;margin:0;padding:0;max-width:none}
+.faq--list li{border-bottom:1px solid var(--line)}
+.faq--list details{border-bottom:0}
+.faq--list summary{padding:clamp(17px,1.9vw,25px) 0;gap:clamp(14px,1.8vw,24px);font-size:clamp(16px,1.7vw,22px)}
+.faq--list .faq__n{flex:0 0 auto;font-family:var(--f-display);font-weight:700;font-size:clamp(12px,1.1vw,14px);letter-spacing:.14em;color:var(--accent);opacity:.75}
+.faq--list p{padding-bottom:clamp(16px,1.8vw,22px)}
+
+/* 80.3 Оплата - плашками в один ряд */
+.pay__grid--chips{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(8px,1vw,12px)}
+.pay__grid--chips .pay{border-radius:999px;padding:13px 20px;border-color:var(--accent-line);background:var(--accent-soft)}
+.pay__grid--chips .pay__ico{display:none}
+.pay__grid--chips .pay__t{font-size:14.5px}
+.pay__grid--chips .pay__x{flex:1 1 auto;font-size:12.5px}
+
+/* 80.4 Факты - крупными плитками */
+.facts--tiles{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.4vw,16px)}
+.facts--tiles .fact{padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2)}
+.facts--tiles .fact b{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(28px,3.8vw,54px);letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.facts--tiles .fact span{display:block;margin-top:9px;font-size:13px;letter-spacing:.03em;color:var(--muted)}
+@media (min-width:900px){
+  .facts--tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+}
+
+/* 80.5 Направления - вразрез: номер, название, описание */
+.types__grid--split{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:typ}
+.types__grid--split .type{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:clamp(18px,2.2vw,28px) 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;counter-increment:typ;transition:none}
+.types__grid--split .type::before{content:counter(typ,decimal-leading-zero);font-family:var(--f-display);font-weight:700;font-size:clamp(13px,1.3vw,16px);letter-spacing:.16em;color:var(--accent);opacity:.8}
+.types__grid--split .type__t{font-size:clamp(19px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em}
+.types__grid--split .type__x{text-align:left}
+@media (min-width:900px){
+  .types__grid--split .type{grid-template-columns:62px minmax(0,.44fr) minmax(0,.56fr);gap:clamp(14px,2vw,32px);align-items:baseline}
+}
+
+/* 80.6 Путь гостя - шаги в ряд, без вертикальной нити */
+.journey__list--steps{padding:0}
+.journey__list--steps::before{display:none}
+.journey__list--steps .journey__item{padding:clamp(18px,2vw,26px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2)}
+.journey__list--steps .journey__item::before{position:static;margin-bottom:12px;box-shadow:none;width:30px;height:30px}
+.journey__list--steps .journey__mark{border-radius:999px}
+@media (min-width:900px){
+  .journey__list--steps{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:clamp(14px,1.8vw,24px)}
+}
+
+/* 80.7 Доверие - рейкой, по одной строке на пункт */
+.trust--rail{grid-template-columns:minmax(0,1fr);gap:0}
+.trust--rail .trust__card{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:clamp(17px,1.9vw,24px) 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.trust--rail .trust__ico{display:none}
+@media (min-width:900px){
+  .trust--rail{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 clamp(24px,3vw,52px)}
+  .trust--rail .trust__card{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:clamp(16px,2vw,32px);align-items:baseline}
+}
+
+/* 80.8 Цены - списком, без карточной рамки */
+.price--list{grid-template-columns:minmax(0,1fr);gap:0}
+.price--list .price__card{border:0;border-radius:0;background:none;border-top:1px solid var(--line);padding:clamp(18px,2vw,26px) 0}
+@media (min-width:900px){
+  .price--list{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 clamp(24px,3vw,52px)}
+}
+
+/* ==== 81. ПОСТЕР И ПАСПОРТ: правки после первого прогона ==== */
+/* 81.1 Чертёж постером - широкой полосой под тезисом: графики больше, она читается. */
+.poster{grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:end}
+.poster__art{justify-self:stretch;width:100%;opacity:.5}
+.poster__t{max-width:20ch}
+@media (max-width:899px){ .poster__art{opacity:.3} }
+/* 81.2 Паспорт: плотнее, без пустого воздуха между строками */
+.spec{gap:0 clamp(20px,2.6vw,44px)}

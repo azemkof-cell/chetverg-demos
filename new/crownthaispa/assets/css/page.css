@@ -45,7 +45,7 @@
   --paper-2: #fbf7f1;
   --ink: #1b1310;
   --muted: #6f635b;
-  --terra: #c2543a;
+  --terra: #b14d35;
   --terra-2: #e0714f;
   --gold: #d9a441;
   --gold-2: #f0cd8a;
@@ -170,7 +170,7 @@ a { color: inherit; }
   padding: calc(clamp(120px, 15vh, 190px) + 36px) 0 clamp(72px, 9vh, 120px);
   color: #f7f1e8;
   background:
-    radial-gradient(120% 80% at 76% 4%, rgba(194, 84, 58, .34), transparent 58%),
+    radial-gradient(120% 80% at 76% 4%, rgba(177, 77, 53, .34), transparent 58%),
     radial-gradient(90% 70% at 6% 94%, rgba(217, 164, 65, .14), transparent 60%),
     linear-gradient(158deg, #241a15 0%, #17100d 48%, #1d140f 100%);
 }
@@ -293,7 +293,7 @@ a { color: inherit; }
   margin: 0 0 18px; font-family: var(--f-display); font-weight: 700;
   font-size: clamp(27px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.035em;
 }
-.lead { margin: 0; font-size: clamp(15.5px, 1.4vw, 17.5px); line-height: 1.66; color: var(--muted); }
+.lead { margin: 0; max-width: 62ch; font-size: clamp(15.5px, 1.4vw, 17.5px); line-height: 1.66; color: var(--muted); }
 
 /* ============================== ПРОГРАММЫ ================================ */
 /* Не сетка карточек, а раскрывающийся список: 12 позиций видно сразу,
@@ -333,7 +333,7 @@ a { color: inherit; }
   border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
   transition: color .35s, border-color .35s;
 }
-.prg__row.is-open .prg__term { color: var(--terra); border-color: rgba(194, 84, 58, .38); }
+.prg__row.is-open .prg__term { color: var(--terra); border-color: rgba(177, 77, 53, .38); }
 .prg__plus { grid-area: plus; position: relative; width: 16px; height: 16px; justify-self: end; }
 .prg__plus::before, .prg__plus::after {
   content: ''; position: absolute; left: 50%; top: 50%; background: var(--terra);
@@ -368,12 +368,12 @@ a { color: inherit; }
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .prg__cta:hover { transform: translateY(-2px); box-shadow: 0 24px 46px -24px rgba(217, 164, 65, .95); }
-.prg__hint { margin: clamp(18px, 2.2vw, 28px) 0 0; font-size: 13.5px; color: var(--muted); }
+.prg__hint { margin: clamp(18px, 2.2vw, 28px) 0 0; max-width: 66ch; font-size: 13.5px; color: var(--muted); }
 
 /* Плашка выбранной программы в форме записи. */
 .form__pick {
   margin: 0 0 18px; padding: 13px 16px; border-radius: 14px;
-  background: rgba(194, 84, 58, .07); border: 1px solid rgba(194, 84, 58, .26);
+  background: rgba(177, 77, 53, .07); border: 1px solid rgba(177, 77, 53, .26);
   font-size: 14.5px; color: var(--ink);
 }
 .form__pick[hidden] { display: none; }
@@ -396,7 +396,7 @@ a { color: inherit; }
   background: linear-gradient(to top, rgba(20, 14, 10, .9), rgba(20, 14, 10, 0));
 }
 .shot--tall { grid-row: span 2; }
-.shot--promo { border: 1px solid rgba(194, 84, 58, .28); }
+.shot--promo { border: 1px solid rgba(177, 77, 53, .28); }
 
 /* ============================== ШАГИ ===================================== */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 1.8vw, 24px); }
@@ -445,14 +445,14 @@ a { color: inherit; }
 .book__list li { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 .book__list span { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 120px; }
 .book__list b { font-weight: 600; }
-.book__list a { color: var(--terra); text-decoration: none; border-bottom: 1px solid rgba(194, 84, 58, .3); }
+.book__list a { color: var(--terra); text-decoration: none; border-bottom: 1px solid rgba(177, 77, 53, .3); }
 .book__map {
   display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
   font-size: 14.5px; font-weight: 700; color: var(--terra);
-  border: 1px solid rgba(194, 84, 58, .3); border-radius: 999px; padding: 12px 20px;
+  border: 1px solid rgba(177, 77, 53, .3); border-radius: 999px; padding: 12px 20px;
   transition: background .35s, border-color .35s;
 }
-.book__map:hover { background: rgba(194, 84, 58, .08); border-color: rgba(194, 84, 58, .5); }
+.book__map:hover { background: rgba(177, 77, 53, .08); border-color: rgba(177, 77, 53, .5); }
 
 .form {
   background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: clamp(22px, 2.6vw, 34px);
@@ -466,14 +466,14 @@ a { color: inherit; }
   transition: border-color .3s, box-shadow .3s;
 }
 .field input:focus, .field textarea:focus {
-  outline: none; border-color: rgba(194, 84, 58, .55); box-shadow: 0 0 0 4px rgba(194, 84, 58, .12);
+  outline: none; border-color: rgba(177, 77, 53, .55); box-shadow: 0 0 0 4px rgba(177, 77, 53, .12);
 }
 .field textarea { resize: vertical; min-height: 92px; }
 .field--radio { display: block; margin-bottom: 18px; }
 .field--radio label { display: inline-flex; align-items: center; gap: 8px; margin-right: 18px; font-size: 15px; }
 .field--radio input { accent-color: var(--terra); width: 18px; height: 18px; }
 .form__note { margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
-.form.is-error .field input { border-color: rgba(194, 84, 58, .55); }
+.form.is-error .field input { border-color: rgba(177, 77, 53, .55); }
 
 /* ============================== ПОДВАЛ =================================== */
 .foot { background: var(--espresso); color: rgba(242, 235, 225, .72); padding: clamp(48px, 6vw, 80px) 0 28px; }
@@ -632,4 +632,43 @@ a { color: inherit; }
     transition-duration: .001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+/* ============================== ЗАЯВКА: ОШИБКА У СВОЕГО ПОЛЯ ========== */
+/* Текст ошибки стоит под полем и связан с ним через aria-describedby; поле
+   помечается aria-invalid. Знак «!» делает ошибку видимой и без цвета.
+   Сводка над полями перечисляет, что не заполнено, ссылками на поля.
+   Своё правило: страница ручная, шаблон 63 демо сюда не тиражируется. */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.field-wrap { margin-bottom: 16px; }
+.field-wrap .field { margin-bottom: 0; }
+.field__err {
+  display: flex; align-items: flex-start; gap: 8px; margin: 9px 0 0;
+  font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--terra);
+}
+.field__err[hidden] { display: none; }
+.field__err::before {
+  content: '!'; flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px;
+  border-radius: 50%; background: var(--terra); color: #fff;
+  font-size: 12px; font-weight: 800; line-height: 17px; text-align: center;
+}
+.field__msg { min-width: 0; }
+.form__errsum {
+  margin: 0 0 18px; padding: 14px 16px; border-radius: 16px;
+  background: rgba(177, 77, 53, .07); border: 1px solid rgba(177, 77, 53, .26);
+}
+.form__errsum[hidden] { display: none; }
+.form__errsum__t {
+  margin: 0 0 8px; font-family: var(--f-display); font-weight: 700;
+  font-size: 14px; line-height: 1.3; color: var(--ink);
+}
+.form__errsum__list { margin: 0; padding-left: 18px; }
+.form__errsum__list li { margin: 0 0 4px; }
+.form__errsum__list a { color: var(--terra); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (forced-colors: active) {
+  .field__err::before { background: Canvas; color: CanvasText; border: 1.5px solid CanvasText; }
+  .form__errsum { border-color: CanvasText; }
+  .form__errsum__list a { color: CanvasText; }
 }

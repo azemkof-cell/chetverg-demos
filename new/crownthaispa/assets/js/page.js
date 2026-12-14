@@ -56,6 +56,56 @@
   }
 
   /* --- Форма: собираем текст заявки и открываем мессенджер --- */
+  /* Ошибка стоит у своего поля: текст под полем, связь через aria-describedby,
+     состояние — aria-invalid. Помечаются ВСЕ пустые обязательные поля, а не
+     только первое, и сводка над формой перечисляет их ссылками. */
+  function setFieldError(el, on) {
+    if (!el || !el.classList) return;
+    var wrap = el.closest('.field-wrap');
+    var box = wrap ? wrap.querySelector('.field__err') : null;
+    var label = el.closest('.field');
+    if (on) {
+      el.classList.add('is-error');
+      if (label) label.classList.add('is-error');
+      el.setAttribute('aria-invalid', 'true');
+      if (box) {
+        var m = box.querySelector('.field__msg');
+        if (m) m.textContent = el.getAttribute('data-err') || 'Заполните это поле';
+        box.hidden = false;
+        if (box.id) el.setAttribute('aria-describedby', box.id);
+      }
+      return;
+    }
+    el.classList.remove('is-error');
+    if (label) label.classList.remove('is-error');
+    el.setAttribute('aria-invalid', 'false');
+    el.removeAttribute('aria-describedby');
+    if (box) {
+      var m2 = box.querySelector('.field__msg');
+      if (m2) m2.textContent = '';
+      box.hidden = true;
+    }
+  }
+  function clearFieldError(el) { if (el) setFieldError(el, false); }
+  function updateErrSummary(bad) {
+    var box = doc.getElementById('formErrSum');
+    if (!box) return;
+    var list = box.querySelector('.form__errsum__list');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!bad || !bad.length) { box.hidden = true; return; }
+    bad.forEach(function (el) {
+      var li = doc.createElement('li');
+      var a = doc.createElement('a');
+      var wrap = el.closest('.field-wrap');
+      var msg = wrap ? wrap.querySelector('.field__msg') : null;
+      a.setAttribute('href', '#' + el.id);
+      a.textContent = (msg && msg.textContent) || 'Заполните это поле';
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    box.hidden = false;
+  }
   var form = doc.getElementById('form');
   var PHONE = '79851892127';
   var TG = 'crown_thai';
@@ -69,11 +119,20 @@
       var channel = ch ? ch.value : 'wa';
       if (!name || !tel) {
         form.classList.add('is-error');
-        var first = form.querySelector(!name ? 'input[name="name"]' : 'input[name="phone"]');
-        if (first) first.focus();
+        var bad = [];
+        if (!name) bad.push(form.elements.name);
+        if (!tel) bad.push(form.elements.phone);
+        bad.forEach(function (el) { setFieldError(el, true); });
+        updateErrSummary(bad);
+        var sum = doc.getElementById('formErrSum');
+        if (sum) sum.focus();
+        else if (bad[0]) bad[0].focus();
         return;
       }
       form.classList.remove('is-error');
+      clearFieldError(form.elements.name);
+      clearFieldError(form.elements.phone);
+      updateErrSummary([]);
       var text = 'Здравствуйте! Хочу записаться в Crown Thai SPA';
       if (name) text += ' — ' + name;
       if (selectedProg) text += '. Программа: ' + selectedProg;
@@ -84,7 +143,15 @@
         : 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
       window.open(url, '_blank');
     });
-    form.addEventListener('input', function () { form.classList.remove('is-error'); });
+    form.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains('is-error')) return;
+      if (!(el.value || '').trim()) return;
+      setFieldError(el, false);
+      var rest = [].slice.call(form.querySelectorAll('input.is-error'));
+      updateErrSummary(rest);
+      if (!rest.length) form.classList.remove('is-error');
+    });
   }
 
 

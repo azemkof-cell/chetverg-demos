@@ -941,6 +941,30 @@
     });
   }
 
+  /* ---- 21. Блик под курсором на карточках ---- */
+  function initGlow() {
+    if (reduceMotion()) return;
+    if (!win.matchMedia || !win.matchMedia('(hover: hover)').matches) return;
+    qsa('.amen,.whyCard,.trust__card,.price__card').forEach(function (card) {
+      var raf = null;
+      on(card, 'pointermove', function (e) {
+        if (raf) return;
+        var r = card.getBoundingClientRect();
+        var x = e.clientX - r.left;
+        var y = e.clientY - r.top;
+        raf = win.requestAnimationFrame(function () {
+          raf = null;
+          setVar(card, '--px', x + 'px');
+          setVar(card, '--py', y + 'px');
+        });
+      });
+      on(card, 'pointerleave', function () {
+        setVar(card, '--px', '50%');
+        setVar(card, '--py', '50%');
+      });
+    });
+  }
+
   function initAll() {
     initTilt();
     initParallax();
@@ -958,6 +982,7 @@
     initLongReviews();
     initSignature();
     initMagnetic();
+    initGlow();
     initScrollReveal();
     fitHeadings();
     /* после загрузки шрифтов кегль может измениться — пересчитываем */
