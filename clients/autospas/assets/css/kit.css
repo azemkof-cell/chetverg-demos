@@ -2543,4 +2543,75 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
    (transparency-field, contrast-cdp) честно его ловят. Текст невидим, но если
    его однажды покажут, он должен читаться: даём ему цвет самой ленты. */
 .ticker .sr-only li,.ticker .sr-only li .nw{color:var(--on-dark-2)}
+/* ==== 91. КРУГ v47: ОШИБКА СТОИТ У СВОЕГО ПОЛЯ ==== */
+/* 91.1. Текст ошибки — рядом с полем и связан с ним. Поле получает
+   aria-describedby (на текст ошибки) и aria-invalid="true"; текст лежит в
+   .field__err ВНЕ <label> — внутри подписи он попал бы в доступное имя поля,
+   и имя менялось бы вместе с ошибкой.
+   Источники: WCAG 3.3.1 «Error Identification» и 3.3.3 «Error Suggestion»;
+   GOV.UK Design System «Error message» и «Error summary»; MDN
+   «aria-describedby» и «aria-errormessage»; W3C WAI «User Notification».
+   Ошибка не выражена только цветом (WCAG 1.4.1): у неё есть знак, текст и
+   рамка поля. */
+.field-wrap{margin-bottom:16px}
+.field-wrap .field{margin-bottom:0}
+.field-wrap,.form__errsum{scroll-margin-top:calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap) + 10px)}
+.field__err{
+  display:flex;align-items:flex-start;gap:8px;
+  margin:9px 0 0;
+  font-size:13px;line-height:1.45;font-weight:600;
+  color:var(--accent);
+}
+.field__err[hidden]{display:none}
+.field__err::before{
+  content:'!';
+  flex:0 0 auto;
+  width:17px;height:17px;margin-top:1px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--on-accent);
+  font-size:12px;font-weight:800;line-height:17px;text-align:center;
+}
+.field__msg{min-width:0}
+/* 91.2. Сводка ошибок: что не заполнено, ссылкой на каждое поле. Фокус
+   после отправки уходит сюда — список читают целиком, а по ссылке попадают
+   в поле (GOV.UK «Error summary»: «move focus to the error summary»). */
+.form__errsum{
+  margin:0 0 20px;
+  padding:16px 18px;
+  border-radius:16px;
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+}
+.form__errsum[hidden]{display:none}
+.form__errsum__t{
+  margin:0 0 10px;
+  font-family:var(--f-display);
+  font-weight:700;
+  font-size:16px;
+  line-height:1.3;
+  color:var(--ink);
+}
+.form__errsum__list{margin:0;padding-left:20px;display:grid;gap:8px}
+.form__errsum__list li{margin:0}
+.form__errsum__list a{
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+/* Наведения на тач-устройстве нет: правило — только с курсором
+   (круг v32, блок 76: все :hover-правила кита живут здесь). */
+@media (hover:hover){
+  .form__errsum__list a:hover{text-decoration-thickness:2px}
+}
+/* 91.3. Системная высокая контрастность: цвет уходит, остаётся форма.
+   Знак рисуется контуром, ошибочное поле — толще рамкой: отличие формы
+   не держится на одном цвете. */
+@media (forced-colors: active){
+  .field__err::before{background:Canvas;color:CanvasText;border:1.5px solid CanvasText}
+  .field.is-error input,.field.is-error textarea,input.is-error,textarea.is-error{border-width:2px}
+  .form__errsum{border-color:CanvasText}
+  .form__errsum__list a{color:CanvasText}
+}
 
