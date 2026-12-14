@@ -274,11 +274,80 @@
     });
   }
 
+  /* Круг v47. Ошибка стоит у своего поля: текст ошибки лежит рядом с полем
+     (.field__err), связан с ним через aria-describedby и помечает его
+     aria-invalid="true". Текст лежит ВНЕ <label>: внутри подписи он попал бы
+     в доступное имя поля, и имя менялось бы вместе с ошибкой.
+     Источники: WCAG 3.3.1 «Error Identification» и 3.3.3 «Error Suggestion»;
+     GOV.UK Design System «Error message»; MDN «aria-describedby»;
+     W3C WAI «User Notification». */
+  function errBoxOf(el) {
+    var wrap = closest(el, '.field-wrap');
+    return wrap ? qs('.field__err', wrap) : null;
+  }
+  function setFieldError(el, on) {
+    if (!el || !el.classList) return;
+    var box = errBoxOf(el);
+    var label = closest(el, '.field');
+    if (on) {
+      var msg = trim(el.getAttribute('data-err')) || 'Заполните это поле';
+      el.classList.add('is-error');
+      if (label) label.classList.add('is-error');
+      el.setAttribute('aria-invalid', 'true');
+      if (box) {
+        var m = qs('.field__msg', box);
+        if (m) m.textContent = msg;
+        box.removeAttribute('hidden');
+        if (box.id) el.setAttribute('aria-describedby', box.id);
+      }
+      return;
+    }
+    el.classList.remove('is-error');
+    if (label) label.classList.remove('is-error');
+    /* «не ошибочно» — явно, а не отсутствием атрибута */
+    el.setAttribute('aria-invalid', 'false');
+    el.removeAttribute('aria-describedby');
+    if (box) {
+      var m2 = qs('.field__msg', box);
+      if (m2) m2.textContent = '';
+      box.setAttribute('hidden', 'hidden');
+    }
+  }
   function clearFieldError(el) {
     if (!el || !el.classList) return;
-    el.classList.remove('is-error');
-    var wrap = closest(el, '.field');
-    if (wrap) wrap.classList.remove('is-error');
+    setFieldError(el, false);
+  }
+
+  /* Сводка ошибок (GOV.UK «Error summary»): перечисляет, что не заполнено,
+     ссылкой на каждое поле. Прячется, пока ошибок нет. */
+  function errSumEl(form) { return qs('.form__errsum', form); }
+  function updateErrSummary(form, bad) {
+    var box = errSumEl(form);
+    if (!box) return;
+    var list = qs('.form__errsum__list', box);
+    if (!list) return;
+    list.textContent = '';
+    if (!bad || !bad.length) {
+      box.setAttribute('hidden', 'hidden');
+      return;
+    }
+    for (var i = 0; i < bad.length; i++) {
+      var el = bad[i];
+      var b = errBoxOf(el);
+      var m = b ? qs('.field__msg', b) : null;
+      var text = (m && trim(m.textContent)) || 'Заполните это поле';
+      var li = doc.createElement('li');
+      if (el.id) {
+        var a = doc.createElement('a');
+        a.setAttribute('href', '#' + el.id);
+        a.textContent = text;
+        li.appendChild(a);
+      } else {
+        li.textContent = text;
+      }
+      list.appendChild(li);
+    }
+    box.removeAttribute('hidden');
   }
 
   /* Статус формы: видимая строка и одновременно живая область для
@@ -315,21 +384,35 @@
       var wa = trim(form.getAttribute('data-wa')).replace(/[^0-9]/g, '');
       var tg = trim(form.getAttribute('data-tg')).replace(/^@/, '');
 
-      if (!name || !tel) {
-        form.classList.add('is-error');
-        var bad = !name ? nameEl : telEl;
-        if (bad) {
-          bad.classList.add('is-error');
-          var wrap = closest(bad, '.field');
-          if (wrap) wrap.classList.add('is-error');
-          bad.setAttribute('aria-invalid', 'true');
-          focusEl(bad);
+      /* Проверяем ВСЕ обязательные поля, а не первое пустое: у каждого
+         своего поля своя ошибка (WCAG 3.3.1). */
+      var required = [];
+      if (nameEl) required.push(nameEl);
+      if (telEl) required.push(telEl);
+      var bad = [];
+      for (var i = 0; i < required.length; i++) {
+        var el = required[i];
+        if (trim(el.value)) setFieldError(el, false);
+        else {
+          setFieldError(el, true);
+          bad.push(el);
         }
+      }
+      if (bad.length) {
+        form.classList.add('is-error');
+        updateErrSummary(form, bad);
         /* страница говорит вслух: что не заполнено (WCAG 4.1.3) */
-        setFormStatus(form, 'Заполните имя и телефон — эти поля обязательны.', true);
+        setFormStatus(form, 'Проверьте отмеченные поля — они обязательны.', true);
+        /* фокус на сводку: её читают целиком, ссылки ведут к полям */
+        var sum = errSumEl(form);
+        if (sum) {
+          scrollToEl(sum);
+          focusEl(sum);
+        } else if (bad[0]) focusEl(bad[0]);
         return;
       }
       form.classList.remove('is-error');
+      updateErrSummary(form, []);
       if (nameEl) clearFieldError(nameEl);
       if (telEl) clearFieldError(telEl);
 
@@ -351,31 +434,36 @@
       if (pop && pop.hidePopover) { try { pop.hidePopover(); } catch (err) { } }
     });
 
-    /* ошибка гаснет при правке */
+    /* Ошибка гаснет при правке — и только у того поля, которое правят:
+       остальные ошибочные поля остаются помеченными (WCAG 3.3.1). */
     on(form, 'input', function (e) {
-      form.classList.remove('is-error');
-      clearFieldError(e.target);
-      if (e.target && e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
-      setFormStatus(form, '', false);
+      var el = e.target;
+      if (!el || !el.classList) return;
+      if (!el.classList.contains('is-error')) return;
+      if (!trim(el.value)) return;
+      setFieldError(el, false);
+      var rest = qsa('input.is-error', form);
+      updateErrSummary(form, rest);
+      if (!rest.length) {
+        form.classList.remove('is-error');
+        setFormStatus(form, '', false);
+      }
     });
   }
 
   /* ---- 8. мобильное меню ---- */
 
+  /* Меню — нативный верхний слой (Popover API): кнопка-инвокер открывает и
+     закрывает панель сама, Escape и крестик тоже работают без скрипта.
+     Скрипту остаётся мелочь: имя кнопки, aria-expanded и блокировка
+     прокрутки. В старом браузере без popover — прежний путь на классах. */
   function initMenu() {
     var toggle = qs('[data-menu-toggle]');
     var panel = qs('[data-menu-panel]');
     if (!toggle || !panel) return;
-    var isOpen = false;
     var prevOverflow = '';
 
-    function setMenu(open) {
-      isOpen = open;
-      if (open) panel.classList.add('is-open');
-      else panel.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      /* имя кнопки совпадает с её состоянием: открыть / закрыть */
-      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    function lockScroll(open) {
       if (open) {
         prevOverflow = doc.body.style.overflow;
         doc.body.style.overflow = 'hidden';
@@ -383,21 +471,54 @@
         doc.body.style.overflow = prevOverflow;
       }
     }
+
+    if (typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype) {
+      function syncState() {
+        var open = false;
+        try { open = panel.matches(':popover-open'); } catch (err) { open = false; }
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        /* имя кнопки совпадает с её состоянием: открыть / закрыть */
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        /* Прокрутку страницы теперь держит CSS: overscroll-behavior на панели
+           и на подложке. body{overflow:hidden} убирал полосу прокрутки —
+           вёрстка прыгала по горизонтали, а позиция прокрутки могла сброситься
+           (Chrome for Developers, Modern Web Guidance:
+           «prevent-page-scroll-under-modal-dialog» — не блокировать прокрутку
+           через overflow на html/body). */
+      }
+      on(panel, 'toggle', syncState);
+      /* переход по ссылке закрывает (якорь сам верхний слой не закрывает) */
+      on(panel, 'click', function (e) {
+        var link = closest(e.target, 'a');
+        if (!link || !panel.contains(link)) return;
+        if (panel.hidePopover) { try { panel.hidePopover(); } catch (err) { } }
+      });
+      syncState();
+      return;
+    }
+
+    /* старый браузер: панель открывает скрипт */
+    var isOpen = false;
+    function setMenu(open) {
+      isOpen = open;
+      if (open) panel.classList.add('is-open');
+      else panel.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      lockScroll(open);
+    }
     on(toggle, 'click', function (e) {
       e.preventDefault();
       setMenu(!isOpen);
     });
-    /* переход по ссылке закрывает */
     on(panel, 'click', function (e) {
       var link = closest(e.target, 'a');
       if (link && panel.contains(link)) setMenu(false);
     });
-    /* escape закрывает */
     on(doc, 'keydown', function (e) {
       if (!isOpen) return;
       if (e.key === 'Escape' || e.keyCode === 27) setMenu(false);
     });
-    /* клик мимо панели закрывает */
     on(doc, 'click', function (e) {
       if (!isOpen) return;
       var t = e.target;
@@ -405,6 +526,9 @@
       if (panel.contains(t) || toggle.contains(t)) return;
       setMenu(false);
     });
+    /* крестик в панели: в старом браузере он не нативный */
+    var closeBtn = qs('[data-menu-close]');
+    if (closeBtn) on(closeBtn, 'click', function (e) { e.preventDefault(); setMenu(false); });
   }
 
   /* ---- 9. шапка ---- */

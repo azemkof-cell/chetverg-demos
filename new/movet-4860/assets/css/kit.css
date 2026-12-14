@@ -35,68 +35,60 @@
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
 /* ==== 2. ТОКЕНЫ: по умолчанию палитра terracotta ====
-   Палитра ниже переопределяет весь набор целиком. */
+   Палитра ниже задаёт свою базу; производные цвета считаются в блоке 29a. */
 :root{
   /* фон и поверхности */ --bg:#f6efe6; --bg-2:#fbf7f1; --ink:#1b1310; --muted:#6f635b;
   /* акценты */ --accent:#b14d35; --accent-2:#e0714f;
-  --accent-soft:rgba(177,77,53,.07); --accent-line:rgba(177,77,53,.30);
-  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(217,164,65,.16);
+  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206;
   /* тёмные секции */ --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
-  --on-dark-2:rgba(247,241,232,.70); --dark-glass:rgba(20,14,10,.82);
-  /* линии */ --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
-  /* свечение первого экрана */ --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   /* шрифты, движение, ширина */
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
   /* геометрия и тени — от палитры не зависят */
   --r-md:18px; --r-lg:26px;
   --shadow-1:0 24px 50px -28px rgba(20,12,8,.55); --shadow-2:0 50px 100px -46px rgba(0,0,0,.90);
 }
-
 /* ==== 3. ПАЛИТРЫ: data-palette на <html> (весь набор токенов) ==== */
 [data-palette="terracotta"]{
   --bg:#f6efe6; --bg-2:#fbf7f1; --ink:#1b1310; --muted:#6f635b;
   --accent:#b14d35; --accent-2:#e0714f;
-  --accent-soft:rgba(177,77,53,.07); --accent-line:rgba(177,77,53,.30);
-  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(217,164,65,.16);
+  --gold:#d9a441; --gold-2:#f0cd8a; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#17100d; --dark-2:#221812; --on-dark:#f7f1e8;
-  --line:rgba(27,19,16,.12); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(177,77,53,.34); --glow-b:rgba(217,164,65,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="graphite"]{
   --bg:#f3f4f6; --bg-2:#ffffff; --ink:#16181c; --muted:#5f6672;
   --accent:#ca392e; --accent-2:#e8695f;
-  --accent-soft:rgba(202,57,46,.07); --accent-line:rgba(202,57,46,.30);
-  --gold:#b08d4f; --gold-2:#d7bb85; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(176,141,79,.18);
+  --gold:#b08d4f; --gold-2:#d7bb85; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#1b1d21; --dark-2:#26292e; --on-dark:#f4f5f7;
-  --line:rgba(22,24,28,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(202,57,46,.30); --glow-b:rgba(176,141,79,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sand"]{
   --bg:#f7f2e8; --bg-2:#fdfaf3; --ink:#23261f; --muted:#6b6f63;
   --accent:#4d7658; --accent-2:#6e9c78;
-  --accent-soft:rgba(77,118,88,.08); --accent-line:rgba(77,118,88,.30);
-  --gold:#c9a25e; --gold-2:#e0c592; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(201,162,94,.18);
+  --gold:#c9a25e; --gold-2:#e0c592; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#1e241d; --dark-2:#2b332a; --on-dark:#f3efe3;
-  --line:rgba(35,38,31,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(77,118,88,.32); --glow-b:rgba(201,162,94,.16);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="paper"]{
   --bg:#f5f7fa; --bg-2:#ffffff; --ink:#171c24; --muted:#5d6672;
   --accent:#2f6fb0; --accent-2:#5b93cb;
-  --accent-soft:rgba(47,111,176,.08); --accent-line:rgba(47,111,176,.30);
-  --gold:#c8a96a; --gold-2:#dfc694; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(200,169,106,.18);
+  --gold:#c8a96a; --gold-2:#dfc694; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#171c24; --dark-2:#222933; --on-dark:#f2f5f9;
-  --line:rgba(23,28,36,.13); --line-dark:rgba(255,255,255,.15);
-  --glow-a:rgba(47,111,176,.30); --glow-b:rgba(200,169,106,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
-}
-
-/* ==== 4. БАЗА ==== */
+}/* ==== 4. БАЗА ==== */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
+/* ==== 4.1. ПРОКРУТКА К ЦЕЛИ: ОТСТУП ИЗ ТЕХ ЖЕ ЧИСЕЛ, ЧТО И САМА СТОПКА ====
+   Липкая стопка (полоса «демо-версия» + шапка) перекрывает страницу сверху.
+   Отступ прокрутки стоял числом 92 px, а стопка выше 104 px на телефоне и
+   114 px на десктопе: верх цели уезжал под шапку (замер v34). Теперь отступ
+   считается из тех же переменных, которыми задана сама стопка:
+   --bar-reserve — запас под полосу (на узких экранах она переносится на две
+   строки и становится выше), --head-h — высота шапки, --jump-gap — воздух
+   над целью перехода. Меняется шапка — меняется и отступ: числа живут рядом. */
+:root{--bar-reserve:calc(39px + var(--safe-t,0px));--bar-h:39px;--head-h:78px;--jump-gap:14px}
+@media (max-width:899px){:root{--head-h:68px}}
+@media (max-width:380px){:root{--bar-reserve:calc(60px + var(--safe-t,0px));--bar-h:60px}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap))}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.62;font-weight:400;overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -105,6 +97,8 @@ figure{margin:0}
 /* ширина контента */
 :root{--pad:clamp(18px,4vw,40px)}
 .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+/* в ландшафте вырез сбоку — колонка от него отходит */
+.wrap{padding-left:max(var(--pad),var(--safe-l,0px));padding-right:max(var(--pad),var(--safe-r,0px))}
 /* секции и заголовки */
 .section{position:relative;padding:clamp(64px,8.5vw,132px) 0}
 .section--dark{background:var(--dark);color:var(--on-dark)}
@@ -119,17 +113,22 @@ h2{margin:0 0 18px;font-family:var(--f-display);font-weight:700;font-size:clamp(
 .lead{margin:0;font-size:clamp(15.5px,1.4vw,17.5px);line-height:1.66;color:var(--muted)}
 
 /* ==== 5. ДЕМО-ПОЛОСА И ШАПКА ==== */
-.demo-bar{position:fixed;inset:0 0 auto;z-index:60;background:var(--dark);border-bottom:1px solid var(--gold-soft);color:var(--on-dark-2);font-size:12.5px;text-align:center;padding:9px 14px}
+/* Полоса и шапка — одна липкая стопка. Раньше шапка висела фиксированно
+   на 36 px сверху, а полоса была высотой 39 px (на узких экранах 60 px —
+   переносилась на две строки) и наезжала на шапку. В стопке полоса всегда
+   стоит над шапкой, какой бы высоты ни была. */
+.chrome{position:fixed;inset:0 0 auto;z-index:50}
+.demo-bar{position:relative;background:var(--dark);border-bottom:1px solid var(--gold-soft);color:var(--on-dark-2);font-size:12.5px;text-align:center;padding:9px 14px}
 .demo-bar b{color:var(--gold-2);margin-right:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-.top{position:fixed;inset:36px 0 auto;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
+.top{position:relative;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
 .top.is-stuck{background:var(--dark-glass);backdrop-filter:blur(14px);box-shadow:0 18px 40px -32px rgba(0,0,0,.9)}
 /* Плакатный первый экран бывает светлым (палитры olive, walnut, sky, rose).
    Шапка с светлым текстом поверх него не читается — даём ей постоянное
    тёмное стекло. Тёмные палитры (midnight) выглядят как обычно. */
 body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(14px)}
-.top__in{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:78px}
+.top__in{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:var(--head-h)}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--on-dark)}
-.brand__mark{display:block;width:34px;height:34px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--dark-2)}
+.brand__mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--dark-2);font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1;letter-spacing:0;color:var(--on-dark)}
 .brand__name{font-family:var(--f-display);font-weight:700;font-size:16.5px;letter-spacing:-.02em}
 .brand__name em{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);border:1px solid var(--gold-soft);border-radius:999px;padding:3px 8px 2px;margin-left:6px;vertical-align:2px}
 .nav{display:flex;gap:clamp(12px,1.6vw,26px);margin-left:auto}
@@ -137,14 +136,38 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .nav a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .45s var(--ease)}
 .top__side{display:flex;align-items:center;gap:16px}
 .top__tel{text-decoration:none;font-size:15px;font-weight:700;color:var(--on-dark);white-space:nowrap;transition:color .3s}
-/* бургер: две полоски, при aria-expanded="true" — крестик */
-.burger{display:none;width:46px;height:46px;border:1px solid var(--line-dark);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;margin-left:auto;padding:0;place-items:center;gap:6px}
-.burger span{display:block;width:18px;height:1.5px;background:var(--on-dark);transition:transform .35s var(--ease),opacity .3s}
-.burger[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
-.burger[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+/* бургер: две полоски, при aria-expanded="true" — крестик.
+   Полоски стоят по центру кнопки (absolute): в сетке строки растягиваются,
+   и полоски расходились на 18–25 px — крестик не сходился (замер v33). */
+.burger{display:none;position:relative;width:46px;height:46px;border:1px solid var(--line-dark);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;margin-left:auto;padding:0}
+.burger span,.mm__x span{position:absolute;left:50%;top:50%;width:18px;height:1.5px;margin:-.75px 0 0 -9px;background:var(--on-dark);transition:transform .35s var(--ease),opacity .3s}
+.burger span:first-child{transform:translateY(-6px)}
+.burger span:last-child{transform:translateY(6px)}
+.burger[aria-expanded="true"] span:first-child{transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:rotate(-45deg)}
 /* мобильное меню */
-.mm{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:90px clamp(20px,6vw,40px) 40px;background:linear-gradient(160deg,var(--dark-2),var(--dark) 60%);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility .4s}
-.mm.is-open{opacity:1;visibility:visible;transform:none}
+/* мобильное меню — нативный верхний слой (Popover API).
+   Открывает и закрывает его сам браузер: кнопка-инвокер (popovertarget),
+   Escape и крестик в панели. Без единой строки скрипта меню работает.
+   Старый браузер без popover — прежний путь на классе .is-open (kit.js). */
+.mm{position:fixed;inset:0;z-index:45;margin:0;border:0;width:auto;height:auto;max-width:none;max-height:none;overflow:auto;color:var(--on-dark);overscroll-behavior:contain;
+  flex-direction:column;justify-content:center;gap:30px;padding:90px clamp(20px,6vw,40px) 40px;
+  background:linear-gradient(160deg,var(--dark-2),var(--dark) 60%);
+  opacity:0;visibility:hidden;transform:translateY(-12px);
+  transition-property:opacity,transform,visibility,display,overlay;transition-duration:.4s;transition-timing-function:var(--ease);transition-behavior:allow-discrete}
+.mm.is-open{display:flex;opacity:1;visibility:visible;transform:none}
+.mm:popover-open{display:flex;opacity:1;visibility:visible;transform:none}
+/* Подложка меню: у поповера она события не ловит, но панель меню закрывает
+   весь экран — колесо попадает в саму панель, а её overscroll-behavior
+   удерживает страницу. */
+.mm::backdrop{overflow:hidden;overscroll-behavior:contain}
+@starting-style{.mm:popover-open{opacity:0;visibility:hidden;transform:translateY(-12px)}}
+/* крестик в панели: панель закрывает весь экран, бургер под ней не виден */
+.mm__x{position:absolute;top:11px;right:var(--pad);width:46px;height:46px;display:none;place-items:center;gap:6px;padding:0;
+  border:1px solid var(--line-dark);border-radius:14px;background:rgba(255,255,255,.06);color:var(--on-dark);cursor:pointer}
+.mm__x span{transform:rotate(45deg)}
+.mm__x span:last-child{transform:rotate(-45deg)}
+@media (max-width:899px){.mm__x{display:grid}}
 .mm__nav{display:grid;gap:6px}
 .mm__nav a{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,6vw,34px);letter-spacing:-.03em;color:var(--on-dark);text-decoration:none;padding:6px 0}
 .mm__tel{text-decoration:none;font-size:16px;font-weight:600;color:var(--on-dark-2);padding:10px 0;border-bottom:1px solid var(--line-dark)}
@@ -467,7 +490,6 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 @media (max-width:899px){
   .nav{display:none}
   .burger{display:grid}
-  .top__in{min-height:68px}
   /* длинное имя клиента не должно выталкивать бургер за край экрана */
   .brand{min-width:0}
   .brand__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -501,7 +523,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* Разметка: <section class="wrap section section--dark studio" id="studio">.
    Класс .section обнуляет боковые отступы .wrap — возвращаем их,
    а тёмный фон растягиваем на всю ширину экрана. */
-.studio{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+.studio{padding-left:max(clamp(18px,4vw,40px),var(--safe-l,0px));padding-right:max(clamp(18px,4vw,40px),var(--safe-r,0px))}
 .studio::before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:var(--dark);z-index:-1}
 /* находки аудита сайта клиента */
 .studio__findings{margin:0 0 clamp(26px,3.2vw,42px);padding:clamp(18px,2.2vw,26px);border:1px solid var(--line-dark);border-radius:var(--r-lg);background:rgba(255,255,255,.04)}
@@ -519,6 +541,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio .price--single .price__card{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,34px)}
 .studio .price--single .price__lead{display:flex;flex-direction:column;gap:6px}
 .studio .price--single .price__value{font-size:clamp(34px,4.6vw,64px)}
+.studio .price--single .price__unit{font-size:clamp(15px,1.5vw,21px)}
 .studio .price--single .price__incl .studio__label{margin-bottom:10px}
 .studio .price--single .price__incl ul{margin-top:0}
 /* условия работы */
@@ -548,64 +571,66 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 
 /* ==== 29. ПАЛИТРЫ: НОВЫЕ (всего 9 — 4 старых + 5 новых) ====
    Тёмная палитра midnight: --ink и --muted светлые, линии светлые. */
-
 [data-palette="midnight"]{
   --bg:#0e1116; --bg-2:#151a21; --ink:#eef2f6; --muted:#9aa6b4;
   --accent:#4cc2e0; --accent-2:#8fd8ee;
-  --accent-soft:rgba(76,194,224,.12); --accent-line:rgba(76,194,224,.34);
-  --gold:#c3a878; --gold-2:#e2cfa8; --on-accent:#090b0f; --on-gold:#1a1206; --gold-soft:rgba(195,168,120,.16);
+  --gold:#c3a878; --gold-2:#e2cfa8; --on-accent:#090b0f; --on-gold:#1a1206;
   --dark:#090b0f; --dark-2:#11151b; --on-dark:#eef2f6;
-  --on-dark-2:rgba(238,242,246,.72);
-  --line:rgba(238,242,246,.14); --line-dark:rgba(255,255,255,.16);
-  --glow-a:rgba(76,194,224,.30); --glow-b:rgba(195,168,120,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="walnut"]{
   --bg:#f4ece1; --bg-2:#fbf6ee; --ink:#241a12; --muted:#75604e;
   --accent:#a7522c; --accent-2:#cf7a4a;
-  --accent-soft:rgba(167,82,44,.08); --accent-line:rgba(167,82,44,.30);
-  --gold:#b08b4a; --gold-2:#dcbe7e; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(176,139,74,.18);
+  --gold:#b08b4a; --gold-2:#dcbe7e; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#241811; --dark-2:#31231a; --on-dark:#f6eee2;
-  --on-dark-2:rgba(246,238,226,.70);
-  --line:rgba(36,26,18,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(167,82,44,.30); --glow-b:rgba(176,139,74,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="olive"]{
   --bg:#eef0ea; --bg-2:#f8faf5; --ink:#1d221b; --muted:#616a58;
   --accent:#5f730f; --accent-2:#a9c63a;
-  --accent-soft:rgba(95,115,15,.10); --accent-line:rgba(95,115,15,.34);
-  --gold:#9a8340; --gold-2:#c3ac6b; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(154,131,64,.16);
+  --gold:#9a8340; --gold-2:#c3ac6b; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#12160f; --dark-2:#1c2118; --on-dark:#eef1e8;
-  --on-dark-2:rgba(238,241,232,.70);
-  --line:rgba(29,34,27,.13); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(95,115,15,.28); --glow-b:rgba(154,131,64,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="sky"]{
   --bg:#f2f7fc; --bg-2:#ffffff; --ink:#12212f; --muted:#5a6b7a;
   --accent:#2a72ba; --accent-2:#63a6e6;
-  --accent-soft:rgba(42,114,186,.07); --accent-line:rgba(42,114,186,.28);
-  --gold:#b9944f; --gold-2:#d9bc83; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(185,148,79,.15);
+  --gold:#b9944f; --gold-2:#d9bc83; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#0f1b26; --dark-2:#16283a; --on-dark:#eef5fb;
-  --on-dark-2:rgba(238,245,251,.72);
-  --line:rgba(18,33,47,.11); --line-dark:rgba(255,255,255,.15);
-  --glow-a:rgba(42,114,186,.26); --glow-b:rgba(185,148,79,.12);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
 [data-palette="rose"]{
   --bg:#fbf1ef; --bg-2:#fff9f7; --ink:#2c1d21; --muted:#7a6167;
   --accent:#ac5065; --accent-2:#d38f9d;
-  --accent-soft:rgba(172,80,101,.08); --accent-line:rgba(172,80,101,.30);
-  --gold:#a77951; --gold-2:#cfa47a; --on-accent:#ffffff; --on-gold:#1a1206; --gold-soft:rgba(167,121,81,.16);
+  --gold:#a77951; --gold-2:#cfa47a; --on-accent:#ffffff; --on-gold:#1a1206;
   --dark:#241419; --dark-2:#322028; --on-dark:#f8efee;
-  --on-dark-2:rgba(248,239,238,.72);
-  --line:rgba(44,29,33,.12); --line-dark:rgba(255,255,255,.14);
-  --glow-a:rgba(172,80,101,.28); --glow-b:rgba(167,121,81,.14);
   --f-display:'Unbounded','Unbounded Fallback',system-ui,sans-serif; --f-body:'Manrope','Manrope Fallback',system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1); --maxw:1240px;
 }
-
-/* ==== 30. ТИПОГРАФИКА: ПЕРЕКЛЮЧАЕМАЯ (data-type на <html>) ====
+/* ==== 29a. ПРОИЗВОДНЫЕ ЦВЕТА: палитра задаёт базу, шкала — прозрачность ====
+   Раньше каждая палитра хранила ручные копии своих цветов: рядом с
+   --accent:#b14d35 стояло --accent-soft:rgba(177,77,53,.07) — тот же
+   акцент, вписанный руками. Смена акцента требовала правки четырёх строк,
+   а расхождение альфы между палитрами (.07/.08/.10/.12 у одного токена)
+   выдавало палитру за чужую дизайн-систему. Теперь палитра задаёт только
+   базу, а тон считается: один базовый цвет — одна производная.
+   Шкала прозрачности общая для всех девяти палитр (v38). */
+:root{
+  --t-tint:8%; --t-gold:16%; --t-strong:30%; --t-mid:13%; --t-hair:15%; --t-muted:70%; --t-glass:82%;
+  /* от акцента */
+  --accent-soft:color-mix(in srgb,var(--accent) var(--t-tint),transparent);
+  --accent-line:color-mix(in srgb,var(--accent) var(--t-strong),transparent);
+  /* от золота */
+  --gold-soft:color-mix(in srgb,var(--gold) var(--t-gold),transparent);
+  /* линии: на светлом — от чернил, на тёмном — белые */
+  --line:color-mix(in srgb,var(--ink) var(--t-mid),transparent);
+  --line-dark:color-mix(in srgb,#fff var(--t-hair),transparent);
+  /* текст на тёмном — от своего цвета, а не от чужого */
+  --on-dark-2:color-mix(in srgb,var(--on-dark) var(--t-muted),transparent);
+  /* тёмное стекло — свой тон палитры (чуть глубже --dark), а не terracotta */
+  --dark-glass:rgb(from var(--dark) calc(r * .86) calc(g * .86) calc(b * .86) / var(--t-glass));
+  --glow-a:color-mix(in srgb,var(--accent) var(--t-strong),transparent);
+  --glow-b:color-mix(in srgb,var(--gold) var(--t-mid),transparent);
+}/* ==== 30. ТИПОГРАФИКА: ПЕРЕКЛЮЧАЕМАЯ (data-type на <html>) ====
    Переключение голоса — одной сменой --f-display. Правила стоят ПОСЛЕ палитр,
    поэтому data-type перекрывает --f-display, заданный палитрой. */
 :root{
@@ -647,12 +672,15 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 .trust__x{margin:0;font-size:14.5px;line-height:1.64;color:var(--muted)}
 
 /* ==== 33. НОВАЯ СЕКЦИЯ: JOURNEY — путь клиента таймлайном ==== */
-.journey__list{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:clamp(24px,3vw,38px);counter-reset:jstep}
-.journey__list::before{content:'';position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:var(--line)}
+/* v41: рельс маршрута с номерами. Номер шага переехал с плашки на рельс:
+   точку 10 px заменил диск с цифрой, подпись «шаг N» (10 px — ниже порога
+   мелкого текста) убрана: она дублировала номер, который теперь на рельсе. */
+.journey__list{list-style:none;margin:0;padding:0 0 0 38px;position:relative;display:grid;gap:clamp(24px,3vw,38px);counter-reset:jstep}
+.journey__list::before{content:'';position:absolute;left:13.5px;top:10px;bottom:10px;width:1px;background:var(--line)}
 .journey__item{position:relative;counter-increment:jstep;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.journey__item::before{content:'';position:absolute;left:-25px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.journey__item::before{content:counter(jstep,decimal-leading-zero);position:absolute;left:-38px;top:3px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 3px var(--bg);font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .journey__mark{justify-self:start;display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 16px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-family:var(--f-display);font-weight:700;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.01em;line-height:1.1}
-.journey__mark::before{content:'шаг ' counter(jstep);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+/* v41: подпись «шаг N» убрана — номер шага теперь на рельсе (диск выше) */
 .journey__body{min-width:0}
 .journey__t{margin:0 0 8px;font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.7vw,21px);letter-spacing:var(--ls-display,-.02em);line-height:var(--lh-display,1.24)}
 .journey__x{margin:0;max-width:66ch;font-size:15px;line-height:1.66;color:var(--muted)}
@@ -760,10 +788,11 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
   .masters__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .materials__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .findus__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .journey__item{grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:clamp(26px,3.4vw,52px);align-items:start;padding-left:34px}
+  .journey__item{grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:clamp(26px,3.4vw,52px);align-items:start;padding-left:40px}
   .journey__list{padding-left:0}
-  .journey__list::before{left:7px;top:12px;bottom:12px}
-  .journey__item::before{left:2px;top:16px}
+  .journey__end{margin-left:40px}
+  .journey__list::before{left:13.5px;top:12px;bottom:12px}
+  .journey__item::before{left:0;top:5px}
   .hero--poster .hero__in{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(32px,5vw,80px)}
   .hero--split .hero__in{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px)}
 }
@@ -794,7 +823,7 @@ body,.section{background-image:var(--tex,none);background-size:var(--tex-size,au
 span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit;font-style:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;white-space:nowrap;vertical-align:baseline}
 
 /* --- TYPES: стена направлений, марок и видов работ --- */
-.types{display:grid;gap:clamp(26px,3vw,46px)}
+.types{display:grid;gap:clamp(26px,3vw,46px);counter-reset:typ}
 .types__group{display:grid;gap:clamp(14px,1.6vw,20px)}
 .types__glabel{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(12px,1vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .types__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,16px)}
@@ -947,7 +976,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .head::after{content:'';display:block;width:54px;height:2px;margin-top:20px;background:var(--accent);opacity:.9}
 
 /* список направлений — редакционная колонка с номерами */
-.types__grid--rows{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:typ}
+.types__grid--rows{grid-template-columns:minmax(0,1fr);gap:0}
 .types__grid--rows .type{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:baseline;padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;counter-increment:typ;transition:none}
 .types__grid--rows .type::before{content:counter(typ,decimal-leading-zero);font-family:var(--f-display);font-size:11.5px;letter-spacing:.16em;color:var(--accent);opacity:.85}
 .types__grid--rows .type__t{font-size:clamp(15.5px,1.4vw,18px)}
@@ -1005,6 +1034,14 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 .reviewL blockquote{font-size:clamp(16px,1.7vw,21px);line-height:1.5;max-width:64ch}
 .revStats{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:clamp(16px,2vw,26px) 0;justify-content:space-between;gap:clamp(18px,2.6vw,44px)}
 .revStats__num{font-size:clamp(34px,4.2vw,56px)}
+/* Полоса без разбивки по звёздам: данных мало, а полоса во всю ширину
+   оставляла пустую половину (1160 px полосы при 170 px содержимого).
+   Разметка решает по данным: когда разбивки нет, класс revStats--solo
+   превращает полосу в компактный знак с рейтингом (круг v45). */
+.revStats--solo{width:fit-content;max-width:100%;justify-content:flex-start;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);padding:clamp(9px,1.1vw,14px) clamp(13px,1.5vw,20px);gap:clamp(10px,1.2vw,16px)}
+.revStats--solo .revStats__left{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px clamp(10px,1.2vw,16px);min-width:0}
+.revStats--solo .revStats__num{font-size:clamp(28px,3vw,40px)}
+.revStats--solo .revStats__stars{font-size:15px}
 .review.is-long .review__text,.reviewL.is-long blockquote{max-height:8.6em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 56%,transparent 100%)}
 .review.is-long.is-open .review__text,.reviewL.is-long.is-open blockquote{max-height:none;-webkit-mask-image:none;mask-image:none}
 .review__more{margin-top:4px;align-self:flex-start;border:0;background:none;padding:0;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent-line);transition:color .3s,border-color .3s}
@@ -1198,11 +1235,11 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
 .fact b,.calc__v,.revStats__num,.hero__numB,.book__list b,.types__glabel{font-variant-numeric:tabular-nums}
 
 /* ==== 54. ПЛАШКА РЕЙТИНГА НА УГЛУ КАДРА (механика frame) ==== */
-.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;place-content:center;gap:2px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--on-gold);text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
+.hero__corner{position:absolute;right:-16px;top:-16px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:2px;padding:0 9px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:var(--on-gold);text-align:center;box-shadow:0 20px 44px -22px rgba(0,0,0,.85)}
 .hero__corner b{display:block;font-family:var(--f-display);font-weight:800;font-size:23px;line-height:1;letter-spacing:-.03em}
 /* без opacity: полупрозрачная подпись на золоте не набирала 4.5:1
    (Lighthouse: color-contrast) — иерархию держит кегль, а не прозрачность. */
-.hero__corner span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
+.hero__corner span{display:block;width:100%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
 @media (max-width:899px){.hero__corner{right:-8px;top:-8px;width:86px;height:86px}.hero__corner b{font-size:18px}.hero__corner span{font-size:12px;letter-spacing:.02em;line-height:1.15;max-width:58px}}
 /* ==== 55. КРУГ v17: ПОЛЕВАЯ ПОДПИСЬ И ПЕРЕНОСЫ ==== */
 
@@ -1277,19 +1314,30 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   .section--sticky{view-timeline:--sec block;}
   .section--sticky .head{
     position:sticky;
-    top:124px;
+    /* Отступ от реальной высоты шапки страницы: лента (--bar-h) + ряд шапки
+       (--head-h) + воздух. В компактном режиме лента уехала — и липкая
+       шапка поднимается вместе с ней (--head-shrink). Раньше стояло жёсткое
+       124 px: после круга v44 между шапкой и липкой шапкой зиял провал
+       в 46 px. --head-shrink зарегистрирован через @property, поэтому вне
+       анимации переменная равна 0 и отступ не меняется. */
+    top:calc(var(--safe-t,0px) + var(--bar-h) + var(--head-h) + 7px - var(--bar-h) * var(--head-shrink));
     z-index:3;
     margin-bottom:clamp(16px,2vw,24px);
   }
   /* подложка: без неё содержимое блока видно по бокам от закреплённой шапки.
      Низ на -40px, а не на -16px: лид секции и линия хода лежат в одной полосе
      под шапкой, и лид печатался поверх линии. Подложка должна перекрывать
-     и линию хода (она на -18px), и текст, проходящий под закреплённой шапкой. */
+     и линию хода (она на -18px), и текст, проходящий под закреплённой шапкой.
+     Круг v45: низ подложки — по нижней кромке шапки (bottom:0). Раньше был
+     -40px, и подложка накрывала первую строку лида, который стоит под
+     шапкой: строка обрезалась на четырёх страницах из пяти. Линия хода
+     переехала на ту же кромку (bottom:0) — визуально она осталась на месте
+     (нижний отступ h2 входит в бокс шапки), но больше не заходит на текст. */
   .section--sticky .head::before{
     content:'';position:absolute;z-index:-1;
     left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));
     width:auto;height:auto;
-    top:-24px;bottom:-40px;
+    top:-24px;bottom:0;
     background:var(--bg);
   }
   .section--dark.section--sticky .head::before{background:var(--dark);}
@@ -1302,7 +1350,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
     left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));
     width:auto;height:2px;margin-top:0;display:block;
     grid-column:auto;grid-row:auto;
-    bottom:-18px;
+    bottom:0;
     background:var(--accent);opacity:1;
     transform:scaleX(0);transform-origin:0 50%;
     transition:none;
@@ -1448,6 +1496,7 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
   body{background:#fff!important;color:#111!important}
   /* шапка: остаётся логотип и телефон, навигация и кнопки — в сторону */
   .top{position:static!important;inset:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 0 8mm!important;border:0!important}
+  .chrome{position:static!important;inset:auto!important}
   .demo-bar{position:static!important;box-shadow:none!important}
   .skip,.nav,.mm,.progress,.ticker,.hero__scroll,.form,.btn,.leadpop,.hero__silk,.hero__glow,.hero__grain,.sig,.sec__rh,.hero__watermark,.findus__map,.section--sticky .head::before{display:none!important}
   /* подписи на фото: белым по серому снимку в ч/б не прочитать —
@@ -1560,13 +1609,24 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    крестиком, Esc или кликом мимо. В старом браузере без popover — обычная
    ссылка на форму. */
 .lead-fallback{display:none}
+/* Слой-ловушка под листом заявки. Подложка поповера (::backdrop) события не
+   ловит: по точке над затемнением Chrome отдаёт элемент страницы под ним, и
+   колесо прокручивало страницу под окном. Слой перехватывает колесо
+   (overscroll-behavior: contain) и клик мимо — по нему поповер закрывается
+   сам (light dismiss). Прозрачный: затемнение даёт ::backdrop. */
+.scrim{position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none}
+body:has(.leadpop:popover-open) .scrim{visibility:visible;pointer-events:auto;overflow:hidden;overscroll-behavior:contain}
 .leadpop{
   position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:88vh;max-height:88svh;margin:0;
   border:0;border-radius:26px 26px 0 0;
-  padding:24px clamp(20px,5vw,34px) calc(28px + env(safe-area-inset-bottom));
+  padding:24px clamp(20px,5vw,34px) calc(28px + var(--safe-b,0px));
   background:var(--bg-2);color:var(--ink);
   box-shadow:0 -28px 70px -34px rgba(12,9,7,.55);
   overflow:auto;
+  /* Прокрутка не доходит до страницы под окном: overscroll-behavior
+     удерживает колесо внутри панели. Рецепт — Chrome for Developers,
+     Modern Web Guidance «prevent-page-scroll-under-modal-dialog». */
+  overscroll-behavior:contain;
   opacity:0;transform:translateY(20px);
   transition-property:opacity,transform,display,overlay;
   transition-duration:.34s;transition-timing-function:var(--ease);
@@ -1574,7 +1634,11 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
 }
 .leadpop:popover-open{opacity:1;transform:none}
 @starting-style{.leadpop:popover-open{opacity:0;transform:translateY(20px)}}
-.leadpop::backdrop{background:rgba(12,9,7,.52);backdrop-filter:blur(3px);opacity:0;transition:opacity .34s var(--ease)}
+.leadpop::backdrop{background:rgba(12,9,7,.52);backdrop-filter:blur(3px);opacity:0;transition:opacity .34s var(--ease);
+  /* У <dialog> подложка ловит события, у поповера — нет: по точке над
+     затемнением Chrome отдаёт страницу под ним. Поэтому удержание колеса
+     делает слой .scrim, а правило остаётся на будущее. */
+  overflow:hidden;overscroll-behavior:contain}
 .leadpop:popover-open::backdrop{opacity:1}
 @starting-style{.leadpop:popover-open::backdrop{opacity:0}}
 @media (min-width:900px){
@@ -1658,20 +1722,20 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
    блок работает только когда forced-colors выключен (иначе система уже всё
    перекрасила). MDN «prefers-contrast CSS media feature» — значения
    more / less / custom.
-   Что усиливаем: разделители (--line 0.12 → 0.42), подписи (--muted темнее),
+   Что усиливаем: разделители (--line 0.13 → 0.42), подписи (--muted темнее),
    кольцо фокуса (2 → 3 px), контур кнопки-призрака. */
 @media (prefers-contrast: more) and (forced-colors: none){
   :root,
   [data-palette="terracotta"],[data-palette="graphite"],[data-palette="sand"],
   [data-palette="paper"],[data-palette="walnut"],[data-palette="olive"],
   :is([data-palette="sky"],[data-palette="rose"]){
-    --line:rgba(27,19,16,.42);
-    --line-dark:rgba(255,255,255,.46);
+    --line:color-mix(in srgb,var(--ink) 42%,transparent);
+    --line-dark:color-mix(in srgb,#fff 46%,transparent);
   }
   /* Тёмная палитра: линия у неё светлая, подпись — наоборот. */
   :is([data-palette="midnight"]){
-    --line:rgba(238,242,246,.46);
-    --line-dark:rgba(255,255,255,.5);
+    --line:color-mix(in srgb,var(--ink) 46%,transparent);
+    --line-dark:color-mix(in srgb,#fff 50%,transparent);
     --muted:#c6d2de;
   }
   :is([data-palette="terracotta"]){--muted:#4a4039}
@@ -1858,7 +1922,7 @@ html[data-palette="midnight"]::-webkit-scrollbar-thumb{background:var(--on-dark-
   transition:top .22s var(--ease);
 }
 .skip:focus{top:14px}
-main[tabindex="-1"]:focus{outline:none}
+[tabindex="-1"]:focus{outline:none}
 .form__status{
   margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);
   min-height:1.2em;
@@ -1881,7 +1945,7 @@ main[tabindex="-1"]:focus{outline:none}
   .actionbar{
     display:flex;align-items:center;gap:10px;
     position:fixed;left:0;right:0;bottom:0;z-index:40;
-    padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom, 0px));
+    padding:10px var(--pad) calc(10px + var(--safe-b,0px));
     background:var(--dark);color:var(--on-dark);
     border-top:1px solid var(--line-dark);
     box-shadow:0 -18px 40px -32px rgba(0,0,0,.9);
@@ -1898,9 +1962,9 @@ main[tabindex="-1"]:focus{outline:none}
   .actionbar__cta .btn{width:100%;padding:0 18px;font-size:15px}
   .actionbar__label{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* подвал не должен уезжать под панель */
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
+  body{padding-bottom:calc(72px + var(--safe-b,0px))}
   /* открытое мобильное меню — панель убирается */
-  body:has(.mm.is-open) .actionbar{opacity:0;visibility:hidden;pointer-events:none}
+  body:has(.mm.is-open) .actionbar,body:has(.mm:popover-open) .actionbar{opacity:0;visibility:hidden;pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){
   .actionbar{transition:none!important}
@@ -2009,8 +2073,10 @@ main[tabindex="-1"]:focus{outline:none}
 .hero__coverThumb{margin:0;overflow:hidden;border-radius:9px;border:1px solid var(--line-dark);opacity:.66;transition:opacity .35s var(--ease),transform .55s var(--ease)}
 .hero--cover[data-skin="light"] .hero__coverThumb{border-color:var(--line)}
 .hero__coverThumb img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
-.hero__coverThumb:hover{opacity:1;transform:translateY(-4px)}
-.hero__coverSpec{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--on-dark-2);border-top:1px solid var(--line-dark);padding-top:14px}
+@media (hover:hover){
+  .hero__coverThumb:hover{opacity:1;transform:translateY(-4px)}
+}
+.hero__coverSpec{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--on-dark-2);border-top:1px solid var(--line-dark);padding-top:14px}
 .hero--cover[data-skin="light"] .hero__coverSpec{color:var(--muted);border-color:var(--line)}
 .hero--cover .hero__nums{gap:0;padding:0;border-radius:0;background:none;border:0}
 .hero--cover .hero__num{padding:0 22px;border-left:1px solid var(--line-dark)}
@@ -2019,7 +2085,10 @@ main[tabindex="-1"]:focus{outline:none}
 .hero--cover[data-skin="light"] .hero__numB{color:var(--accent)}
 .hero--cover[data-skin="light"] .hero__num span{color:var(--muted)}
 .hero--cover[data-skin="light"] .hero__nums{border-color:var(--line)}
-.hero--cover .hero__corner{right:-18px;top:-18px}
+/* Плашка целиком внутри кадра: когда она свисала наружу (-18px), кадр с
+   overflow:hidden срезал половину подписи — «РЕЙТИНГ НА» терял последнюю
+   букву. Внутри кадра круг читается целиком. */
+.hero--cover .hero__corner{right:16px;top:16px}
 /* на светлой обложке шапка должна остаться тёмной — иначе её не прочесть */
 body:has(.hero--cover[data-skin="light"]) .top{background:var(--dark-glass);backdrop-filter:blur(14px)}
 @media (prefers-reduced-motion:reduce){.hero__coverThumb:hover{transform:none}}
@@ -2135,5 +2204,414 @@ body:has(.hero--cover[data-skin="light"]) .top{background:var(--dark-glass);back
   .hero--cover[data-variant="frame"] .hero__copy{padding:18px;border:1px solid var(--line-dark)}
   .hero--cover[data-variant="radial"] .hero__coverSpec{justify-content:center}
   .hero--cover[data-variant="radial"] .hero__sheet{opacity:.26;-webkit-mask-image:radial-gradient(ellipse 74% 30% at 50% 44%,transparent 0 54%,rgba(0,0,0,.7) 78%,#000 98%);mask-image:radial-gradient(ellipse 74% 30% at 50% 44%,transparent 0 54%,rgba(0,0,0,.7) 78%,#000 98%)}
+}
+
+
+/* ==== 78. БЕЗ СКРИПТОВ: СТРАНИЦА ДОЛЖНА РАБОТАТЬ И ТАК (v33) ====
+   Источники: MDN «scripting CSS media feature» (none — скрипты недоступны
+   вовсе); HTMHell «Build an Accessible Responsive Header Navigation with
+   HTML and CSS» (07.12.2026) — прогрессивное улучшение: одна семантическая
+   навигация и Popover API, без скрипта ссылки остаются видимыми; GOV.UK
+   Service Manual «Building a robust frontend using progressive enhancement».
+
+   Класс .js на <html> ставит инлайновый скрипт из шапки. Если скриптов нет
+   (или они не выполнились) — класса нет, и кит показывает рабочий путь
+   вместо формы: телефон и тот же мессенджер с готовым текстом. Меню при
+   этом работает само — оно нативный верхний слой, а не класс .is-open. */
+/* форма без скрипта не отправится — вместо неё телефон и мессенджер */
+.form__fallback{display:none}
+html:not(.js) .form{display:none}
+html:not(.js) .form__fallback{display:block}
+.form__fallback{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,34px);box-shadow:var(--shadow-2)}
+.form__fallback b{display:block;font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.form__fallback p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.form__fallback-links{display:flex;flex-wrap:wrap;gap:10px}
+.form__fallback-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border:1px solid var(--accent-line);border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:15px;font-weight:700;transition:border-color .3s,background .3s}
+/* плёнка с кадрами без скрипта не листается — остальные кадры списком */
+.film__still{display:none}
+html:not(.js) .film__still{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0 var(--pad) 24px}
+html:not(.js) .film__still picture{display:block}
+html:not(.js) .film__still img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+html:not(.js) .film__bar{display:none}
+@media print{.form__fallback{display:none!important}}
+
+/* ==== 79. СТЕКЛО НА СВЕТЛОЙ ОБЛОЖКЕ (v33) ====
+   Правила light-скина обложки (блок 77) стоят после блока 69
+   (prefers-reduced-transparency) и возвращают размытие и полупрозрачную
+   подложку кнопки, когда пользователь просит меньше прозрачности.
+   Гасим их здесь — последним правилом. */
+@media screen and (prefers-reduced-transparency: reduce) and (forced-colors: none){
+  body:has(.hero--cover[data-skin="light"]) .top{backdrop-filter:none}
+  .hero--cover[data-skin="light"] .btn--ghost{background:var(--bg-2);border-color:var(--line);color:var(--ink)}
+}
+
+/* ==== 80. КУДА ПРИВЕЛА ССЫЛКА: ЦЕЛЬ ПОМЕЧАЕТСЯ ====
+   Пункт меню — это обещание «вот сюда». Без отклика страница выглядит так,
+   будто ничего не произошло: длинная лента однотипных секций, и где человек
+   оказался — не видно. Помечаем цель акцентной чертой слева от заголовка:
+   тихо, без движения и без единой строки скрипта (:target — работает сам).
+   Правило не анимируется: при prefers-reduced-motion чёрта просто есть. */
+.section:target .head h2{position:relative}
+.section:target .head h2::before{
+  content:'';position:absolute;left:clamp(-14px,-1vw,-8px);top:.16em;bottom:.16em;width:3px;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold-2),var(--accent));
+}
+
+/* ==== 81. БЕЗОПАСНЫЕ ЗОНЫ: ВЫРЕЗ, ДОМАШНЯЯ ПОЛОСКА, ЛАНДШАФТ ====
+   iOS умеет сообщать, где безопасная зона: env(safe-area-inset-*).
+   Но сообщает только при viewport-fit=cover в мете — без него все четыре
+   значения всегда ноль, и весь отступ, написанный в круге v31, молчал.
+   Включаем cover и всюду, где элемент прижат к краю, отступаем:
+   --safe-t сверху (вырез и статус-бар), --safe-b снизу (домашняя полоска),
+   --safe-l и --safe-r по бокам (в ландшафте вырез сбоку).
+   Четыре переменные — с запасным значением: в браузере без env() правило
+   отвалилось бы целиком и элемент потерял бы отступы (так было у .leadpop).
+   Верх страницы оставляем СВЕТЛЫМ: полоса под статус-баром показывает фон
+   страницы, иначе тёмная шапка спрятала бы тёмный текст статус-бара
+   (схема страницы светлая — значит текст статус-бара тёмный). */
+:root{
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+}
+/* стопка сверху (полоса «демо-версия» + шапка) — ниже выреза */
+.chrome{padding-top:var(--safe-t,0px)}
+/* первый экран начинается ниже выреза: над ним — фон страницы */
+.hero{margin-top:var(--safe-t,0px)}
+/* полоса чтения — тоже под вырезом */
+.progress{top:var(--safe-t,0px)}
+/* скип-ссылка не должна прятаться под вырез */
+.skip{left:calc(14px + var(--safe-l,0px))}
+.skip:focus{top:calc(14px + var(--safe-t,0px))}
+/* колонка контента: в ландшафте вырез сбоку. Правило стоит рядом с базовым
+   .wrap — иначе перебьёт .section, который обнуляет боковые отступы .wrap
+   (секция studio — одновременно .wrap и .section). */
+.demo-bar{padding-left:calc(14px + var(--safe-l,0px));padding-right:calc(14px + var(--safe-r,0px))}
+/* лист заявки: края — не под вырез */
+.leadpop{padding-left:max(clamp(20px,5vw,34px),var(--safe-l,0px));padding-right:max(clamp(20px,5vw,34px),var(--safe-r,0px))}
+/* мобильные панели живут только на узкой ширине — там и вырез */
+@media (max-width:899px){
+  /* нижняя панель действия: кнопки выше домашней полоски, края — не под вырез */
+  .actionbar{padding-left:max(var(--pad),var(--safe-l,0px));padding-right:max(var(--pad),var(--safe-r,0px))}
+  .mm{padding-top:calc(90px + var(--safe-t,0px));padding-left:max(clamp(20px,6vw,40px),var(--safe-l,0px));padding-right:max(clamp(20px,6vw,40px),var(--safe-r,0px));padding-bottom:calc(40px + var(--safe-b,0px))}
+  .mm__x{top:calc(11px + var(--safe-t,0px));right:max(var(--pad),var(--safe-r,0px))}
+}
+
+
+/* ==== 82. РАМКА ТЕКСТА: БАЛАНС СТРОК (text-wrap: balance) ==== */
+/* Замер (круг v36): у лид-абзацев последняя строка часто оставалась коротким
+   «хвостом» — 9–43 % ширины колонки («От кухни до ванной — всё…»: 654/65 px).
+   text-wrap: balance перераспределяет слова по строкам, НЕ меняя их число:
+   тот же абзац стал 380/338 (48–90 % ширины). Высота блока не меняется —
+   сдвига лома нет (CLS = 0).
+   Заголовки правило тоже держит: браузер и сам ищет оптимальный перенос,
+   поэтому на них разницы нет — но правило остаётся как страховка, если
+   текст поменяют. Поддержка: Chrome 114+, Edge 114+, Safari 17.5+,
+   Firefox 121+; в старых браузерах свойство просто игнорируется. */
+h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review__reply,.studio__note,.trust__x,.amen__x,.mat__x,.calc__note,.pay__x,.promo__x,.type__x,.why p{text-wrap:balance}
+
+/* ==== 85. КАТАЛОГ КАК ОГЛАВЛЕНИЕ (v40) ====
+   Источники: kraftbase «Best website designs 2026: Webby and Awwwards
+   winners» — Grids by Obys, Awwwards Site of the Month, ноябрь 2026:
+   «оглавление как первый экран»: нумерованный список, у каждой записи
+   короткое описание; websitedesignawards — UNCUT.wtf, Site of the Day
+   09.12.2026: «count badges lend it an orderly, tactile quality».
+   Что делаем: каталог направлений читается как оглавление. Номер — сквозная
+   позиция во всём списке (а не внутри группы — счётчик стоял на каждой
+   группе и номера перезапускались: «девятнадцать направлений», а номера
+   шли 01–04 дважды). У группы — счётчик позиций, внизу — итог.
+   Числа табличные, колонки выровнены; на телефоне описание идёт строкой
+   ниже, а не в третьей колонке: в 350 px три колонки не читаются. */
+.types__glabel{display:flex;align-items:center;gap:10px}
+.types__gcount{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:21px;padding:0 7px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;font-variant-numeric:tabular-nums}
+.types__total{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.types__grid--rows .type__t{transition:color .3s var(--ease)}
+.types__grid--rows .type::before{font-size:12.5px;font-weight:600;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+/* телефон: номер и название в одну строку, описание — под ними */
+@media (max-width:899px){
+  .types__grid--rows .type{grid-template-columns:44px minmax(0,1fr);row-gap:2px}
+  .types__grid--rows .type__x{grid-column:2;text-align:left}
+}
+/* десктоп: названию — шире, описанию — уже: так они стоят рядом */
+@media (min-width:900px){
+  .types__grid--rows .type{grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr)}
+}
+
+/* ==== 83. ДВА ГОЛОСА В ЗАГОЛОВКЕ (v39) ====
+   Источники: dokle.design — разбор Awwwards SOTD 08.11.2026 (Extrafazant):
+   тяжёлый гротеск в обычных словах и светлый широкий голос на «слове
+   движения»; Tilda «14 Web Design Trends for 2027», галерея «The Small
+   Moments Get the Craft» — мелочь, которой уделено внимание, меняет
+   характер страницы.
+   Что делаем: внутри УЖЕ ЗАГРУЖЕННОЙ гарнитуры меняем ось веса у
+   акцентной фразы. Заголовок говорит тяжело, вторая фраза отвечает тише
+   и шире: вместо плотного трекинга заголовка — разрядка. Ноль байт
+   трафика: шрифт тот же, начертание другое. Вес подбираем по data-type —
+   у каждой гарнитуры своя ось: Unbounded 400–800, Oswald 200–700,
+   Manrope 200–800, Cormorant Garamond 300–700.
+   Градиент и живой блик (блок 73) остаются: акцент должен быть не
+   просто тише, а иначе окрашен. */
+[data-type="display"] .hero__accent{font-weight:400;letter-spacing:.012em}
+[data-type="cond"] .hero__accent{font-weight:300;letter-spacing:.02em}
+[data-type="human"] .hero__accent{font-weight:300;letter-spacing:.01em}
+[data-type="serif"] .hero__accent{font-weight:400;letter-spacing:.015em}
+
+/* ==== 84. ПОДВАЛ КАК ПОСЛЕДНИЙ ЭКРАН (v39) ====
+   Источник: Tilda «14 Web Design Trends for 2027» — «The Small Moments Get
+   the Craft»: подвалу нужна та же работа, что первому экрану. Страница,
+   которая заканчивается списком ссылок, заканчивается ничем.
+   Что делаем: подвал получает собственную композицию — крупная реплика
+   клиента, телефон как главный элемент, часы и адрес, действия. Один
+   последний экран с одной задачей: перезвонить или написать.
+   Блок включается флагом brief.footerFinal.enabled — старые страницы
+   остаются как были. */
+.foot__final{margin-top:clamp(36px,4.4vw,72px);padding-top:clamp(26px,3.2vw,48px);border-top:1px solid var(--line-dark);display:grid;gap:clamp(16px,1.6vw,26px)}
+.foot__finalSay{display:grid;gap:clamp(10px,1vw,16px);align-content:end}
+.foot__finalLead{margin:0;max-width:22ch;font-family:var(--f-display);font-weight:600;font-size:clamp(21px,2.4vw,36px);line-height:1.18;letter-spacing:-.015em;color:var(--on-dark);text-wrap:balance}
+.foot__finalLead::before{content:'';display:block;width:54px;height:2px;margin:0 0 14px;background:linear-gradient(90deg,var(--gold),transparent)}
+.foot__finalMeta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--on-dark-2)}
+.foot__finalAct{display:grid;gap:clamp(12px,1.2vw,20px);align-content:end;justify-items:start}
+.foot__finalTel{max-width:100%;font-family:var(--f-display);font-weight:700;font-size:clamp(23px,2.7vw,44px);line-height:1.05;letter-spacing:-.025em;color:var(--gold-2);text-decoration:none;overflow-wrap:anywhere}
+.foot__finalActs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot__finalMsg{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line-dark);border-radius:999px;font-size:14px;color:var(--on-dark);text-decoration:none;transition:border-color .3s,color .3s}
+@media (hover:hover){
+  .foot__finalTel:hover{text-decoration:underline}
+  .foot__finalMsg:hover{border-color:var(--gold-soft);color:var(--gold-2)}
+}
+@media (prefers-reduced-motion:reduce){.foot__finalMsg{transition:none}}
+/* сетка — только от 900px: иначе телефон получит десктопную раскладку */
+@media (min-width:900px){
+  .foot__final{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .foot__finalAct{justify-items:end;text-align:right}
+  .foot__finalActs{justify-content:flex-end}
+}
+
+/* ==== 86. МАРШРУТ: ИТОГ ПУТИ (v41) ====
+   Источники: EXHIBITA «Award-Winning Websites and What They Have in Common»
+   (обновлено 12.12.2026, 715 award-сайтов): storytelling 23 % → 33 %,
+   «a guided sequence» 22 % → 30 % — страница, которая ведёт по порядку.
+   Что делаем: маршрут читается как путь с началом и концом. Номер шага
+   стоит на рельсе (диск), а внизу — итог: сколько шагов и откуда до куда.
+   Тот же приём, что итоговая строка каталога (блок 85), только для пути. */
+.journey__end{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin:0 0 0 38px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.journey__end b{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* ==== 87. ЛЕНТА РАБОТ: полоса, которую ведёт скролл (v42) ====
+   Источники: EXHIBITA «Trends by Genre» (12.12.2026, 715 award-сайтов) —
+   жанр Photography: ×6,4 Photographic, ×4,1 Gallery, ×4,3 Infinite Scroll
+   («how to show the work without competing with it»); Property: ×2,9
+   Parallax. web.dev «New to the web platform in October» — scroll-driven
+   animations стали Baseline 27.10.2026, полосу можно вести скроллом.
+   Что делаем: работа клиента перестаёт быть стеной сеткой (2,5–2,8 тыс. px)
+   и становится полосой, которая едет горизонтально, пока блок держит экран.
+   Полоса закреплена (sticky) и едет по разбегу: длина разбега считается
+   по числу кадров (--reel-run), поэтому скорость одинакова на всех страницах.
+   Без поддержки scroll-driven остаётся обычная прокручиваемая полоса со
+   снапом; при prefers-reduced-motion — то же, без движения. Ноль байт
+   трафика, ноль строк JS. */
+.reel{position:relative;overflow:clip;container-type:inline-size;container-name:reel}
+.reel__track{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.reel__track::-webkit-scrollbar{height:4px}
+.reel__track::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.reel__item{flex:0 0 auto;width:min(62vw,360px);margin:0;scroll-snap-align:start}
+.reel__item img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--line);background:var(--bg-2)}
+.reel__cap{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:32ch}
+.reel__n{display:inline-block;margin-right:8px;color:var(--accent);font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.reel__foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:16px 0 0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reel__foot b{color:var(--ink);font-weight:700}
+.reel__hint{display:none}
+@media (max-width:899px){
+  .reel__hint{display:inline}
+}
+@media (min-width:900px){
+  .reel__item{width:clamp(250px,22vw,360px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @media (min-width:900px){
+      .reel{height:calc(100vh + var(--reel-run,1200px));height:calc(100svh + var(--reel-run,1200px));view-timeline:--reel block}
+      .reel__pin{position:sticky;top:0;min-height:100vh;min-height:100svh;padding-top:calc(var(--bar-reserve) + var(--head-h));display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,32px)}
+      .reel__track{width:max-content;max-width:none;overflow-x:visible;padding-right:0;scrollbar-width:none;
+        animation:reelRun linear both;animation-timeline:--reel;
+        animation-range:contain calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap)) contain 100%}
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .reel__track{animation:none!important;transform:none!important}
+}
+@keyframes reelRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% + 100cqw),0,0)}}
+
+/* ==== 88. КРУГ v43: ХРЕБЕТ, КОТОРЫЙ ЧИТАЕТСЯ, И МЕСТО В ПЕРВОМ ЭКРАНЕ ==== */
+/* 88.1. ХРЕБЕТ. Вертикальная линия слева больше не статична: пока идёт раздел,
+   она заполняется акцентом, выше остаётся заполненной — страница читается
+   как карта прочитанного. Только CSS: scroll-driven анимация по view-таймлайну
+   самой секции. 0 байт JS, без внешних запросов, при prefers-reduced-motion
+   линия остаётся тонкой и неподвижной.
+   Источники: MDN «animation-timeline» (Baseline, октябрь 2026) — scroll-driven
+   анимации стали Baseline; web.dev «New to the web platform in October»;
+   thanor.ai «Web design trends 2026» — «scroll drives the film». */
+@property --spine{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
+@keyframes spineFill{ from{ --spine:0% } to{ --spine:100% } }
+@media (min-width:1340px){
+  .section::before{
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--accent) 78%, transparent) 0 var(--spine), transparent var(--spine) 100%),
+      color-mix(in srgb, currentColor 10%, transparent);
+    opacity:1;
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .section::before{
+      animation:spineFill linear both;
+      animation-timeline:view();
+      animation-range:contain 0% contain 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .section::before{ --spine:0%; }
+}
+
+/* 88.2. МЕСТО В ПЕРВОМ ЭКРАНЕ: где клиент работает и когда открыт.
+   Слова клиента: content.badge и company.address — ничего не выдумано.
+   Источник: Speck Designs «The Conversion Roadmap» (14.01.2026) — за первые
+   5 секунд сервисная страница отвечает «кому помогаете, что делаете, где
+   работаете и что делать дальше», а доверие ставится рядом с кнопкой. */
+.hero__place{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:clamp(14px,1.8vw,22px) 0 0;font-size:12.5px;line-height:1.5;letter-spacing:.01em;color:var(--muted)}
+.hero__place::before{content:'';width:7px;height:7px;background:var(--accent);transform:rotate(45deg);flex:0 0 auto}
+.hero__place b{font-weight:600;color:var(--ink)}
+.hero__place i{font-style:normal}
+.hero__placeSep{opacity:.55}
+.hero--cover[data-skin="dark"] .hero__place{color:var(--on-dark-2)}
+.hero--cover[data-skin="dark"] .hero__place b{color:var(--on-dark)}
+
+/* 88.3. ЦЕНА И ЕДИНИЦА В ОДНУ СТРОКУ: «60 000 ₽» — одно число, а не число
+   и отдельно висящий под ним знак. */
+.price__sum{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+/* ==== 89. КРУГ v44: ШАПКА УСТУПАЕТ МЕСТО ЧИТАТЕЛЮ ==== */
+/* 89.1. Компактная шапка. X078 «Editorial Reading UX: Why Giant Sticky Headers
+   Steal 25% of Laptop Screens» (09.10.2026): липкая шапка в 110 px съедает до
+   четверти экрана, а по данным NNGroup постоянное движение по краю снижает
+   понимание чтения до 22 %. Лечится компактной шапкой: читатель ушёл с первого
+   экрана — лента «демо-версия» уходит вверх, ряд шапки поднимается на её
+   высоту (--bar-h: 39 px, на узких экранах 60), и текст получает
+   освободившиеся 39 px. Двигает прокрутка (scroll-driven), 0 байт JS.
+   ТОЛЬКО TRANSFORM. Высоту шапки не трогаем: любое изменение высоты двигает
+   содержимое шапки и даёт CLS — замер v44: мгновенный возврат прокрутки
+   (22 px за кадр) дал CLS 0,17 при пороге 0,1. Transform вёрстку не двигает.
+   При prefers-reduced-motion (нет анимации) --head-shrink остаётся 0, и
+   transform не применяется — шапка обычная. */
+@property --head-shrink{ syntax:'<number>'; inherits:true; initial-value:0; }
+@keyframes headShrink{ from{ --head-shrink:0 } to{ --head-shrink:1 } }
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    /* Анимация на :root, а не на .chrome: переменную --head-shrink видят все
+       блоки страницы, а не только шапка. Липкая шапка секции считает свой
+       отступ от РЕАЛЬНОЙ высоты шапки страницы (круг v45): после компактного
+       режима шапка занимает 78 px, а не 117, и липкая шапка не должна
+       отпускать текст на 46 px ниже неё. */
+    :root{
+      animation:headShrink linear both;
+      animation-timeline:scroll(root block);
+      animation-range:120px 420px;
+    }
+    /* лента уходит из экрана, ряд шапки встаёт на её место */
+    .demo-bar{transform:translateY(calc(-100% * var(--head-shrink)))}
+    .top{transform:translateY(calc(-1 * var(--bar-h) * var(--head-shrink)))}
+  }
+}
+
+/* 89.2. Полоса чтения — у нижней кромки шапки, а не отдельной полосой поверх
+   экрана. X078: «embed the progress bar directly along the bottom edge of your
+   compact sticky header rather than floating disconnected across the viewport»,
+   и толщина не больше 2–3 px — «ambient whisper». Полоса переехала внутрь
+   .top (генератор) — едет вместе с компактной шапкой и всегда лежит на её
+   нижней кромке. */
+.top .progress{position:absolute;left:0;top:auto;bottom:0;height:2px;z-index:2}
+
+/* ==== 90. КРУГ v46: СТРАНИЦА, У КОТОРОЙ ЕСТЬ АДРЕС ==== */
+/* 90.1. Видно скринридеру, не видно глазом. Перечень услуг бегущей строки
+   отдаётся один раз (генератор), а сама лента скрыта от дерева доступности:
+   иначе читающий слышал бы каждый пункт дважды — полоса состоит из двух
+   одинаковых копий ради бесшовного хода. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* Скрытый список стоит внутри тёмной ленты и по умолчанию наследует тёмный
+   текст страницы — на тёмном фоне это контраст 1,05–1,22:1, и стражи
+   (transparency-field, contrast-cdp) честно его ловят. Текст невидим, но если
+   его однажды покажут, он должен читаться: даём ему цвет самой ленты. */
+.ticker .sr-only li,.ticker .sr-only li .nw{color:var(--on-dark-2)}
+/* ==== 91. КРУГ v47: ОШИБКА СТОИТ У СВОЕГО ПОЛЯ ==== */
+/* 91.1. Текст ошибки — рядом с полем и связан с ним. Поле получает
+   aria-describedby (на текст ошибки) и aria-invalid="true"; текст лежит в
+   .field__err ВНЕ <label> — внутри подписи он попал бы в доступное имя поля,
+   и имя менялось бы вместе с ошибкой.
+   Источники: WCAG 3.3.1 «Error Identification» и 3.3.3 «Error Suggestion»;
+   GOV.UK Design System «Error message» и «Error summary»; MDN
+   «aria-describedby» и «aria-errormessage»; W3C WAI «User Notification».
+   Ошибка не выражена только цветом (WCAG 1.4.1): у неё есть знак, текст и
+   рамка поля. */
+.field-wrap{margin-bottom:16px}
+.field-wrap .field{margin-bottom:0}
+.field-wrap,.form__errsum{scroll-margin-top:calc(var(--bar-reserve) + var(--head-h) + var(--jump-gap) + 10px)}
+.field__err{
+  display:flex;align-items:flex-start;gap:8px;
+  margin:9px 0 0;
+  font-size:13px;line-height:1.45;font-weight:600;
+  color:var(--accent);
+}
+.field__err[hidden]{display:none}
+.field__err::before{
+  content:'!';
+  flex:0 0 auto;
+  width:17px;height:17px;margin-top:1px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--on-accent);
+  font-size:12px;font-weight:800;line-height:17px;text-align:center;
+}
+.field__msg{min-width:0}
+/* 91.2. Сводка ошибок: что не заполнено, ссылкой на каждое поле. Фокус
+   после отправки уходит сюда — список читают целиком, а по ссылке попадают
+   в поле (GOV.UK «Error summary»: «move focus to the error summary»). */
+.form__errsum{
+  margin:0 0 20px;
+  padding:16px 18px;
+  border-radius:16px;
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+}
+.form__errsum[hidden]{display:none}
+.form__errsum__t{
+  margin:0 0 10px;
+  font-family:var(--f-display);
+  font-weight:700;
+  font-size:16px;
+  line-height:1.3;
+  color:var(--ink);
+}
+.form__errsum__list{margin:0;padding-left:20px;display:grid;gap:8px}
+.form__errsum__list li{margin:0}
+.form__errsum__list a{
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+/* Наведения на тач-устройстве нет: правило — только с курсором
+   (круг v32, блок 76: все :hover-правила кита живут здесь). */
+@media (hover:hover){
+  .form__errsum__list a:hover{text-decoration-thickness:2px}
+}
+/* 91.3. Системная высокая контрастность: цвет уходит, остаётся форма.
+   Знак рисуется контуром, ошибочное поле — толще рамкой: отличие формы
+   не держится на одном цвете. */
+@media (forced-colors: active){
+  .field__err::before{background:Canvas;color:CanvasText;border:1.5px solid CanvasText}
+  .field.is-error input,.field.is-error textarea,input.is-error,textarea.is-error{border-width:2px}
+  .form__errsum{border-color:CanvasText}
+  .form__errsum__list a{color:CanvasText}
 }
 
