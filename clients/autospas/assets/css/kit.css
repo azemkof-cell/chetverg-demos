@@ -1922,7 +1922,7 @@ html[data-palette="midnight"]::-webkit-scrollbar-thumb{background:var(--on-dark-
   transition:top .22s var(--ease);
 }
 .skip:focus{top:14px}
-main[tabindex="-1"]:focus{outline:none}
+[tabindex="-1"]:focus{outline:none}
 .form__status{
   margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);
   min-height:1.2em;
@@ -2531,4 +2531,16 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
    .top (генератор) — едет вместе с компактной шапкой и всегда лежит на её
    нижней кромке. */
 .top .progress{position:absolute;left:0;top:auto;bottom:0;height:2px;z-index:2}
+
+/* ==== 90. КРУГ v46: СТРАНИЦА, У КОТОРОЙ ЕСТЬ АДРЕС ==== */
+/* 90.1. Видно скринридеру, не видно глазом. Перечень услуг бегущей строки
+   отдаётся один раз (генератор), а сама лента скрыта от дерева доступности:
+   иначе читающий слышал бы каждый пункт дважды — полоса состоит из двух
+   одинаковых копий ради бесшовного хода. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* Скрытый список стоит внутри тёмной ленты и по умолчанию наследует тёмный
+   текст страницы — на тёмном фоне это контраст 1,05–1,22:1, и стражи
+   (transparency-field, contrast-cdp) честно его ловят. Текст невидим, но если
+   его однажды покажут, он должен читаться: даём ему цвет самой ленты. */
+.ticker .sr-only li,.ticker .sr-only li .nw{color:var(--on-dark-2)}
 
