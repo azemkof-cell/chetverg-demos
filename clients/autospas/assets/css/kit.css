@@ -2905,3 +2905,29 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 .rate__row--fill{position:absolute;left:0;top:0;width:calc(var(--v,0)/5*100%);overflow:hidden;color:var(--rate-fill)}
 /* на тёмном фоне — светлое золото и тихий пустой ряд */
 .section--dark .rate,.foot .rate,.studio .rate{--rate-fill:var(--gold-2);--rate-empty:color-mix(in srgb,var(--on-dark-2) 55%,var(--dark))}
+
+/* ==== 82. СПЛИТ-СЕКЦИЯ И НОВЫЕ СЕТКИ (по мотивам галереи Referest) ==== */
+/* 82.1 Сплит: крупный заголовок слева, содержание справа. Заголовок липкий -
+       страница читается как документ, а не как стопка блоков. */
+.section--split .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.2vw,30px)}
+@media (min-width:900px){
+  .section--split .wrap{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0 clamp(28px,4vw,76px);align-items:start}
+  .section--split .head{position:sticky;top:118px}
+}
+
+/* 82.2 Преимущества с крупными номерами 01/02/03 */
+.why--numbered{grid-template-columns:minmax(0,1fr);gap:0}
+.why--numbered li{position:relative;padding:clamp(18px,2.2vw,28px) 0 clamp(18px,2.2vw,28px) clamp(50px,5.5vw,80px);border-top:1px solid var(--line)}
+.why--numbered li:first-child{border-top:0}
+.why--numbered li h3{margin:0 0 8px;font-family:var(--f-display);font-weight:700;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em}
+.why--numbered li p{margin:0;font-size:15px;line-height:1.64;color:var(--muted)}
+.why__n{position:absolute;left:0;top:clamp(18px,2.2vw,28px);font-family:var(--f-display);font-weight:700;font-size:clamp(13px,1.4vw,17px);letter-spacing:.1em;color:var(--accent);opacity:.85}
+
+/* 82.3 Бенто: две крупные карточки и мелкие вокруг */
+.amen__grid--bento{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.4vw,16px)}
+@media (min-width:900px){
+  .amen__grid--bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(96px,auto)}
+  .amen__grid--bento .amen:nth-child(1),.amen__grid--bento .amen:nth-child(2){grid-column:span 2;grid-row:span 2}
+  .amen__grid--bento .amen:nth-child(1) .amen__ico,.amen__grid--bento .amen:nth-child(2) .amen__ico{width:58px;height:58px;border-radius:18px}
+  .amen__grid--bento .amen:nth-child(1) .amen__t,.amen__grid--bento .amen:nth-child(2) .amen__t{font-size:clamp(18px,1.8vw,24px)}
+}
