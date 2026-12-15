@@ -365,7 +365,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* ==== 20. ОТЗЫВЫ: КАРТОЧКИ И КРУПНЫЙ СПИСОК ==== */
 .reviews{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .review{margin:0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;display:flex;flex-direction:column;gap:15px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.review__stars{color:var(--gold);font-size:15px;letter-spacing:.12em}
+.review__stars{font-size:15px}
 .review blockquote{margin:0;font-size:15px;line-height:1.72;color:var(--ink)}
 .review figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 .review figcaption b,.reviewL__meta b{color:var(--ink);font-weight:700;white-space:nowrap}
@@ -432,16 +432,12 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .foot__col a{color:var(--on-dark-2);text-decoration:none;transition:color .3s}
 .foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(34px,4vw,60px);padding-top:22px;border-top:1px solid var(--line-dark);font-size:12.5px;color:var(--on-dark-2)}
 
-/* ==== 24. ПОЯВЛЕНИЕ И КАСКАД ==== */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
-.reveal.is-in{opacity:1;transform:none}
-:is([data-stagger],.stagger)>*{transition:opacity .8s var(--ease),transform .8s var(--ease)}
-:is([data-stagger],.stagger)>*:nth-child(1){transition-delay:.05s}
-:is([data-stagger],.stagger)>*:nth-child(2){transition-delay:.14s}
-:is([data-stagger],.stagger)>*:nth-child(3){transition-delay:.23s}
-:is([data-stagger],.stagger)>*:nth-child(4){transition-delay:.32s}
-:is([data-stagger],.stagger)>*:nth-child(5){transition-delay:.41s}
-:is([data-stagger],.stagger)>*:nth-child(6){transition-delay:.50s}
+/* ==== 24. ПОЯВЛЕНИЕ И КАСКАД (правило — в блоке 92) ==== */
+/* Появление блоков и каскад внутри групп считает не скрипт, а CSS-таймлайн
+   скролла: animation-timeline: view() — движение привязано к появлению
+   элемента в экране, а не к таймеру. Правило «спрятать до появления» живёт
+   ВНУТРИ @supports (animation-timeline: view()) — там, где мы умеем показать
+   блок обратно. Нет таймлайна — нет и скрытия: контент виден всегда. */
 /* наклон и параллакс — если генератор проставит атрибуты */
 [data-tilt]{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
 [data-parallax]{transform:translate3d(0,var(--fy,0px),0);transition:transform .6s var(--ease)}
@@ -529,7 +525,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio__findings{margin:0 0 clamp(26px,3.2vw,42px);padding:clamp(18px,2.2vw,26px);border:1px solid var(--line-dark);border-radius:var(--r-lg);background:rgba(255,255,255,.04)}
 .studio__label{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .studio__list{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.62;color:var(--on-dark-2)}
-.studio__list li{position:relative;padding-left:24px}
+.studio__list li{position:relative;padding-left:24px;max-width:72ch}
 .studio__list li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 /* карточки пакетов: та же структура .price, но в тёмной поверхности палитры */
 .studio .price__card{background:var(--dark-2);border-color:var(--line-dark);color:var(--on-dark)}
@@ -563,7 +559,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-  .reveal{opacity:1 !important;transform:none !important}
+  [data-reveal],[data-stagger]>*{opacity:1 !important;transform:none !important}
   /* наклон и параллакс не смещают блок — иначе страница «прыгает» */
   [data-tilt],[data-parallax],[data-tilt] *,[data-parallax] *{transform:none !important;translate:none !important}
   .hero__frame,.hero__frame:hover{transform:none !important}
@@ -621,6 +617,12 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --accent-line:color-mix(in srgb,var(--accent) var(--t-strong),transparent);
   /* от золота */
   --gold-soft:color-mix(in srgb,var(--gold) var(--t-gold),transparent);
+  /* тёмное золото: --gold на светлом фоне даёт 2,8–3,7:1 — золото тёплое
+     и светлое, на белом оно теряется. Смешиваем с чернилами палитры. */
+  --gold-ink:color-mix(in srgb,var(--gold) 55%,var(--ink));
+  /* рейтинг: заливка звёзд и пустой ряд (круг v50) */
+  --rate-fill:var(--gold-ink);
+  --rate-empty:color-mix(in srgb,var(--muted) 55%,var(--bg-2));
   /* линии: на светлом — от чернил, на тёмном — белые */
   --line:color-mix(in srgb,var(--ink) var(--t-mid),transparent);
   --line-dark:color-mix(in srgb,#fff var(--t-hair),transparent);
@@ -875,7 +877,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .revStats{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,54px);align-items:center;margin-bottom:clamp(26px,3.4vw,44px);padding:clamp(20px,2.4vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2)}
 .revStats__left{display:flex;flex-direction:column;gap:6px;min-width:150px}
 .revStats__num{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,5vw,66px);line-height:1;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
-.revStats__stars{color:var(--gold);font-size:17px;letter-spacing:.14em}
+.revStats__stars{font-size:17px}
 .revStats__count{font-size:13.5px;color:var(--muted)}
 .revStats__bars{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1 1 240px;min-width:0}
 .revStats__bar{display:grid;grid-template-columns:16px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
@@ -887,7 +889,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .review__by b{color:var(--ink);font-weight:700;white-space:nowrap}
 .review__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
 .review__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.reviewL__stars{color:var(--gold);letter-spacing:.1em}
+.reviewL__stars{display:inline-block}
 .reviewL__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
 .reviewL__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 /* избранный отзыв — крупно, остальные сеткой */
@@ -1084,17 +1086,16 @@ body{background-image:var(--tex,none);background-size:var(--tex-size,auto)}
 @media (max-width:899px){.sig{opacity:.16!important}.sig__cross,.sig__dot{display:none}}
 
 /* 49.2. КОНТЕНТ НЕ ПРЯЧЕТСЯ: без JS страница обязана быть читаемой.
-        Скрытое до появления — анти-паттерн award-дизайна. */
-.reveal{opacity:1;transform:none}
-html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-html.js .reveal.is-in{opacity:1;transform:none}
+        Скрытое до появления — анти-паттерн award-дизайна.
+        Правило скрытия живёт только внутри @supports — см. блок 92. */
 
 /* 49.4. ССЫЛКА: подчёркивание проявляется, а не заливается слева. */
 .nav a::after{right:0;opacity:0;transition:opacity .35s var(--ease)}
 
-/* 49.5. Акцентная линия под заголовком дорисовывается при появлении. */
-.head::after{transform:scaleX(0);transform-origin:left center;transition:transform 1s var(--ease)}
-.head.is-in::after{transform:scaleX(1)}
+/* 49.5. Акцентная линия под заголовком дорисовывается при появлении.
+        Дорисовка — по таймлайну скролла (блок 92): без скрипта линия тоже
+        рисуется, а не остаётся невидимой. */
+.head::after{transform:scaleX(1);transform-origin:left center}
 
 /* 49.6. ДИСПЛЕЙ: размер задаёт направление, а не привычка. */
 .hero__title{font-size:clamp(30px,5.2vw,78px)}
@@ -2834,3 +2835,99 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 @media (max-width:899px){ .poster__art{opacity:.3} }
 /* 81.2 Паспорт: плотнее, без пустого воздуха между строками */
 .spec{gap:0 clamp(20px,2.6vw,44px)}
+/* ==== 92. КРУГ v49: СКРОЛЛ ВЕДЁТ СТРАНИЦУ — ПОЯВЛЕНИЕ И КАСКАД НА ТАЙМЛАЙНЕ ====
+   Источники круга:
+   - specification.website «Scroll-driven animations» (03.11.2026): scroll-driven
+     стали Baseline 27.10.2026 (Chrome/Edge 115, Safari 26, Firefox 159);
+     «старые браузеры игнорируют animation-timeline, и анимация идёт как
+     обычная» — значит прятать контент можно ТОЛЬКО там, где мы умеем его
+     показать обратно; анимировать только transform/opacity.
+   - css.dev «Scroll-driven animations»: «страница должна работать без них —
+     всю scroll-анимацию держать в @supports»; «движение, привязанное к
+     скроллу, — всё ещё движение: его гасит prefers-reduced-motion».
+   - developer.chrome.com «Modern Web Guidance»: scroll entry/exit effects.
+   - thanor.ai «Web design trends 2026» (10.11.2026): «скролл ведёт фильм» —
+     Safari 26 поставил CSS scroll-driven анимации в тренд года.
+
+   Что меняем: появление блоков и каскад внутри групп больше не считает
+   скрипт. Раньше это был IntersectionObserver плюс getBoundingClientRect
+   по каждому блоку на каждом кадре скролла — принудительная раскладка.
+   Теперь это CSS: блок появляется ровно тогда, когда доезжает до экрана,
+   а внутри группы карточки идут по очереди, сдвиг — по индексу.
+   Правило скрытия живёт ВНУТРИ @supports: где таймлайна нет — контент виден.
+   Бонус: линейка под заголовком рисуется тем же таймлайном, а значит
+   рисуется и без скрипта (раньше она ждала класс .is-in от скрипта). */
+
+/* 92.1. Появление блока: прозрачность и сдвиг по появлению в экране. */
+@keyframes k-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* 92.2. Линейка под заголовком дорисовывается тем же таймлайном. */
+@keyframes k-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    /* 92.3. Блок: появляется, когда доезжает до экрана. */
+    [data-reveal]{opacity:0;transform:translateY(24px);animation:k-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    /* 92.4. Каскад внутри группы: по очереди, сдвиг — по индексу. */
+    [data-stagger]>*{opacity:0;transform:translateY(18px);animation:k-reveal linear both;animation-timeline:view();animation-range:entry calc(var(--i,0)*4%) entry calc(50% + var(--i,0)*4%)}
+    [data-stagger]>*:nth-child(1){--i:0}
+    [data-stagger]>*:nth-child(2){--i:1}
+    [data-stagger]>*:nth-child(3){--i:2}
+    [data-stagger]>*:nth-child(4){--i:3}
+    [data-stagger]>*:nth-child(5){--i:4}
+    [data-stagger]>*:nth-child(6){--i:5}
+    [data-stagger]>*:nth-child(7){--i:6}
+    [data-stagger]>*:nth-child(8){--i:7}
+    [data-stagger]>*:nth-child(9){--i:8}
+    [data-stagger]>*:nth-child(10){--i:9}
+    [data-stagger]>*:nth-child(11){--i:10}
+    [data-stagger]>*:nth-child(12){--i:11}
+    /* 92.5. Линейка под заголовком — по таймлайну самого заголовка. */
+    .head{view-timeline-name:--headv}
+    .head::after{transform:scaleX(0);animation:k-rule linear both;animation-timeline:--headv;animation-range:entry 0% entry 100%}
+  }
+}
+
+/* ==== 93. КРУГ v50: РЕЙТИНГ — ЗНАЧЕНИЕ, А НЕ КАРТИНКА ИЗ СИМВОЛОВ ====
+   Chrome Modern Web Guidance (Star rating): у показанной оценки должно быть
+   доступное имя словами («4,7 из 5»), а скринридер не должен читать «★★★★★».
+   Вариант <meter> из той же инструкции не подошёл: Chrome рисует meter своими
+   псевдоэлементами и содержимое элемента не выводит (замер: ширина 0, глифов
+   нет). Поэтому показанная оценка — role="img" с aria-label словами (PureCSS):
+   глифы декоративные (aria-hidden), а доля заливки рисуется шириной верхнего
+   ряда — значение / 5.
+
+   Контраст: --gold на светлом фоне даёт 2,8–3,7:1. Заливка берёт --gold-ink
+   (золото, смешанное с чернилами): 4,9–7,0:1 на всех девяти палитрах. Пустые
+   звёзды — тихий тон: они ничего не сообщают, читается только заливка. */
+.rate{position:relative;display:inline-block;width:max-content;height:1em;line-height:1;vertical-align:-.12em;font-size:inherit;letter-spacing:.12em}
+.rate__row{display:block;white-space:nowrap;line-height:1}
+.rate__row--base{color:var(--rate-empty)}
+.rate__row--fill{position:absolute;left:0;top:0;width:calc(var(--v,0)/5*100%);overflow:hidden;color:var(--rate-fill)}
+/* на тёмном фоне — светлое золото и тихий пустой ряд */
+.section--dark .rate,.foot .rate,.studio .rate{--rate-fill:var(--gold-2);--rate-empty:color-mix(in srgb,var(--on-dark-2) 55%,var(--dark))}
+
+/* ==== 82. СПЛИТ-СЕКЦИЯ И НОВЫЕ СЕТКИ (по мотивам галереи Referest) ==== */
+/* 82.1 Сплит: крупный заголовок слева, содержание справа. Заголовок липкий -
+       страница читается как документ, а не как стопка блоков. */
+.section--split .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.2vw,30px)}
+@media (min-width:900px){
+  .section--split .wrap{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0 clamp(28px,4vw,76px);align-items:start}
+  .section--split .head{position:sticky;top:118px}
+}
+
+/* 82.2 Преимущества с крупными номерами 01/02/03 */
+.why--numbered{grid-template-columns:minmax(0,1fr);gap:0}
+.why--numbered li{position:relative;padding:clamp(18px,2.2vw,28px) 0 clamp(18px,2.2vw,28px) clamp(50px,5.5vw,80px);border-top:1px solid var(--line)}
+.why--numbered li:first-child{border-top:0}
+.why--numbered li h3{margin:0 0 8px;font-family:var(--f-display);font-weight:700;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em}
+.why--numbered li p{margin:0;font-size:15px;line-height:1.64;color:var(--muted)}
+.why__n{position:absolute;left:0;top:clamp(18px,2.2vw,28px);font-family:var(--f-display);font-weight:700;font-size:clamp(13px,1.4vw,17px);letter-spacing:.1em;color:var(--accent);opacity:.85}
+
+/* 82.3 Бенто: две крупные карточки и мелкие вокруг */
+.amen__grid--bento{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.4vw,16px)}
+@media (min-width:900px){
+  .amen__grid--bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(96px,auto)}
+  .amen__grid--bento .amen:nth-child(1),.amen__grid--bento .amen:nth-child(2){grid-column:span 2;grid-row:span 2}
+  .amen__grid--bento .amen:nth-child(1) .amen__ico,.amen__grid--bento .amen:nth-child(2) .amen__ico{width:58px;height:58px;border-radius:18px}
+  .amen__grid--bento .amen:nth-child(1) .amen__t,.amen__grid--bento .amen:nth-child(2) .amen__t{font-size:clamp(18px,1.8vw,24px)}
+}

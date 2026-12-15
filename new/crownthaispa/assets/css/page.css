@@ -48,6 +48,8 @@
   --terra: #b14d35;
   --terra-2: #e0714f;
   --gold: #d9a441;
+  /* глубокое золото — для текста и графики на светлом (звёзды рейтинга) */
+  --gold-deep: #8a6310;
   --gold-2: #f0cd8a;
   --line: rgba(27, 19, 16, .12);
   --line-dark: rgba(255, 255, 255, .14);
@@ -413,7 +415,7 @@ a { color: inherit; }
   transition: transform .45s var(--ease), box-shadow .45s var(--ease);
 }
 .review:hover { transform: translateY(-4px); box-shadow: 0 30px 54px -40px rgba(27, 19, 16, .5); }
-.review__stars { color: var(--gold); font-size: 15px; letter-spacing: .12em; }
+.review__stars { color: var(--gold-deep); font-size: 15px; letter-spacing: .12em; }
 .review blockquote { margin: 0; font-size: 15px; line-height: 1.72; color: #3a2f28; }
 .review figcaption {
   margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
@@ -485,10 +487,11 @@ a { color: inherit; }
 .foot__col h4 { margin: 0 0 6px; font-family: var(--f-display); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .foot__col a { color: rgba(242, 235, 225, .78); text-decoration: none; }
 .foot__col a:hover { color: var(--gold-2); }
+.foot__bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .foot__bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
   margin-top: clamp(34px, 4vw, 60px); padding-top: 22px; border-top: 1px solid var(--line-dark);
-  font-size: 12.5px; color: rgba(242, 235, 225, .45);
+  font-size: 12.5px; color: rgba(242, 235, 225, .62);
 }
 
 /* ============================== ПОЯВЛЕНИЕ ================================ */
