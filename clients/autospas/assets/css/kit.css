@@ -443,9 +443,17 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 [data-parallax]{transform:translate3d(0,var(--fy,0px),0);transition:transform .6s var(--ease)}
 .hero__frame[data-tilt]{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(1.6deg)}
 
-/* ==== 25. ФОКУС С КЛАВИАТУРЫ ==== */
+/* ==== 25. ФОКУС С КЛАВИАТУРЫ ====
+   Контур сам повторяет скругление элемента (браузер рисует outline по
+   border-radius) — отдельного правила на border-radius больше нет: оно
+   ломало форму (кнопка-пилюля radius 999px при фокусе становилась 4px).
+   Цвет контура — по подложке, а не по имени секции: на тёмных поверхностях
+   светлое золото, на светлых — акцент палитры (WCAG 2.2, SC 2.4.13: не меньше
+   3:1 к подложке в нефокусном состоянии).
+   Круг v51: у первого экрана со светлой обложкой (data-skin="light") кольцо
+   было золотым — 1,53–2,05:1, кольца не было видно. */
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.section--dark :focus-visible,.hero :focus-visible,.foot :focus-visible,.top :focus-visible,.mm :focus-visible,.ticker :focus-visible{outline-color:var(--gold-2)}
+.section--dark :focus-visible,.hero:not([data-skin="light"]) :focus-visible,.foot :focus-visible,.top :focus-visible,.mm :focus-visible,.ticker :focus-visible{outline-color:var(--gold-2)}
 
 /* ==== 26. АДАПТИВ: НЕСКОЛЬКО КОЛОНОК — ТОЛЬКО ОТ 900px ==== */
 @media (min-width:900px){
@@ -1215,8 +1223,10 @@ html.js .hero__title{animation:k-title 1s var(--ease) .15s both}
   .hero--split .hero__num,.hero--frame .hero__num{padding:0;border-left:0}
 }
 
-/* 52.4. Фокус с клавиатуры — с округлением, иначе рамка режет углы. */
-:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{border-radius:4px}
+/* 52.4. Кольцо фокуса не трогает форму элемента: контур рисуется по
+   border-radius сам (см. блок 25). Правило border-radius:4px при фокусе было
+   лишним и ломало скругление: кнопка-пилюля становилась прямоугольной.
+   Замер круга v51: radius до и после фокуса совпадает. */
 
 /* ==== 53. КРАФТ: магнитная кнопка, прогресс-капля, числа как разряды ====
 
@@ -1445,6 +1455,9 @@ p,.lead,.type__x,.review__text,.reviewL blockquote,.hero__lead,.pull__reply{text
 .section--dark .faq details{border-bottom-color:var(--line-dark)}
 .section--dark .whyTime__num{color:var(--accent-2)}
 .section--dark .whyTime p{color:var(--on-dark-2)}
+/* приглушённый текст в тёмной секции: --muted из светлой палитры давал 2,9–3,2:1
+   (замерено 15.12.2026 в блоке «почему» на walnut и sky) */
+.section--dark .why p{color:var(--on-dark-2)}
 .section--dark .studio__label{color:var(--gold-2)}
 
 /* 58.2. Кнопка-призрак на светлой плите: .btn--ghost рассчитан на тёмный
@@ -2627,7 +2640,7 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 .section--ba{background:var(--bg-2)}
 .ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,2.2vw,38px);align-items:stretch}
 .ba__col{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,2.2vw,30px);background:var(--bg)}
-.ba__cap{margin:0 0 16px;font:600 11.5px/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ba__cap{margin:0 0 16px;font:600 12.5px/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .ba__list{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .ba__item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.55;color:var(--ink)}
 .ba__mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;flex:none;margin-top:1px}
@@ -2646,7 +2659,7 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 .section--spec{background:var(--bg)}
 .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,56px)}
 .spec__row{display:grid;gap:7px;padding:17px 0;border-top:1px solid var(--line)}
-.spec__row dt{font:600 11px/1.3 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.spec__row dt{font:600 12px/1.3 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .spec__row dd{margin:0;font:500 16px/1.5 var(--f-body);color:var(--ink)}
 .spec__row--wide{grid-column:1/-1}
 .spec__row--wide dd{font-family:var(--f-display);font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em}
@@ -2905,6 +2918,31 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
 .rate__row--fill{position:absolute;left:0;top:0;width:calc(var(--v,0)/5*100%);overflow:hidden;color:var(--rate-fill)}
 /* на тёмном фоне — светлое золото и тихий пустой ряд */
 .section--dark .rate,.foot .rate,.studio .rate{--rate-fill:var(--gold-2);--rate-empty:color-mix(in srgb,var(--on-dark-2) 55%,var(--dark))}
+
+/* ==== 94. КРУГ v51: КОЛЬЦО ФОКУСА — ВИДНО И НЕ ЛОМАЕТ ФОРМУ ====
+   WCAG 2.2: SC 2.4.13 Focus Appearance (AAA) — площадь кольца не меньше 2 px
+   периметра и контраст не меньше 3:1 между одними и теми же пикселями в
+   фокусном и нефокусном состоянии; SC 2.4.11 Focus Not Obscured (AA) — фокус
+   не должен целиком прятаться под авторским содержимым.
+
+   Замер «до» на пяти демо (1440, кольцо у кнопки в первом экране):
+   walnut 1,53:1 · sky 1,70:1 · rose 2,05:1 — кольца не видно. Причина: киту
+   правило «hero = тёмная» вешало золотое кольцо на СВЕТЛЫЙ первый экран
+   (механика cover, data-skin="light"). Светлый экран у кита уже помечен —
+   правило просто не смотрело на метку.
+
+   Второй дефект, тот же узел: правило focus-visible → border-radius:4px
+   ломало форму — скруглённая кнопка (999px) при фокусе становилась
+   прямоугольной (4px), у ссылок навигации появлялось скругление. Контур и
+   так рисуется по border-radius, правило было лишним.
+
+   Что сделано:
+   - блок 25: цвет контура выбирается по подложке — на светлом первом экране
+     (data-skin="light") акцент палитры (4,5–6,3:1 на всех девяти палитрах),
+     на тёмных поверхностях светлое золото;
+   - блок 52.4: правило border-radius при фокусе убрано;
+   - страж scripts\check-contrast-cdp.js теперь меряет кольцо фокуса
+     (порог 3:1) — раньше он молчал. */
 
 /* ==== 82. СПЛИТ-СЕКЦИЯ И НОВЫЕ СЕТКИ (по мотивам галереи Referest) ==== */
 /* 82.1 Сплит: крупный заголовок слева, содержание справа. Заголовок липкий -
