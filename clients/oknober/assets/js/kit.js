@@ -2,7 +2,7 @@
    04.12.2026 · ES5, IIFE, без зависимостей и внешних загрузок.
    КОНТРАКТ: [data-tilt] (+ .hero__photo/[data-tilt-photo], data-amp) — наклон фото;
    [data-parallax] (data-speed) — параллакс; [data-motes="N"] — пылинки;
-   [data-reveal] — появление блока (.reveal → .is-in); [data-stagger] — каскад;
+   [data-reveal], [data-stagger] — появление и каскад: считает CSS (блок 92);
    [data-accordion] (.prg__row/.prg__head, "multi") — аккордеон;
    [data-program="Имя"], [data-program-pick], [data-booking] — выбор программы;
    [data-lead-form] (data-company, data-wa, data-tg) — заявка;
@@ -127,58 +127,9 @@
     });
   }
 
-  /* ---- 4. появление блоков ---- */
-
-  function initReveal() {
-    var items = qsa('[data-reveal]');
-    if (!items.length) return;
-    items.forEach(function (el) { el.classList.add('reveal'); });
-
-    var IO = win.IntersectionObserver;
-    if (!IO) {
-      /* без наблюдателя показываем всё сразу */
-      items.forEach(function (el) { el.classList.add('is-in'); });
-      return;
-    }
-    var io = new IO(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
-    items.forEach(function (el) { io.observe(el); });
-
-    /* СТРАХОВКА: элемент выше экрана не набирает порог и остаётся невидимым.
-       Показываем всё, что рядом с экраном. Контент не должен ждать. */
-    function sweep() {
-      var h = win.innerHeight || 800;
-      items.forEach(function (el) {
-        if (el.classList.contains('is-in')) return;
-        var r = el.getBoundingClientRect();
-        /* Всё, что выше экрана, посетитель уже «прошёл» — показываем.
-           Иначе при резком переходе (якорь, End, перетаскивание полосы)
-           блоки, которые пролистали, остаются невидимыми: это ровно тот
-           «спрятанный контент», который запрещён нашим правилом. */
-        if (r.bottom <= 0 || (r.top < h * 1.2 && r.bottom > -h * 0.2)) el.classList.add('is-in');
-      });
-    }
-    var ticking = false;
-    on(win, 'scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      (win.requestAnimationFrame || function (fn) { win.setTimeout(fn, 16); })(function () {
-        ticking = false; sweep();
-      });
-    }, PASSIVE);
-    win.setTimeout(sweep, 1200);
-  }
-
-  /* ---- 5. каскад внутри группы ---- */
-
-  function initStagger() {
-    qsa('[data-stagger]').forEach(function (el) { el.classList.add('stagger'); });
-  }
+  /* ---- 4. появление блоков и каскад ----
+     Считает CSS: animation-timeline: view() в блоке 92 кита.
+     Скрипту здесь делать нечего — поэтому его и нет. */
 
   /* ---- 6. аккордеон ---- */
 
@@ -941,12 +892,34 @@
     });
   }
 
+  /* ---- 21. Блик под курсором на карточках ---- */
+  function initGlow() {
+    if (reduceMotion()) return;
+    if (!win.matchMedia || !win.matchMedia('(hover: hover)').matches) return;
+    qsa('.amen,.whyCard,.trust__card,.price__card').forEach(function (card) {
+      var raf = null;
+      on(card, 'pointermove', function (e) {
+        if (raf) return;
+        var r = card.getBoundingClientRect();
+        var x = e.clientX - r.left;
+        var y = e.clientY - r.top;
+        raf = win.requestAnimationFrame(function () {
+          raf = null;
+          setVar(card, '--px', x + 'px');
+          setVar(card, '--py', y + 'px');
+        });
+      });
+      on(card, 'pointerleave', function () {
+        setVar(card, '--px', '50%');
+        setVar(card, '--py', '50%');
+      });
+    });
+  }
+
   function initAll() {
     initTilt();
     initParallax();
     initMotes();
-    initReveal();
-    initStagger();
     initAccordion();
     initProgramPick();
     initLeadForm();
@@ -958,6 +931,7 @@
     initLongReviews();
     initSignature();
     initMagnetic();
+    initGlow();
     initScrollReveal();
     fitHeadings();
     /* после загрузки шрифтов кегль может измениться — пересчитываем */
