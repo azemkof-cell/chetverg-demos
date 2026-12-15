@@ -365,7 +365,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 /* ==== 20. ОТЗЫВЫ: КАРТОЧКИ И КРУПНЫЙ СПИСОК ==== */
 .reviews{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .review{margin:0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;display:flex;flex-direction:column;gap:15px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.review__stars{color:var(--gold);font-size:15px;letter-spacing:.12em}
+.review__stars{font-size:15px}
 .review blockquote{margin:0;font-size:15px;line-height:1.72;color:var(--ink)}
 .review figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 .review figcaption b,.reviewL__meta b{color:var(--ink);font-weight:700;white-space:nowrap}
@@ -525,7 +525,7 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
 .studio__findings{margin:0 0 clamp(26px,3.2vw,42px);padding:clamp(18px,2.2vw,26px);border:1px solid var(--line-dark);border-radius:var(--r-lg);background:rgba(255,255,255,.04)}
 .studio__label{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .studio__list{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.62;color:var(--on-dark-2)}
-.studio__list li{position:relative;padding-left:24px}
+.studio__list li{position:relative;padding-left:24px;max-width:72ch}
 .studio__list li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 /* карточки пакетов: та же структура .price, но в тёмной поверхности палитры */
 .studio .price__card{background:var(--dark-2);border-color:var(--line-dark);color:var(--on-dark)}
@@ -617,6 +617,12 @@ body:has(.hero--poster) .top{background:var(--dark-glass);backdrop-filter:blur(1
   --accent-line:color-mix(in srgb,var(--accent) var(--t-strong),transparent);
   /* от золота */
   --gold-soft:color-mix(in srgb,var(--gold) var(--t-gold),transparent);
+  /* тёмное золото: --gold на светлом фоне даёт 2,8–3,7:1 — золото тёплое
+     и светлое, на белом оно теряется. Смешиваем с чернилами палитры. */
+  --gold-ink:color-mix(in srgb,var(--gold) 55%,var(--ink));
+  /* рейтинг: заливка звёзд и пустой ряд (круг v50) */
+  --rate-fill:var(--gold-ink);
+  --rate-empty:color-mix(in srgb,var(--muted) 55%,var(--bg-2));
   /* линии: на светлом — от чернил, на тёмном — белые */
   --line:color-mix(in srgb,var(--ink) var(--t-mid),transparent);
   --line-dark:color-mix(in srgb,#fff var(--t-hair),transparent);
@@ -871,7 +877,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .revStats{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,54px);align-items:center;margin-bottom:clamp(26px,3.4vw,44px);padding:clamp(20px,2.4vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2)}
 .revStats__left{display:flex;flex-direction:column;gap:6px;min-width:150px}
 .revStats__num{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,5vw,66px);line-height:1;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
-.revStats__stars{color:var(--gold);font-size:17px;letter-spacing:.14em}
+.revStats__stars{font-size:17px}
 .revStats__count{font-size:13.5px;color:var(--muted)}
 .revStats__bars{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1 1 240px;min-width:0}
 .revStats__bar{display:grid;grid-template-columns:16px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
@@ -883,7 +889,7 @@ span.nw{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit
 .review__by b{color:var(--ink);font-weight:700;white-space:nowrap}
 .review__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
 .review__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.reviewL__stars{color:var(--gold);letter-spacing:.1em}
+.reviewL__stars{display:inline-block}
 .reviewL__reply{margin:0;padding:13px 16px;border-left:3px solid var(--accent-line);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:13.5px;line-height:1.6;color:var(--muted)}
 .reviewL__reply b{display:block;margin-bottom:5px;font-family:var(--f-display);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 /* избранный отзыв — крупно, остальные сеткой */
@@ -2880,3 +2886,22 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
     .head::after{transform:scaleX(0);animation:k-rule linear both;animation-timeline:--headv;animation-range:entry 0% entry 100%}
   }
 }
+
+/* ==== 93. КРУГ v50: РЕЙТИНГ — ЗНАЧЕНИЕ, А НЕ КАРТИНКА ИЗ СИМВОЛОВ ====
+   Chrome Modern Web Guidance (Star rating): у показанной оценки должно быть
+   доступное имя словами («4,7 из 5»), а скринридер не должен читать «★★★★★».
+   Вариант <meter> из той же инструкции не подошёл: Chrome рисует meter своими
+   псевдоэлементами и содержимое элемента не выводит (замер: ширина 0, глифов
+   нет). Поэтому показанная оценка — role="img" с aria-label словами (PureCSS):
+   глифы декоративные (aria-hidden), а доля заливки рисуется шириной верхнего
+   ряда — значение / 5.
+
+   Контраст: --gold на светлом фоне даёт 2,8–3,7:1. Заливка берёт --gold-ink
+   (золото, смешанное с чернилами): 4,9–7,0:1 на всех девяти палитрах. Пустые
+   звёзды — тихий тон: они ничего не сообщают, читается только заливка. */
+.rate{position:relative;display:inline-block;width:max-content;height:1em;line-height:1;vertical-align:-.12em;font-size:inherit;letter-spacing:.12em}
+.rate__row{display:block;white-space:nowrap;line-height:1}
+.rate__row--base{color:var(--rate-empty)}
+.rate__row--fill{position:absolute;left:0;top:0;width:calc(var(--v,0)/5*100%);overflow:hidden;color:var(--rate-fill)}
+/* на тёмном фоне — светлое золото и тихий пустой ряд */
+.section--dark .rate,.foot .rate,.studio .rate{--rate-fill:var(--gold-2);--rate-empty:color-mix(in srgb,var(--on-dark-2) 55%,var(--dark))}
