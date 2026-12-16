@@ -3134,4 +3134,39 @@ b span.nw{display:inline!important;font-family:inherit!important;font-size:inher
 /* 97.2 Крупные числа: не-цифра (диапазон, слово) — уменьшенный кегль.
    В строке цифр «09:00–21:00» или «Гарантия» не должны спорить с «181».
    Тот же приём, что у карточек фактов (.fact--text). */
-.bigstat--text b{font-size:clamp(17px,1.6vw,26px)!important;letter-spacing:-.01em!important;line-height:1.15!important}
+.bigstat--text b{font-size:22px!important;letter-spacing:-.01em!important;line-height:var(--lh-head)!important}
+/* ==== 98. КРУГ v55: ТЕКСТ ПЕРВОГО ЭКРАНА НАД СНИМКОМ ==== */
+/* Закон круга. Текст, лежащий поверх полноэкранного снимка, держит контраст
+   4,5:1 (крупный 3:1) против САМОГО СВЕТЛОГО участка под ним, а не против
+   среднего по фото: WCAG 1.4.3 и W3C F83 требуют этого от каждой буквы.
+
+   Два следствия в ките.
+   1) Текст поверх снимка — светлый (--on-dark), а не приглушённый цвет
+      СВЕТЛОЙ страницы (--muted): --muted на снимке проваливается (замерено
+      16.12.2026 на oknober: строка адреса 1,3:1 по снежному фото).
+   2) На телефоне копия занимает всю ширину, поэтому скрим плотный и
+      равномерный: боковой градиент уводит затемнение вбок, а текст
+      оказывается над самым светлым местом снимка.
+
+   Источники: Anticode «Text on images: readability with scrims and crops»
+   (24.10.2026) — скрим темнее там, где текст; accessibility.build
+   «Text Over Images» (10.2026) — WCAG 1.4.3 и F83: светлый текст
+   сравнивают с самым светлым местом снимка; axe-core: Color Contrast
+   Error Fix (29.08.2026) — текст на фоновом изображении axe не разбирает;
+   brainy.ink «Text on Images» (25.11.2026) — скрим, панель или размытие.
+
+   Проверка: scripts\check-photo-text-cdp.js (статика кита + живые страницы
+   на 1440 и 390; контраст считается по пикселям кадра под текстом). */
+
+/* 98.1 Текст над снимком — светлый. :has() отличает герой с фото от
+   героя без фото (там дизайн тёмного градиента, и приглушённый текст ок). */
+.hero:has(.hero__bgScrim)[data-skin="dark"] .hero__lead{color:var(--on-dark)}
+.hero:has(.hero__bgScrim)[data-skin="dark"] .hero__place{color:var(--on-dark)}
+.hero:has(.hero__bgScrim)[data-skin="dark"] .hero__place b{color:var(--on-dark)}
+.hero:has(.hero__bgScrim)[data-skin="dark"] .hero__note{color:var(--on-dark)}
+
+/* 98.2 Телефон: копия во всю ширину — скрим плотный в полосе текста. */
+@media (max-width:899px){
+  .hero__bgScrim{background:linear-gradient(to bottom,rgba(10,7,5,.62) 0%,rgba(10,7,5,.9) 24%,rgba(10,7,5,.92) 72%,rgba(10,7,5,.86) 100%)}
+  .hero--editorial .hero__bgScrim{background:linear-gradient(180deg,rgba(10,9,8,.6) 0%,rgba(10,9,8,.9) 24%,rgba(10,9,8,.92) 72%,rgba(10,9,8,.86) 100%)}
+}
