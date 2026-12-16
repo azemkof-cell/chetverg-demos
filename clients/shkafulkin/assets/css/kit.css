@@ -3108,3 +3108,30 @@ h1,h2,h3,h4,.lead,.hero__lead,.hero__note,.hero__quoteText,.review__text,.review
    Line Length and Line Height» (13.11.2026), MDN line-height,
    Typeclamp «Why line-height is harder on the web than it looks»,
    onevcat frontend-design/typography (светлый текст на тёмном). */
+/* ==== 97. КОНТРАКТ .nw: ЗНАЧЕНИЕ НЕ СХЛОПЫВАЕТСЯ ПОДПИСЬЮ ==== */
+/* Правило span.nw (строка 833) возвращает шрифт родителя и стоит ПОСЛЕ всех
+   span-правил. Но блоки 82, 83, 96 добавили новые span-правила позже и с
+   двумя классами (.hero--editorial .hero__fact span, .facts--tiles .fact
+   span, .bigstat span) — они сильнее и перебивали контракт.
+
+   Следствие, замеченное глазами на 16.12.2026: значение внутри <b>
+   («24/7», «10:00–20:00») схлопывалось до кегля подписи (12 px) и
+   превращалось в капитель. Правило .nw стоит ПОСЛЕ всех span-правил —
+   инвариант ломался на каждом новом блоке.
+
+   Чиним точечно: nowrap-спан внутри <b> — это ЗНАЧЕНИЕ (цифра, диапазон,
+   «24/7»), а не подпись. Оно обязано наследовать шрифт значения, и
+   никакая подпись рядом не должна его перебивать. Поэтому правило
+   ограничено b и ставится в конце кита. !important — чтобы перебить
+   поздние правила с двумя классами: иначе пришлось бы переписывать
+   каждое из них.
+
+   Проверка: scripts\scan-css-comments.js, глаза на 1440 и 390. */
+
+/* 97.1 Значение в <b> не получает стиль подписи */
+b span.nw{display:inline!important;font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;font-style:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0!important;padding:0!important;white-space:nowrap!important;vertical-align:baseline!important;text-transform:inherit!important}
+
+/* 97.2 Крупные числа: не-цифра (диапазон, слово) — уменьшенный кегль.
+   В строке цифр «09:00–21:00» или «Гарантия» не должны спорить с «181».
+   Тот же приём, что у карточек фактов (.fact--text). */
+.bigstat--text b{font-size:clamp(17px,1.6vw,26px)!important;letter-spacing:-.01em!important;line-height:1.15!important}
